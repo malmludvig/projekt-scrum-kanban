@@ -1,480 +1,1418 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Projekt, Scrum och Kanban</title>
-<meta name="claude:search" content="Kurssajt på svenska om projekt, projektledning, vattenfall, agila metoder, Scrum, Kanban och Scrumban. Studenten läser, gör övningar och quiz, klickar på en Scrumtavla och kör en kaffebar i en Kanban-simulator. Ser ut som en tavla med färgglada klisterlappar. Utbildning, lärplattform, studiematerial.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-<style>
-/* VOICE everyday learning, playful and clear
-   IDEA a team's sticky-note wall
-   PICTURE the Scrum board and the Kåffi board
-   COLOUR sticky yellow field, white wall, ink plum; pink, sky, orange, lilac notes
-   TYPE Cairo Bold + PT Sans, as in the course slides
-   LAYOUT yellow title band, sections below; stacks on a phone */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#191726);--ink:light-dark(#1d1a2b,#f3f0fa);--soft:light-dark(#57536b,#b9b3cc);--band:light-dark(#ffd94a,#2d2848);--col:light-dark(#f1eff6,#252238);--line:light-dark(#c9c4d8,#4a4563);--link:light-dark(#b8124f,#ff9dbb);--btn:light-dark(#1d1a2b,#ffd94a);--btnt:light-dark(#ffffff,#1d1a2b);--ok:light-dark(#0b6b57,#6fe0c3);--no:light-dark(#b3261e,#ffa59e);
---y:#ffd94a;--p:#ff9dbb;--b:#8fdcf5;--o:#ffb570;--l:#cdbcff;--note:#1d1a2b;--head:Cairo,system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'PT Sans',system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:var(--head);line-height:1.2;font-weight:700;text-wrap:balance;margin:0}
-h1{font-size:clamp(32px,5vw,50px);font-weight:700}
-h2{font-size:clamp(24px,3vw,30px);margin-bottom:14px}
-h3{font-size:18px;margin-bottom:6px}
-p{margin:0 0 12px;max-width:68ch}
-ul,ol{margin:0 0 12px;padding-left:22px;max-width:68ch}
-a{color:var(--link)}
-.in{max-width:1160px;margin-inline:auto}
-nav{border-bottom:1px solid var(--line);background:var(--bg);padding:0 max(4vw,16px)}
-nav .in{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;padding:12px 9px;color:var(--ink);text-decoration:none;font-weight:400;font-size:15px;border-bottom:4px solid transparent}
-nav a[aria-current]{border-color:var(--p);font-weight:700}
-@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
-.top{background:var(--band);padding:clamp(24px,3.5vw,44px) max(4vw,16px)}
-.top p{font-size:17px;margin:12px 0 0}
-.goals{margin:14px 0 0;font-size:16px}
-.sec{padding:clamp(26px,3.5vw,46px) max(4vw,16px)}
-.sec:nth-of-type(even){background:var(--col)}
-.g2,.g3,.g4{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}}
-.n{background:var(--y);color:var(--note);padding:14px 16px;border-radius:2px 2px 14px 2px;box-shadow:2px 3px 0 #0002}
-.n p:last-child,.n ul:last-child{margin-bottom:0}.n a{color:var(--note)}
-.p{background:var(--p)}.b{background:var(--b)}.o{background:var(--o)}.l{background:var(--l)}
-button,.bt{font:700 16px 'PT Sans',system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--btn);border-radius:8px;background:var(--btn);color:var(--btnt);cursor:pointer;text-decoration:none;display:inline-block}
-button.q{background:transparent;color:var(--ink);border-color:var(--line)}
-button.q:hover{border-color:var(--ink)}button.q[aria-pressed=true]{background:var(--y);color:var(--note);border-color:var(--note)}
-:focus-visible{outline:3px solid var(--link);outline-offset:2px}
-input,select,textarea{font:16px 'PT Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
-input[type=range],input[type=checkbox]{padding:0;accent-color:light-dark(#b8124f,#ff9dbb)}
-input[type=checkbox]{width:22px;min-height:22px;flex:none}
-textarea{min-height:110px;resize:vertical}
-label{font-weight:700}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-.hint{font-size:15px;color:var(--soft)}
-.ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
-.qz{border-top:2px solid var(--line);padding:16px 0}
-.qz .ops{display:grid;gap:8px;margin-top:8px;max-width:720px}
-.qz .ops button,.ex .q{text-align:left}
-.qz button:disabled{opacity:1;cursor:default}
-.qz button.r{border-color:var(--ok);border-width:3px}.qz button.w{border-color:var(--no);border-style:dashed}
-.ex{border-top:2px solid var(--line);padding:14px 0}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
-.num{text-align:right;white-space:nowrap}
-.ph{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px}
-.ph .n{position:relative}.ph h3{font-size:16px}
-.ph .n:not(:last-child)::after{content:"→";position:absolute;left:100%;top:50%;width:34px;transform:translateY(-50%);text-align:center;color:var(--ink);font:700 26px/1 system-ui,sans-serif}
-@media(max-width:1050px){.ph{grid-template-columns:minmax(0,1fr)}.ph .n:not(:last-child)::after{content:"↓";left:0;top:100%;width:100%;height:34px;line-height:34px;transform:none}}
-.ph .n{font-size:15px;padding:12px}
-.stairs>div{width:38%;margin-left:calc(var(--i)*12%);padding:7px 12px;margin-bottom:4px;background:var(--b);color:var(--note);font-weight:700}
-.iter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
-.iter div{background:var(--p);color:var(--note);padding:8px;font-size:15px;font-weight:700;display:flex;align-items:end}
-.gantt div{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin-bottom:6px;font-size:15px}
-.gantt{position:relative}.gantt::before{content:"";position:absolute;inset:0 0 0 118px;border-right:1px solid var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10%)}.gantt i{position:relative}
-.wks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));text-align:center;position:relative}
-.gantt i{display:block;height:24px;background:var(--o);margin-left:calc(var(--s)*10%);width:calc(var(--w)*10%)}
-.pair{display:grid;grid-template-columns:3fr 2fr;gap:8px;margin-bottom:8px}
-.pair b{background:var(--y);color:var(--note);padding:10px 14px;font:700 18px/1.3 var(--head)}.pair span{padding:10px;color:var(--soft)}
-.sb{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px}
-.sb .det{background:var(--col);border:2px solid var(--line);border-radius:10px;padding:18px}
-.lay{display:grid;gap:10px;grid-template-columns:130px minmax(0,1fr);align-items:center;margin-bottom:12px}
-.lay>div{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
-.lay button{border:0;border-radius:2px 2px 12px 2px;color:var(--note);font:700 15px/1.15 var(--head);padding:8px;min-height:58px;background:var(--c);box-shadow:2px 3px 0 #0002}
-.lay button[aria-pressed=true]{outline:3px solid var(--ink)}
-@media(max-width:860px){.sb{grid-template-columns:minmax(0,1fr)}.sb .det{order:-1}}@media(max-width:600px){.lay{grid-template-columns:minmax(0,1fr)}}
-#kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
-#kb>div{background:var(--col);border:2px solid var(--line);border-radius:10px;padding:10px;min-height:250px}
-#kb>div.full{border-color:var(--no)}
-.cup{color:var(--note);font-size:14px;font-weight:700;line-height:1.25;padding:6px 8px;margin-bottom:6px;border-radius:2px 2px 8px 2px}
-.cup i{display:block;height:5px;background:#1d1a2b;margin-top:4px}
-.cup.still{outline:3px dashed #1d1a2b;outline-offset:-3px}.cup.still .wl{font-weight:700}
-.wl{margin-top:5px;font-weight:400}
-.who{display:inline-block;padding:1px 8px;border-radius:99px;color:#fff;font-weight:700}.Kajsa{background:#a30f46}.Greger{background:#1c4796}.Lily{background:#0a5c4b}
-#staff{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:6px}#staff .who{font-size:16px;padding:3px 12px}
-.st{display:flex;flex-wrap:wrap;gap:8px 30px}.st b{display:block;font:700 28px/1.1 var(--head)}
-@media(max-width:700px){#kb{grid-template-columns:repeat(2,minmax(0,1fr))}#kb>div{min-height:150px}}
-.chk label{display:flex;gap:12px;padding:8px 0;font-weight:400;align-items:flex-start;max-width:74ch}
-.todo{box-shadow:2px 3px 0 #0002;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 22px;align-items:center;margin-top:20px;padding:16px 20px;background:var(--y);color:var(--note);border-radius:2px 2px 14px 2px}
-.g2>.todo,.g3>.todo{margin-top:0}.todo p{margin:0}.todo .tid{font-weight:700;font-size:15px;margin-top:4px}.todo>label:nth-child(2){grid-column:3}@media(max-width:760px){.todo>label:nth-child(2){grid-column:1}}.todo .bt{background:#1d1a2b;color:#fff;border-color:#1d1a2b}.todo label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}.todo input{accent-color:#1d1a2b}
-@media(max-width:760px){.todo{grid-template-columns:minmax(0,1fr)}.todo .bt{text-align:center}}
-.tl{list-style:none;padding:0;margin:18px 0 26px;max-width:none}
-.tl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:22px;padding-bottom:16px}
-.tl b{font:700 20px/1.3 var(--head);text-align:right}.tl div{border-left:4px solid var(--p);padding-left:20px}.tl p{margin:0}
-@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.tl b{text-align:left}}
-.spr{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 24px;max-width:860px}
-.wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.wk>div{display:grid;gap:6px;align-content:start}
-.wk b,.wk span{border-radius:10px;padding:8px 4px;min-height:54px;display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.2}
-.wk b{border:1px solid var(--line);background:var(--bg);min-height:42px}.wk span{color:var(--note);font-weight:700}
-@media(max-width:980px){.spr{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.wk{grid-template-columns:minmax(0,1fr)}.wk>div{grid-template-columns:84px repeat(3,minmax(0,1fr))}.wk b,.wk span{min-height:44px}.wk span:only-of-type{grid-column:2/-1}}
-.sxh{font-size:22px}#sxgoal{font-weight:700;margin-bottom:10px}
-#sxdays{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-bottom:12px}
-#sxdays div{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:6px 8px;line-height:1.25;font-size:14px}
-#sxdays b,#sxdays span,#sxdays small{display:block}#sxdays small{font-size:13px}
-#sxdays .past{background:var(--b);color:var(--note);border-color:var(--b)}#sxdays .now{background:var(--y);color:var(--note);border-color:var(--note);outline:2px solid var(--ink)}
-#sxwhat{min-height:3.2em;margin-bottom:8px}
-#sxretro{display:flex;flex-wrap:wrap;gap:10px}#sxretro:not(:empty){margin-bottom:16px}.sxi{background:var(--bg)!important;border-color:var(--ink)!important;text-align:left}.sxi b,.sxi span{display:block;font-weight:400}.sxi b{font-weight:700}
-#sxppl{display:grid;grid-template-columns:1fr 1fr 4fr;gap:10px}#sxppl h3{font-size:16px}
-.sxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
-.sxp{background:var(--bg);color:var(--ink);border-color:var(--line);font-weight:400;font-size:14px;text-align:left;padding:8px 10px;line-height:1.35}.sxp>span{display:block;margin-top:4px;min-height:2.7em}.sxp:hover{border-color:var(--ink)}
-.sxp.away{border-style:dashed;border-color:var(--no)}.sxp.away .who{background:#57536b}.sxp.away>span{color:var(--no);font-weight:700}
-.Amir{background:#7a4100}.Sara{background:#5a2d91}.Olle{background:#3b3a44}
-#sxb{display:grid;grid-template-columns:repeat(5,minmax(175px,1fr));gap:10px;margin:14px 0;overflow-x:auto;padding:3px}
-#sxb>div{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px;min-height:340px}
-#sxb h3{font-size:16px}
-.sxc{font-weight:400}.sxc>b{display:block}.sxpt{float:right;margin-left:6px;font-weight:700;white-space:nowrap}.sxs{font-size:13px;line-height:1.3}
-#sxlog{min-height:8em}button:disabled{opacity:.5;cursor:default}
-@media(max-width:860px){#sxppl{grid-template-columns:1fr 1fr}#sxppl>div:last-child{grid-column:1/-1}.sxg{grid-template-columns:1fr}#sxppl>div:last-child .sxg{grid-template-columns:1fr 1fr}#sxdays{grid-template-columns:repeat(5,minmax(0,1fr))}#sxdays small{display:none}#sxdays div{padding:5px}}
-dt{font:700 17px var(--head);margin-top:12px}dd{margin:0}
-dl{columns:2;column-gap:36px}dl div{break-inside:avoid}@media(max-width:700px){dl{columns:1}}
-footer{padding:24px max(4vw,16px);background:var(--band);font-size:15px}footer p{max-width:none;margin:0}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:block;padding-block:10px}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700}.stairs>div{width:46%;margin-left:calc(var(--i)*10%)}.pair{grid-template-columns:minmax(0,1fr);gap:0}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projekt, Scrum och Kanban</title>
+  <meta name="claude:search" content="Kurssajt på svenska om projekt, projektledning, vattenfall, agila metoder, Scrum, Kanban och Scrumban. Studenten läser, gör övningar och quiz, klickar på en Scrumtavla och kör en kaffebar i en Kanban-simulator. Ser ut som en tavla med färgglada klisterlappar. Utbildning, lärplattform, studiematerial.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/content.css">
+  <link rel="stylesheet" href="css/kanban-simulator.css">
+  <link rel="stylesheet" href="css/tasks.css">
+  <link rel="stylesheet" href="css/sprint-simulator.css">
 </head>
 <body>
-<nav aria-label="Sidor"><div class="in" id="nav"></div></nav>
-<main>
+  <nav aria-label="Sidor">
+    <div class="inner" id="nav"></div>
+  </nav>
 
-<article id="p-start">
-<header class="top"><div class="in"><h1>Lär dig projekt, Scrum och Kanban</h1><p>Välj en del i menyn. Varje sida har teori, uppgifter och ett quiz.</p></div></header>
-<section class="sec"><div class="in g2"><div><h2>Varför ska en säljare kunna projekt?</h2><ul><li>Inom IT arbetar man ofta i projekt, särskilt med mjukvara.</li><li>I tekniktunga företag behöver du förstå hur utvecklare jobbar.</li><li>Du blir mer trovärdig när du vet hur produkten du säljer blir till.</li><li>Säljare och projektledare liknar varandra, så projektledning är en bra väg om du vill byta inriktning.</li></ul></div>
-<div><h2>Kursens mål</h2><p>Du ska självständigt kunna skapa och genomföra olika typer av enklare IT-projekt. På sidan <a href="#ordlista">Repetition</a> finns en checklista mot betygskriterierna.</p></div></div></section>
-<section class="sec"><div class="in"><h2>Vad kan du redan?</h2><p>Åtta frågor från hela kursen. Det gör inget om du gissar.</p><div data-quiz="start"></div><div class="todo"><div><h3>Uppgift: sätt ett eget mål</h3><p>Skriv ett mål för kursen som går att mäta. Hur vet du att du har nått det?</p><p class="tid">Enskilt, 5 min</p></div><label><input type="checkbox" id="g-mal" data-done> Klart</label></div></div></section>
-</article>
+  <main>
+    <article id="page-start">
+      <header class="page-header">
+        <div class="inner">
+          <h1>Lär dig projekt, Scrum och Kanban</h1>
+          <p>Välj en del i menyn. Varje sida har teori, uppgifter och ett quiz.</p>
+        </div>
+      </header>
 
-<article id="p-projekt" hidden>
-<header class="top"><div class="in"><h1>Vad är ett projekt?</h1><p class="goals">Efter sidan kan du förklara vad ett IT-projekt är, när projekt är en lämplig arbetsform och hur tid, kostnad och omfattning hänger ihop.</p></div></header>
-<section class="sec"><div class="in"><h2>Fyra saker kännetecknar ett projekt</h2><div class="g4"><div class="n"><h3>Målstyrt</h3><p>Det finns ett specifikt och mätbart mål.</p></div><div class="n p"><h3>Egen budget</h3><p>Pengar och resurser är avsatta för just det här.</p></div><div class="n b"><h3>Tidsbegränsat</h3><p>Det finns en start och ett slut.</p></div><div class="n o"><h3>Tillfällig organisation</h3><p>Gruppen sätts ihop för uppgiften och upplöses sedan.</p></div></div><div class="todo"><div><h3>Uppgift: läs "Vad är ett projekt?"</h3><p>Jämför artikeln med de fyra kännetecknen här ovanför. Vad känner du igen?</p></div><a class="bt" href="https://projektledning.se/projekt/" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="las-projekt" data-done> Jag har läst</label></div><div class="todo"><div><h3>Uppgift: beskriv ett eget projekt</h3><p>Välj något du har gjort, till exempel en flytt eller en resa. Vad var mål, budget, tid och organisation? Var det verkligen ett projekt?</p><p class="tid">Enskilt, 10 min</p></div><label><input type="checkbox" id="g-eget" data-done> Klart</label></div></div></section>
-<section class="sec"><div class="in g2"><div><h2>Projekttriangeln</h2><p>Tid, kostnad och omfattning påverkar varandra. Ändrar du ett hörn måste minst ett annat ge efter, annars är det kvaliteten som tar smällen.</p><div class="row" id="tri"></div><p id="trit" aria-live="polite"></p></div>
-<svg viewBox="0 -20 360 270" role="img" aria-label="Triangel med hörnen tid, kostnad och omfattning" style="width:100%;max-height:300px"><path d="M180 50 320 205 40 205Z" fill="#ffd94a" stroke="#1d1a2b" stroke-width="3"/><text x="180" y="165" text-anchor="middle" font-size="18" font-weight="700" fill="#1d1a2b">Kvalitet</text><g font-size="18" font-weight="700" fill="currentColor" text-anchor="middle"><text x="180" y="12">Tid</text><text x="62" y="236">Kostnad</text><text x="290" y="236">Omfattning</text></g><circle data-c="0" cx="180" cy="50" r="12" fill="currentColor"/><circle data-c="1" cx="40" cy="205" r="12" fill="#1d1a2b"/><circle data-c="2" cx="320" cy="205" r="12" fill="#1d1a2b"/></svg><div class="todo"><div><h3>Uppgift: läs "Projekttriangeln"</h3><p>Läs om tid, kostnad och omfattning. Kom sedan på ett eget exempel där ett hörn måste ge efter.</p></div><a class="bt" href="https://projektledning.se/projekttriangeln/" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="las-triangel" data-done> Jag har läst</label></div></div></section>
-<section class="sec"><div class="in"><h2>En generell projektmodell</h2><p>Projektet går genom tydliga faser. Mellan faserna fattas ett beslut: ska vi fortsätta?</p><div class="ph"><div class="n"><h3>Idé</h3>Beslut: ska vi initiera projektet?</div><div class="n p"><h3>Förstudie</h3>Beslut: ska vi inleda planeringen?</div><div class="n b"><h3>Planering</h3>Beslut: ska vi starta genomförandet?</div><div class="n o"><h3>Genomförande</h3>Beslut: ska vi godkänna överlämningen?</div><div class="n l"><h3>Avslut</h3>Beslut: ska vi avsluta projektet?</div><div class="n"><h3>Effekt</h3>Gav det den nytta vi ville ha?</div></div></div></section>
-<section class="sec"><div class="in g2"><div><h2>Styrkor</h2><ul><li>Tydligt mål och tydligt slut</li><li>Rätt kompetens samlas kring en uppgift</li><li>Beslutspunkter gör att man kan stoppa i tid</li></ul></div><div><h2>Svagheter</h2><ul><li>Konkurrerar med det vanliga arbetet om folk och tid</li><li>Kunskap kan gå förlorad när gruppen upplöses</li><li>Passar dåligt för arbete som aldrig tar slut</li></ul></div></div></section>
-<section class="sec"><div class="in"><h2>Övning: projekt eller inte?</h2><div data-sort="projekt"></div></div></section>
-<section class="sec"><div class="in"><h2>Quiz</h2><div data-quiz="projekt"></div></div></section>
-</article>
+      <section class="section">
+        <div class="inner grid-2">
+          <div>
+            <h2>Varför ska en säljare kunna projekt?</h2>
+            <ul>
+              <li>Inom IT arbetar man ofta i projekt, särskilt med mjukvara.</li>
+              <li>I tekniktunga företag behöver du förstå hur utvecklare jobbar.</li>
+              <li>Du blir mer trovärdig när du vet hur produkten du säljer blir till.</li>
+              <li>
+                Säljare och projektledare liknar varandra, så projektledning är en bra väg om du vill byta
+                inriktning.
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2>Kursens mål</h2>
+            <p>
+              Du ska självständigt kunna skapa och genomföra olika typer av enklare IT-projekt. På sidan
+              <a href="#ordlista">Repetition</a> finns en checklista mot betygskriterierna.
+            </p>
+          </div>
+        </div>
+      </section>
 
-<article id="p-projektledning" hidden>
-<header class="top"><div class="in"><h1>Vad gör en projektledare?</h1><p class="goals">Efter sidan kan du beskriva projektledarens, beställarens och teamets roller och förklara varför man använder en projektmetodik.</p></div></header>
-<section class="sec"><div class="in"><h2>Planera, organisera och leda</h2><p>Projektledaren driver projektet från start till mål med ett strukturerat arbetssätt. Det behövs i stora och små företag.</p><div class="g3"><div class="n"><h3>Planera</h3><ul><li>Ta fram projektplan med aktiviteter</li><li>Identifiera och hantera risker och beroenden</li></ul></div><div class="n p"><h3>Organisera</h3><ul><li>Vilka resurser behöver projektet?</li><li>Hur ska de användas?</li></ul></div><div class="n b"><h3>Leda</h3><ul><li>Driva arbetet mot målet</li><li>Kommunicera i möten och rapporter</li></ul></div></div><div class="todo"><div><h3>Uppgift: läs "Projektledning.se"</h3><p>Välj en artikel om projektledarens arbete. Skriv ner tre saker du inte visste.</p></div><a class="bt" href="https://projektledning.se/" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="pl-sajt" data-done> Jag har läst</label></div></div></section>
-<section class="sec"><div class="in"><h2>Tre roller som behöver varandra</h2><div class="g3"><div><h3>Beställaren</h3><p>Vill ha resultatet och betalar. Bestämmer målet, fattar besluten mellan faserna och tar emot leveransen.</p></div><div><h3>Projektledaren</h3><p>Gör om beställarens mål till en plan, leder teamet och varnar tidigt när något hotar tid, kostnad eller omfattning.</p></div><div><h3>Projektteamet</h3><p>Gör arbetet, bedömer hur lång tid saker tar och säger till när något inte fungerar.</p></div></div><p><b>Så samverkar de:</b> otydligt mål från beställaren ger en dålig plan. Dålig plan ger ett vilset team. Ett tyst team ger en projektledare som upptäcker problemen för sent.</p><div class="todo"><div><h3>Uppgift: läs "Intressentanalys"</h3><p>Vilka mer än beställaren kan påverka ett projekt? Ge två exempel.</p></div><a class="bt" href="https://projektledning.se/intressentanalys/" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="pl-intressent" data-done> Jag har läst</label></div></div></section>
-<section class="sec"><div class="in g2"><div><h2>Metod och metodik</h2><p><b>Projektmetod:</b> ett sätt att leda ett projekt.</p><p><b>Projektmetodik:</b> en samling metoder, tekniker och system.</p><p>Bo Tonnquist pekar i <i>Projektledning</i> (2016) ut förmågan att välja rätt metod, modell och verktyg som avgörande för att lyckas.</p></div><div><h2>Varför metodik?</h2><ul><li>Arbetet blir strukturerat</li><li>Arbetsgången blir tydlig</li><li>Alla förstår hur man ska arbeta</li><li>Kommunikationen blir tydlig, internt och externt</li></ul></div><div class="todo"><div><h3>Uppgift: läs "Projektmodeller"</h3><p>Jämför med faserna på sidan Projekt. Vad är lika och vad skiljer?</p></div><a class="bt" href="https://projektledning.se/projektmodell/" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="pl-modell" data-done> Jag har läst</label></div></div></section>
-<section class="sec"><div class="in"><h2>Quiz</h2><div data-quiz="projektledning"></div></div></section>
-</article>
+      <section class="section">
+        <div class="inner">
+          <h2>Vad kan du redan?</h2>
+          <p>Åtta frågor från hela kursen. Det gör inget om du gissar.</p>
+          <div data-quiz="start"></div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: sätt ett eget mål</h3>
+              <p>Skriv ett mål för kursen som går att mäta. Hur vet du att du har nått det?</p>
+              <p class="task-time">Enskilt, 5 min</p>
+            </div>
+            <label><input type="checkbox" id="g-mal" data-done> Klart</label>
+          </div>
+        </div>
+      </section>
+    </article>
 
-<article id="p-metoder" hidden>
-<header class="top"><div class="in"><h1>Från vattenfall till agilt</h1><p class="goals">Efter sidan kan du jämföra vattenfall och agila metoder och förklara varför agilt ofta passar IT-projekt.</p></div></header>
-<section class="sec"><div class="in g2"><div><h2>Vattenfall: ett steg i taget</h2><div class="stairs"><div style="--i:0">Krav</div><div style="--i:1">Design</div><div style="--i:2">Konstruktion</div><div style="--i:3">Integration</div><div style="--i:4">Test</div><div style="--i:5">Installation</div></div><p style="margin-top:14px">Kunden får se resultatet först i slutet.</p></div>
-<div><h2>Agilt: lite bättre varje varv</h2><div class="iter"><div style="height:90px">Varv 1</div><div style="height:140px">Varv 2</div><div style="height:190px">Varv 3</div><div style="height:240px">Varv 4</div></div><p style="margin-top:14px">Kunden får se något användbart efter varje varv.</p></div></div></section>
-<section class="sec"><div class="in g2"><div><h2>Vattenfallsmodellen</h2><p>En traditionell, sekventiell metod från 1970-talet. Varje steg avslutas innan nästa börjar.</p><p><b>Bra:</b> lätt att förstå, tydlig struktur, fungerar i många branscher.</p><p><b>Dåligt:</b> låst och svårt att korrigera efter hand. Svårt att svara på när det blir klart och vad det kostar.</p></div><div><h2>Gantt-schema</h2><p>Den klassiska tidsplanen för ett vattenfallsprojekt. Här är ett exempel på tio veckor.</p><div class="gantt"><div><b>Vecka</b><span class="wks"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>10</b></span></div><div>Krav<i style="--s:0;--w:2"></i></div><div>Design<i style="--s:2;--w:2"></i></div><div>Konstruktion<i style="--s:4;--w:3"></i></div><div>Test<i style="--s:7;--w:2"></i></div><div>Installation<i style="--s:9;--w:1"></i></div></div></div><div class="todo"><div><h3>Uppgift: läs "Vattenfallsmodellen"</h3><p>När skulle du själv välja vattenfall? Motivera.</p></div><a class="bt" href="https://projektledning.se/vattenfallsmodellen/" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="me-vatten" data-done> Jag har läst</label></div><div class="todo"><div><h3>Uppgift: läs "Gantt-diagrammets grunder"</h3><p>Rita sedan ett eget Gantt-schema för något du ska göra i veckan.</p></div><a class="bt" href="https://asana.com/sv/resources/gantt-chart-basics" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="me-gantt" data-done> Jag har läst</label></div></div></section>
-<section class="sec"><div class="in"><h2>Lean: rötterna</h2><p>Lean betyder mager. Tanken är att göra rätt saker, till rätt pris, vid rätt tillfälle, och att ta bort allt som inte ger kunden något värde. Agila metoder har sina rötter här.</p><ol class="tl"><li><b>1924</b><div><h3>Vävstolen som stannar själv</h3><p>Uppfinnaren Sakichi Toyoda och sonen Kiichiro bygger en automatisk vävstol. Går en tråd av stannar den direkt, så att felet rättas innan det blir fler.</p></div></li><li><b>1937</b><div><h3>Toyota blir ett eget bilföretag</h3><p>Kiichiro Toyoda gör bilarna till ett eget företag, skilt från vävstolarna. Hans idé är att varje del ska komma precis när den behövs. Det kallas just-in-time.</p></div></li><li><b>Sent 1940-tal</b><div><h3>Ont om pengar efter kriget</h3><p>Toyota har inte råd med stora lager som de amerikanska biljättarna. Ingenjören Taiichi Ohno jagar därför allt slöseri. Han inspireras av snabbköp, där hyllan fylls på först när någon har tagit en vara. Den idén blir Kanban.</p></div></li><li><b>1990</b><div><h3>Lean blir ett begrepp</h3><p>Forskare från USA jämför världens bilfabriker och skriver boken The Machine That Changed the World. Toyotas sätt att arbeta blir känt som lean.</p></div></li><li><b>2000-talet</b><div><h3>Från fabrik till mjukvara</h3><p>Utvecklare märker att samma tankar fungerar för kod: små leveranser, snabb återkoppling och ständig förbättring.</p></div></li></ol><div class="g3"><div><h3>Slöseri</h3><p>Allt som kostar tid eller pengar utan att hjälpa kunden. Till exempel väntan, dubbelarbete, fel som måste göras om och funktioner som ingen använder.</p></div><div><h3>Just-in-time</h3><p>Gör det som behövs, när det behövs. I Kanban heter det pull: nästa steg hämtar arbete när det har plats.</p></div><div><h3>Kaizen</h3><p>Ständig förbättring i små steg. I Scrum märks det på varje Sprint Retrospective.</p></div></div><div class="todo"><div><h3>Uppgift: läs "Toyota Production System"</h3><p>På engelska. Vilka idéer känner du igen från agila metoder?</p></div><a class="bt" href="https://global.toyota/en/company/vision-and-philosophy/production-system/" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="me-toyota" data-done> Jag har läst</label></div><div class="todo"><div><h3>Uppgift: hitta slöseri</h3><p>Ge tre exempel på slöseri från ett jobb eller från skolan, till exempel väntan eller dubbelarbete. Hur skulle du minska det?</p><p class="tid">Enskilt, 10 min</p></div><label><input type="checkbox" id="g-sloseri" data-done> Klart</label></div></div></section>
-<section class="sec"><div class="in"><h2>Agil betyder lättrörlig</h2><ul><li><b>Iteration:</b> upprepning, man arbetar i varv</li><li><b>Inkrementellt:</b> man bygger på i små steg</li><li>Dynamisk utveckling i stället för allt i serie</li><li>Kunden är med mycket mer</li><li>Mer transparens, inåt och utåt</li></ul><div class="todo"><div><h3>Uppgift: se "What is Agile?"</h3><p>Video på engelska, 12 min. Skriv sedan med egna ord vad agil betyder.</p></div><a class="bt" href="https://www.youtube.com/watch?v=Z9QbYZh1YXY" target="_blank" rel="noopener">Öppna videon</a><label><input type="checkbox" id="me-agile" data-done> Jag har sett</label></div></div></section>
-<section class="sec"><div class="in"><h2>Agila manifestet, 2001</h2><p>Det är ingen metod utan ett förhållningssätt. Det högra har värde, men det vänstra värderas högre.</p><div class="pair"><b>Individer och interaktion</b><span>framför processer och verktyg</span></div><div class="pair"><b>Fungerande mjukvara</b><span>framför omfattande dokumentation</span></div><div class="pair"><b>Samarbete med kunden</b><span>framför att förhandla om kontrakt</span></div><div class="pair"><b>Reagera på förändringar</b><span>framför att följa en uppgjord plan</span></div>
-<h3 style="margin-top:22px">De 12 principerna i korthet</h3><div class="g2"><ol><li>Nöjd kund genom tidig och löpande leverans</li><li>Välkomna ändrade krav, även sent</li><li>Leverera ofta, hellre veckor än månader</li><li>Verksamhet och utvecklare arbetar ihop dagligen</li><li>Motiverade människor som får förtroende</li><li>Prata ansikte mot ansikte</li></ol><ol start="7"><li>Fungerande programvara är måttet på framsteg</li><li>Håll en takt som går att hålla länge</li><li>Bra teknik och design ger rörlighet</li><li>Enkelhet: gör inte mer än som behövs</li><li>Självorganiserande team ger bäst lösningar</li><li>Stanna upp regelbundet och förbättra</li></ol></div><div class="todo"><div><h3>Uppgift: läs "Agila manifestet"</h3><p>Läs originalet på svenska. Vilken av de fyra värderingarna tycker du är viktigast?</p></div><a class="bt" href="https://agilemanifesto.org/iso/sv/manifesto.html" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="me-manifest" data-done> Jag har läst</label></div><div class="todo"><div><h3>Uppgift: läs "De 12 principerna"</h3><p>Välj två principer och ge ett exempel på hur de kan märkas på en arbetsplats.</p></div><a class="bt" href="https://agilemanifesto.org/iso/sv/principles.html" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="me-princip" data-done> Jag har läst</label></div></div></section>
-<section class="sec"><div class="in"><h2>Övning: vattenfall eller agilt?</h2><div data-sort="metoder"></div><h3 style="margin-top:24px">Övning: agil i verkligheten</h3><p>Leta i 20 minuter efter jobbannonser med ordet "agil". Vad menar företagen med det?</p><label for="ann2">Det här hittade vi</label><textarea id="ann2" data-save></textarea></div></section>
-<section class="sec"><div class="in"><h2>Quiz</h2><div data-quiz="metoder"></div></div></section>
-</article>
+    <article id="page-projekt" hidden>
+      <header class="page-header">
+        <div class="inner">
+          <h1>Vad är ett projekt?</h1>
+          <p class="page-goal">
+            Efter sidan kan du förklara vad ett IT-projekt är, när projekt är en lämplig arbetsform och hur
+            tid, kostnad och omfattning hänger ihop.
+          </p>
+        </div>
+      </header>
 
-<article id="p-scrum" hidden>
-<header class="top"><div class="in"><h1>Scrum: 3-5-3-5-3</h1><p class="goals">Klicka på lapparna. Efter sidan kan du beskriva alla delar av Scrum och fördelarna med ramverket.</p></div></header>
-<section class="sec"><div class="in"><div class="row"><button class="q" id="hide" aria-pressed="false">Förhör mig: dölj orden</button></div><div class="sb"><div id="sboard"></div><div class="det" id="sdet" aria-live="polite"></div></div><div class="todo"><div><h3>Uppgift: rita Scrumtavlan ur minnet</h3><p>Ta ett tomt papper och skriv upp alla delar i 3-5-3-5-3. Rätta sedan mot tavlan här ovanför.</p><p class="tid">Enskilt, 10 min</p></div><label><input type="checkbox" id="g-tavla" data-done> Klart</label></div></div></section>
-<section class="sec"><div class="in g2"><div><h2>Vad är Scrum?</h2><p>Ett lättviktigt ramverk som hjälper människor att skapa värde när problemen är komplexa. Ken Schwaber och Jeff Sutherland presenterade det 1995. Scrumguiden kom 2010 och den senaste versionen är från 2020.</p><p>Namnet kommer från rugby, där laget flyttar bollen framåt tillsammans. Liknelsen är hämtad från en artikel av Takeuchi och Nonaka 1986.</p></div><div><h2>Tre grundpelare</h2><p>Scrum bygger på empiri, alltså erfarenhet.</p><ul><li><b>Transparens:</b> alla kan se läget</li><li><b>Inspektion:</b> vi granskar det ofta</li><li><b>Anpassning:</b> vi ändrar det som inte fungerar</li></ul></div><div class="todo"><div><h3>Uppgift: se "Intro to Scrum"</h3><p>Video på engelska, 9 min. Vilka av lapparna på Scrumtavlan nämns?</p></div><a class="bt" href="https://www.youtube.com/watch?v=XU0llRltyFM" target="_blank" rel="noopener">Öppna videon</a><label><input type="checkbox" id="sc-intro" data-done> Jag har sett</label></div><div class="todo"><div><h3>Uppgift: läs "Scrumguiden"</h3><p>Pdf på svenska. Det är källan till allt på den här sidan. Läs om roller och aktiviteter.</p></div><a class="bt" href="https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Swedish.pdf" target="_blank" rel="noopener">Öppna guiden</a><label><input type="checkbox" id="sc-guide" data-done> Jag har läst</label></div><div class="todo"><div><h3>Uppgift: läs "The New New Product Development Game"</h3><p>Artikeln bakom namnet Scrum, på engelska. Läs inledningen.</p></div><a class="bt" href="https://hbr.org/1986/01/the-new-new-product-development-game" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="sc-hbr" data-done> Jag har läst</label></div></div></section>
-<section class="sec"><div class="in"><h2>En sprint på två veckor</h2><p>Två veckor är vanligt. Scrumguiden tillåter upp till en månad.</p><div class="spr"><div><h3>Vecka 1</h3><div class="wk"><div><b>Måndag</b><span style="background:var(--b)">Sprint Planning</span></div><div><b>Tisdag</b><span style="background:var(--o)">Daily Scrum</span></div><div><b>Onsdag</b><span style="background:var(--o)">Daily Scrum</span></div><div><b>Torsdag</b><span style="background:var(--o)">Daily Scrum</span></div><div><b>Fredag</b><span style="background:var(--o)">Daily Scrum</span></div></div></div><div><h3>Vecka 2</h3><div class="wk"><div><b>Måndag</b><span style="background:var(--o)">Daily Scrum</span></div><div><b>Tisdag</b><span style="background:var(--o)">Daily Scrum</span></div><div><b>Onsdag</b><span style="background:var(--o)">Daily Scrum</span></div><div><b>Torsdag</b><span style="background:var(--o)">Daily Scrum</span></div><div><b>Fredag</b><span style="background:var(--o)">Daily Scrum</span><span style="background:var(--p)">Sprint Review</span><span style="background:var(--y)">Sprint Retro&shy;spective</span></div></div></div></div><div class="scroll"><table class="stack"><thead><tr><th>När</th><th>Vad</th><th>Längd</th><th>Frågan man svarar på</th></tr></thead><tbody><tr><td data-l="När">Dag 1</td><td data-l="Vad">Sprint Planning</td><td data-l="Längd">4 h</td><td data-l="Frågan">Varför är sprinten värdefull? Vad hinner vi? Hur gör vi?</td></tr><tr><td data-l="När">Varje dag</td><td data-l="Vad">Daily Scrum</td><td data-l="Längd">15 min</td><td data-l="Frågan">Är vi på väg mot Sprint Goal?</td></tr><tr><td data-l="När">Sista dagen</td><td data-l="Vad">Sprint Review</td><td data-l="Längd">2 h</td><td data-l="Frågan">Vad har vi gjort och vad gör vi härnäst?</td></tr><tr><td data-l="När">Allra sist</td><td data-l="Vad">Sprint Retrospective</td><td data-l="Längd">1,5 h</td><td data-l="Frågan">Hur kan vi arbeta bättre?</td></tr></tbody></table></div><h3 style="margin-top:26px">Övning: lägg sprinten i rätt ordning</h3><div class="row" id="ord"></div><p id="ordt" aria-live="polite"></p><label for="sp">Återberätta nu sprinten med egna ord. Få med alla fem begreppen.</label><textarea id="sp" data-save></textarea><div class="todo"><div><h3>Uppgift: läs "What is Scrum?"</h3><p>Från Atlassian, på engelska. Läs om sprinten och jämför med schemat här ovanför.</p></div><a class="bt" href="https://www.atlassian.com/agile/scrum" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="sc-atl" data-done> Jag har läst</label></div><div class="todo"><div><h3>Uppgift: planera en egen sprint</h3><p>Planera dina studier de kommande två veckorna. Skriv ett Sprint Goal, minst fem poster i en Sprint Backlog och en Definition of Done.</p><p class="tid">Enskilt, 20 min</p></div><label><input type="checkbox" id="g-sprint" data-done> Klart</label></div></div></section>
-<section class="sec"><div class="in"><h2>Sprintsimulator: Kåffi bygger en app</h2><p>Kaffebaren Kåffi vill ha en app där kunderna kan beställa kaffe. Följ teamet genom tre sprintar. Klicka på en person för att göra personen sjuk, ledig eller frisk igen.</p>
-<div class="row"><button id="sxrun">Starta</button><button class="q" id="sxday">En dag framåt</button><button class="q" id="sxall">Hela sprinten</button><button class="q" id="sxres">Börja om</button></div>
-<h3 id="sxh" class="sxh"></h3><p id="sxgoal"></p><div id="sxdays"></div><p id="sxwhat" aria-live="polite"></p><div id="sxretro"></div>
-<div id="sxppl"></div>
-<div id="sxb" tabindex="0" role="region" aria-label="Scrumtavla"></div>
-<div class="st" id="sxst"></div>
-<h3 style="margin-top:18px">Det här har hänt</h3><ul id="sxlog"></ul>
-<div class="g3"><div><label for="sxplan">Hur mycket ska teamet planera?</label><select id="sxplan"><option value=".8">Försiktigt</option><option value="1" selected>Lagom</option><option value="1.5">För mycket</option></select><span class="hint" id="sxtgt"></span></div><div><label for="sxabs">Frånvaro</label><select id="sxabs"><option value="0">Ingen</option><option value=".07" selected>Ibland</option><option value=".2">Ofta</option></select></div><div><label for="sxspd">Hastighet</label><select id="sxspd"><option value="260">Långsam</option><option value="130" selected>Normal</option><option value="45">Snabb</option></select></div></div>
-<h3 style="margin-top:22px">Sprintarna</h3><div class="scroll"><table><thead><tr><th>Sprint</th><th class="num">Planerat</th><th class="num">Klart</th><th class="num">Dagar borta</th><th>Nådde målet</th></tr></thead><tbody id="sxtab"></tbody></table></div><p class="hint" id="sxnone">Här kommer en rad för varje sprint.</p>
-<h3 style="margin-top:22px">Fundera på</h3><ul><li>Vad händer med sprintmålet när någon blir sjuk?</li><li>När är det bättre att planera lite mindre?</li><li>Vilka kort borde teamet ta först om bara två utvecklare är på plats?</li></ul>
-<p class="hint">Simulatorn är förenklad. Poäng är teamets uppskattning av hur stort ett kort är. De är vanliga, men inget krav i Scrum. Planen är en prognos: kort som inte blir klara går tillbaka till produktbackloggen. Dagar borta gäller utvecklarna. Slumpen gör varje omgång olika.</p></div></section>
-<section class="sec"><div class="in g3"><div><h2>Scrum Master hjälper teamet</h2><p>Coachar till självledarskap, tar bort hinder och ser till att mötena blir av.</p></div><div><h2>Product Owner</h2><p>Får hjälp med tydligt mål, bra ordning i backloggen och samarbete med intressenter.</p></div><div><h2>Organisationen</h2><p>Får utbildning i Scrum, och hinder mellan intressenter och team röjs bort.</p></div><div class="todo"><div><h3>Uppgift: se "Agile Product Ownership in a Nutshell"</h3><p>Video på engelska, 16 min. Varför måste en Product Owner kunna säga nej?</p></div><a class="bt" href="https://www.youtube.com/watch?v=502ILHjX9EE" target="_blank" rel="noopener">Öppna videon</a><label><input type="checkbox" id="sc-po" data-done> Jag har sett</label></div></div></section>
-<section class="sec"><div class="in g2"><div><h2>Fördelar</h2><ul><li>Värde levereras ofta</li><li>Fel upptäcks tidigt</li><li>Kunden kan påverka under resans gång</li><li>Teamet förbättras varje sprint</li></ul></div><div><h2>Vad Scrum inte är</h2><p>Scrum löser inte alla problem. Det gör problemen synliga så att ni kan förbättra processen. Det är inte heller en heltäckande teknik. Inom ramarna får man röra sig fritt, eller som Ken Schwaber säger: "Make it yours!"</p></div><div class="todo"><div><h3>Uppgift: läs "Prioritera, fokusera, leverera"</h3><p>Pdf på svenska. Läs om Scrum och lägg till en fördel på listan.</p></div><a class="bt" href="https://www.crisp.se/wp-content/uploads/2026/03/Prioritera-fokuser-leverera19_web.pdf" target="_blank" rel="noopener">Öppna guiden</a><label><input type="checkbox" id="sc-crisp" data-done> Jag har läst</label></div></div></section>
-<section class="sec"><div class="in"><h2>Quiz</h2><div data-quiz="scrum"></div></div></section>
-</article>
+      <section class="section">
+        <div class="inner">
+          <h2>Fyra saker kännetecknar ett projekt</h2>
+          <div class="grid-4">
+            <div class="note">
+              <h3>Målstyrt</h3>
+              <p>Det finns ett specifikt och mätbart mål.</p>
+            </div>
+            <div class="note note-pink">
+              <h3>Egen budget</h3>
+              <p>Pengar och resurser är avsatta för just det här.</p>
+            </div>
+            <div class="note note-blue">
+              <h3>Tidsbegränsat</h3>
+              <p>Det finns en start och ett slut.</p>
+            </div>
+            <div class="note note-orange">
+              <h3>Tillfällig organisation</h3>
+              <p>Gruppen sätts ihop för uppgiften och upplöses sedan.</p>
+            </div>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "Vad är ett projekt?"</h3>
+              <p>Jämför artikeln med de fyra kännetecknen här ovanför. Vad känner du igen?</p>
+            </div>
+            <a class="button-link" href="https://projektledning.se/projekt/" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="las-projekt" data-done> Jag har läst</label>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: beskriv ett eget projekt</h3>
+              <p>
+                Välj något du har gjort, till exempel en flytt eller en resa. Vad var mål, budget, tid och
+                organisation? Var det verkligen ett projekt?
+              </p>
+              <p class="task-time">Enskilt, 10 min</p>
+            </div>
+            <label><input type="checkbox" id="g-eget" data-done> Klart</label>
+          </div>
+        </div>
+      </section>
 
-<article id="p-kanban" hidden>
-<header class="top"><div class="in"><h1>Kanban på kaffebaren Kåffi</h1><p class="goals">Kåffi har precis öppnat på Mölndalsvägen. Följ berättelsen och hitta vad som gör att kaffet kommer fram snabbast.</p></div></header>
-<section class="sec"><div class="in"><div class="row" id="chap"></div><p id="chapt" aria-live="polite" style="min-height:3.2em"></p><div id="staff" aria-label="Personal"></div><div id="kb"></div><div class="st" id="kst"></div>
-<div class="row" style="margin-top:16px"><button id="krun">Starta</button><button class="q" id="kadd">Lägg till en beställning i kassan</button><button class="q" id="khour">Kör en timme</button><button class="q" id="kres">Börja om</button></div>
-<div class="g4"><div><label for="kw">WIP-gräns i Göra kaffe: <span id="kwv"></span></label><input type="range" id="kw" min="1" max="8"></div><div><label for="kr">Kunder</label><select id="kr"><option value="4.5">Lugnt</option><option value="1.5">Rusning</option></select></div><div><label for="kg">Greger</label><select id="kg"><option value="0">Inte anställd</option><option value="1">Kassan</option><option value="2">Kassan och bryggkaffe</option></select></div><div><label for="kp">Arbetssätt</label><select id="kp"><option value="1">Pull: hämta när det finns plats</option><option value="0">Push: skicka vidare direkt</option></select></div></div>
-<label class="row" style="margin-top:12px"><input type="checkbox" id="kl"> Anställ Lily, ninja coffee maker</label>
-<h3>Dina timmar</h3><div class="scroll"><table><thead><tr><th>Inställning</th><th class="num">Serverade</th><th class="num">Kvar i kö</th><th class="num">Väntetid</th></tr></thead><tbody id="klog"></tbody></table></div>
-<p class="hint" style="margin-top:10px">"Kör en timme" börjar alltid från en tom bar med samma kunder, så att du kan jämföra. Simulatorn är förenklad: att ta betalt tar mellan 1 och 1,5 minuter, olika för varje kund. Ungefär en gång av 20 står kassan still, och lika ofta ett kaffe. Då tar det tre gånger så lång tid. Dessutom gäller att den som växlar mellan många saker samtidigt tappar fart. Väntetid är snittet för dem som hunnit få sitt kaffe.</p></div></section>
-<section class="sec"><div class="in g2"><div><h2>Vad är Kanban?</h2><p>Kanban utvecklades av en ingenjör på Toyota i slutet av 1940-talet. Ordet brukar översättas med tavla.</p><p>Det är ingen process, utan en metod för att gradvis förbättra den process du redan har. Det fungerar i IT, rekrytering, marknadsföring och försäljning.</p></div><div><h2>Fyra grundprinciper</h2><ol><li><b>Börja där ni är.</b> Kartlägg hur ni jobbar nu.</li><li><b>Förändra i små steg.</b> Det är ett maraton.</li><li><b>Respektera roller som finns.</b> Ni behöver inte börja om.</li><li><b>Uppmuntra ledarskap på alla nivåer.</b> Alla får ta initiativ.</li></ol></div><div class="todo"><div><h3>Uppgift: se "What is Kanban?"</h3><p>Video på engelska, 6 min. Hur skulle en Kanban-tavla se ut för ditt plugg?</p></div><a class="bt" href="https://www.youtube.com/watch?v=iVaFVa7HYj4" target="_blank" rel="noopener">Öppna videon</a><label><input type="checkbox" id="ka-video" data-done> Jag har sett</label></div><div class="todo"><div><h3>Uppgift: läs "The Official Guide to the Kanban Method"</h3><p>På engelska. Läs om principer och praktiker och jämför med den här sidan.</p></div><a class="bt" href="https://kanban.university/kanban-guide/" target="_blank" rel="noopener">Öppna guiden</a><label><input type="checkbox" id="ka-guide" data-done> Jag har läst</label></div></div></section>
-<section class="sec"><div class="in"><h2>Sex grundpraktiker, och hur de syns på Kåffi</h2><div class="g3"><div class="n"><h3>Visualisera flödet</h3><p>Varje beställning blir ett kort som flyttas från kön till servering.</p></div><div class="n p"><h3>Begränsa WIP</h3><p>Bestäm hur många kort som får ligga i en kolumn. Färre saker samtidigt ger fokus och kortare väntan.</p></div><div class="n b"><h3>Hantera flödet</h3><p>Översvämmas en kolumn är den flaskhalsen. Med pull ber steget efter om nytt arbete när det har plats.</p></div><div class="n o"><h3>Gör reglerna tydliga</h3><p>När är något klart? Var står termosmuggarna? Skriv ner det vid tavlan.</p></div><div class="n l"><h3>Återkoppla</h3><p>Vad fungerar? Behöver ett moment ändras eller tas bort?</p></div><div class="n"><h3>Kaizen</h3><p>Ständig förbättring. Bli bättre över tid, låt teamet hitta lösningarna.</p></div></div><div class="todo"><div><h3>Uppgift: se "The resource utilization trap"</h3><p>Video på engelska, 6 min. Varför går det inte snabbare när alla har fullt upp?</p></div><a class="bt" href="https://www.youtube.com/watch?v=CostXs2p6r0" target="_blank" rel="noopener">Öppna videon</a><label><input type="checkbox" id="ka-trap" data-done> Jag har sett</label></div><div class="todo"><div><h3>Uppgift: läs "WIP limits"</h3><p>På engelska. Testa sedan vilken WIP-gräns som fungerar bäst på Kåffi.</p></div><a class="bt" href="https://www.atlassian.com/agile/kanban/wip-limits" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="ka-wip" data-done> Jag har läst</label></div></div></section>
-<section class="sec"><div class="in"><h2>Övning: Kåffi börjar servera mackor</h2><p>Larizza, en mack-drottning, blir fjärde anställd. Hur ser den nya tavlan ut? Vilka kolumner behövs, och vilka WIP-gränser sätter ni?</p><details style="margin-top:10px"><summary>Visa ett förslag</summary><p style="margin-top:8px">Kö, Kassa, sedan två spår: Göra kaffe (gräns 3) och Göra macka (gräns 1), och till sist Servera. En beställning med båda serveras först när båda korten är klara. Andra lösningar kan vara lika bra.</p></details></div></section>
-<section class="sec"><div class="in"><h2>Scrumban: det bästa från båda</h2><p>Sprintar och planering som startar när de behövs, dagliga möten, retrospectives, kort i storlek XS till XL och WIP-gränser.</p><div class="g2"><div><h3>Fördelar</h3><ul><li>Friare än Scrum</li><li>Transparens i projektet</li><li>Mindre överbelastning tack vare WIP-gränser</li></ul></div><div><h3>Nackdelar</h3><ul><li>Kan kännas rörigt utan fasta roller</li><li>Ingen har ett uttalat ledaransvar</li></ul></div></div></div></section>
-<section class="sec"><div class="in"><h2>Quiz</h2><div data-quiz="kanban"></div></div></section>
-</article>
+      <section class="section">
+        <div class="inner grid-2">
+          <div>
+            <h2>Projekttriangeln</h2>
+            <p>
+              Tid, kostnad och omfattning påverkar varandra. Ändrar du ett hörn måste minst ett annat ge
+              efter, annars är det kvaliteten som tar smällen.
+            </p>
+            <div class="row" id="triangle-buttons"></div>
+            <p id="triangle-effect" aria-live="polite"></p>
+          </div>
+          <svg viewBox="0 -20 360 270" role="img" aria-label="Triangel med hörnen tid, kostnad och omfattning" style="width:100%;max-height:300px">
+            <path d="M180 50 320 205 40 205Z" fill="#ffd94a" stroke="#1d1a2b" stroke-width="3"/>
+            <text x="180" y="165" text-anchor="middle" font-size="18" font-weight="700" fill="#1d1a2b">
+              Kvalitet
+            </text>
+            <g font-size="18" font-weight="700" fill="currentColor" text-anchor="middle">
+              <text x="180" y="12">Tid</text>
+              <text x="62" y="236">Kostnad</text>
+              <text x="290" y="236">Omfattning</text>
+            </g>
+            <circle data-corner="0" cx="180" cy="50" r="12" fill="currentColor"/>
+            <circle data-corner="1" cx="40" cy="205" r="12" fill="#1d1a2b"/>
+            <circle data-corner="2" cx="320" cy="205" r="12" fill="#1d1a2b"/>
+          </svg>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "Projekttriangeln"</h3>
+              <p>
+                Läs om tid, kostnad och omfattning. Kom sedan på ett eget exempel där ett hörn måste ge efter.
+              </p>
+            </div>
+            <a class="button-link" href="https://projektledning.se/projekttriangeln/" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="las-triangel" data-done> Jag har läst</label>
+          </div>
+        </div>
+      </section>
 
-<article id="p-valj" hidden>
-<header class="top"><div class="in"><h1>Välj rätt arbetssätt</h1><p class="goals">Efter sidan kan du jämföra metoderna, välja en och motivera valet. Det är det som skiljer VG från G.</p></div></header>
-<section class="sec"><div class="in"><h2>Jämför</h2><table class="stack"><thead><tr><th></th><th>Vattenfall</th><th>Scrum</th><th>Kanban</th><th>Scrumban</th></tr></thead><tbody id="cmp"></tbody></table><div class="todo"><div><h3>Uppgift: se "Scrum vs Kanban"</h3><p>Video på engelska, 5 min. Nämn två likheter och två skillnader.</p></div><a class="bt" href="https://www.youtube.com/watch?v=rIaz-l1Kf8w" target="_blank" rel="noopener">Öppna videon</a><label><input type="checkbox" id="va-video" data-done> Jag har sett</label></div><div class="todo"><div><h3>Uppgift: läs "Kanban vs. Scrum"</h3><p>Från Atlassian, på engelska. Vilken metod skulle passa bäst för er grupp, och varför?</p></div><a class="bt" href="https://www.atlassian.com/agile/kanban/kanban-vs-scrum" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="va-atl" data-done> Jag har läst</label></div></div></section>
-<section class="sec"><div class="in g2"><div><h2>Är Kanban en projektmetod?</h2><p><b>Nej.</b> Ett projekt kräver start och slut, omfattning, planering, budget och oftast en projektledare. Det säger Kanban inget om.</p><p>Men Kanban används ofta <b>inuti</b> projekt: för att följa uppgifter, visa flödet och minska överbelastning.</p></div><div><h2>Vart tar projektledaren vägen?</h2><p><b>I Scrum</b> finns rollen inte. Ansvaret delas mellan Product Owner, Scrum Master och Developers.</p><p><b>I Kanban</b> ändras inga roller. Finns det en projektledare är hen kvar.</p></div></div></section>
-<section class="sec"><div class="in"><h2>Övning: vad passar bäst?</h2><div data-sort="valj"></div></div></section>
-<section class="sec"><div class="in"><h2>Prova en egen tavla</h2><p>Du förstår Kanban bäst när du själv har flyttat några kort. Gör de två uppgifterna i ordning.</p><div class="todo"><div><h3>Uppgift: läs "Kom igång med Trello"</h3><p>På engelska. Skapa en tavla med listorna Todo, Ongoing och Done.</p></div><a class="bt" href="https://trello.com/guide" target="_blank" rel="noopener">Öppna guiden</a><label><input type="checkbox" id="va-trello" data-done> Jag har läst</label></div><div class="todo"><div><h3>Uppgift: läs "User stories"</h3><p>På engelska. Skriv tre egna: "Som [roll] vill jag [mål] så jag kan [behov]". Lägg dem på tavlan.</p></div><a class="bt" href="https://www.atlassian.com/agile/project-management/user-stories" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="va-story" data-done> Jag har läst</label></div></div></section>
-<section class="sec"><div class="in"><h2>Quiz</h2><div data-quiz="valj"></div></div></section>
-</article>
+      <section class="section">
+        <div class="inner">
+          <h2>En generell projektmodell</h2>
+          <p>Projektet går genom tydliga faser. Mellan faserna fattas ett beslut: ska vi fortsätta?</p>
+          <div class="phases">
+            <div class="note">
+              <h3>Idé</h3>
+              Beslut: ska vi initiera projektet?
+            </div>
+            <div class="note note-pink">
+              <h3>Förstudie</h3>
+              Beslut: ska vi inleda planeringen?
+            </div>
+            <div class="note note-blue">
+              <h3>Planering</h3>
+              Beslut: ska vi starta genomförandet?
+            </div>
+            <div class="note note-orange">
+              <h3>Genomförande</h3>
+              Beslut: ska vi godkänna överlämningen?
+            </div>
+            <div class="note note-lilac">
+              <h3>Avslut</h3>
+              Beslut: ska vi avsluta projektet?
+            </div>
+            <div class="note">
+              <h3>Effekt</h3>
+              Gav det den nytta vi ville ha?
+            </div>
+          </div>
+        </div>
+      </section>
 
-<article id="p-ordlista" hidden>
-<header class="top"><div class="in"><h1>Ordlista och repetition</h1><p class="goals">Slå upp begrepp, testa dig på hela kursen och bocka av betygskriterierna.</p></div></header>
-<section class="sec"><div class="in"><h2>Ordlista</h2><label for="gs">Sök begrepp</label><input id="gs" type="search" style="max-width:420px"><dl id="gl"></dl></div></section>
-<section class="sec"><div class="in"><h2>Slutquiz</h2><p>Femton slumpade frågor från hela kursen.</p><button id="fq">Nytt slutquiz</button><div id="final" style="margin-top:14px"></div></div></section>
-<section class="sec"><div class="in g2"><div><h2>Kan jag det här? Godkänd</h2><div class="chk" data-chk="g"></div></div><div><h2>Väl godkänd</h2><p>Allt för G, och dessutom:</p><div class="chk" data-chk="vg"></div></div></div></section>
-</article>
-</main>
-<footer><div class="in"><p>Dina svar och kryss sparas bara i den här webbläsaren. Scrum enligt Scrumguiden 2020 av Ken Schwaber och Jeff Sutherland.</p></div></footer>
+      <section class="section">
+        <div class="inner grid-2">
+          <div>
+            <h2>Styrkor</h2>
+            <ul>
+              <li>Tydligt mål och tydligt slut</li>
+              <li>Rätt kompetens samlas kring en uppgift</li>
+              <li>Beslutspunkter gör att man kan stoppa i tid</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Svagheter</h2>
+            <ul>
+              <li>Konkurrerar med det vanliga arbetet om folk och tid</li>
+              <li>Kunskap kan gå förlorad när gruppen upplöses</li>
+              <li>Passar dåligt för arbete som aldrig tar slut</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-<script>{
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const KEY='pskurs1';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-S.txt??={};S.chk??={};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const P=[['start','Start'],['projekt','Projekt'],['projektledning','Projektledning'],['metoder','Metoder'],['scrum','Scrum'],['kanban','Kanban'],['valj','Välj rätt'],['ordlista','Repetition']];
+      <section class="section">
+        <div class="inner">
+          <h2>Övning: projekt eller inte?</h2>
+          <div data-sort="projekt"></div>
+        </div>
+      </section>
 
-/* quiz: rätt svar står först i listan, blandas vid visning */
-const Q={
-projekt:[
-['Vilket av detta är ett projekt?',['Byta affärssystem före 1 juni','Svara i kundsupporten','Göra månadens löner'],'Det har ett mål, ett slut och kräver en tillfällig grupp. De andra återkommer hela tiden.'],
-['Vad menas med tillfällig organisation?',['Gruppen upplöses när målet är nått','Företaget hyr sina lokaler','Alla är timanställda'],'Gruppen finns bara för projektets skull.'],
-['Kunden vill ha fler funktioner men samma slutdatum. Vad händer enligt projekttriangeln?',['Kostnaden ökar eller kvaliteten sjunker','Ingenting, om teamet är bra','Tiden blir kortare'],'Ökar omfattningen och tiden är låst måste något annat ge efter.'],
-['Vad är en beslutspunkt?',['Ett tillfälle att avgöra om projektet ska fortsätta','Projektets sista dag','Ett möte där teamet väljer ledare'],'Mellan faserna beslutar man om man ska gå vidare.'],
-['Vilken fas kommer direkt efter förstudien?',['Planering','Genomförande','Avslut'],'Idé, förstudie, planering, genomförande, avslut, effekt.'],
-["Vilket mål går att mäta?",["Sänka svarstiden till två timmar före mars","Bli mycket bättre på kundservice","Göra kunderna gladare än i dag"],"Det finns en siffra och ett datum, så ni vet om ni har lyckats."],
-["När passar projekt dåligt som arbetsform?",["När arbetet aldrig tar slut","När det finns ett slutdatum","När flera kompetenser behövs"],"Löpande arbete har inget slut och ingen tillfällig grupp."],
-["Budgeten minskar, men allt ska fortfarande göras. Vad händer troligast?",["Det tar längre tid","Det går snabbare","Kvaliteten ökar"],"Mindre pengar ger ofta färre personer, och då räcker inte tiden."]],
-projektledning:[
-['Vem ansvarar för att driva projektet från start till mål?',['Projektledaren','Beställaren','Kunden'],'Projektledaren driver arbetet. Beställaren vill ha resultatet.'],
-['Vad är en projektmetodik?',['En samling metoder, tekniker och system','Ett datorprogram för tidsplaner','Ett avtal med kunden'],'En metod är ett sätt att leda. Metodiken är samlingen.'],
-['Vad är ett beroende (dependency)?',['När en uppgift kräver att en annan är klar','När teamet litar på ledaren','När budgeten är låst'],'Projektledaren måste hitta dem tidigt, annars får man vänta.'],
-['Vem fattar normalt beslut om projektet ska starta?',['Beställaren','Utvecklaren','Scrum Mastern'],'Beställaren äger målet och pengarna.'],
-['Varför använder man en metodik?',['Så att alla vet hur arbetet ska gå till','För att slippa planera','För att projektet ska bli billigast'],'Struktur, tydlig arbetsgång och bättre kommunikation.'],
-["Vad är projektteamets uppgift?",["Göra arbetet och bedöma hur lång tid det tar","Bestämma hur stor budgeten ska vara","Ta emot och betala för leveransen"],"Teamet kan arbetet bäst och vet vad som är rimligt."],
-["Tidsplanen är på väg att spricka. Vad bör projektledaren göra?",["Berätta det tidigt för beställaren","Vänta och hoppas att det löser sig","Säga det när projektet är klart"],"Ju tidigare problemet är känt, desto fler lösningar finns."],
-["Vilka tre ord sammanfattar projektledarens arbete?",["Planera, organisera och leda","Köpa, bygga och sälja","Testa, mäta och betala"],"Det är de tre delarna på sidan."]],
-metoder:[
-['Vad är typiskt för vattenfall?',['Ett steg avslutas innan nästa börjar','Kunden ser resultat varje vecka','Kraven ändras ofta'],'Vattenfall är sekventiellt.'],
-['Vad betyder iteration?',['Upprepning','Leverans','Förändring'],'Man arbetar i varv.'],
-['Vad är agila manifestet?',['Ett förhållningssätt med fyra värderingar','En steg för steg-metod','En certifiering'],'Det är ett tankesätt. Scrum är ett sätt att omsätta det.'],
-['Vad säger manifestet om dokumentation?',['Den har värde, men fungerande mjukvara väger tyngre','Den är förbjuden','Den ska skrivas först'],'Det högra har värde, det vänstra värderas mer.'],
-['Var har agila metoder sina rötter?',['I Lean från Toyota','I Gantt-schemat','I vattenfallsmodellen'],'Lean handlar om rätt saker vid rätt tillfälle.'],
-["Vad visar ett Gantt-schema?",["Vilka aktiviteter som görs när","Vem som bestämmer i projektet","Hur nöjd kunden är"],"Varje aktivitet är en stapel på en tidslinje."],
-["Vad betyder inkrementellt?",["Att bygga på i små steg","Att göra allt på en gång","Att börja om från början"],"Varje steg lägger till något som går att använda."],
-["Vad räknas som slöseri i Lean?",["Allt som inte ger kunden värde","Alla kostnader i företaget","All tid som går åt till test"],"Till exempel väntan, dubbelarbete och funktioner som ingen använder."]],
-scrum:[
-['Vem rangordnar Product Backlog?',['Product Owner','Scrum Master','Chefen'],'Product Owner ansvarar för att maximera produktens värde.'],
-['Hur lång får en sprint vara?',['Högst en månad','Alltid två veckor','Så länge som behövs'],'Två veckor är vanligt, men gränsen är en månad.'],
-['Vilket möte handlar om hur teamet arbetar ihop?',['Sprint Retrospective','Sprint Review','Daily Scrum'],'Review granskar produkten. Retrospective granskar arbetssättet.'],
-['Vad krävs för att något ska räknas som ett increment?',['Att det uppfyller Definition of Done','Att kunden har betalat','Att sprinten är slut'],'Utan Definition of Done är det inte klart.'],
-['Vilka tar fram Sprint Goal?',['Hela Scrumteamet','Bara Scrum Mastern','Intressenterna'],'Det görs tillsammans under Sprint Planning.'],
-["Vilka är Scrums tre grundpelare?",["Transparens, inspektion och anpassning","Tid, kostnad och omfattning","Fokus, mod och respekt"],"Tid, kostnad och omfattning är projekttriangeln. Fokus, mod och respekt hör till värderingarna."],
-["Hur långt är ett Daily Scrum?",["15 minuter","En timme","Så långt som behövs"],"Det är kort för att hålla fokus på Sprint Goal."],
-["Vem ser till att hinder för teamet röjs bort?",["Scrum Master","Product Owner","Intressenterna"],"Scrum Master ansvarar för att teamet blir effektivt."]],
-kanban:[
-['Vad gör en WIP-gräns?',['Begränsar hur mycket som pågår samtidigt','Sätter en deadline','Bestämmer vem som gör vad'],'WIP betyder Work In Progress.'],
-['Vad innebär pull?',['Steget efter hämtar arbete när det har plats','Chefen delar ut arbete','Man skickar vidare så fort man kan'],'Det var därför Kajsa blev arg på Greger: han körde push.'],
-['Kolumnen Göra kaffe svämmar över. Vad är den?',['En flaskhals','En sprint','En buffert'],'Där fastnar flödet, så där ska ni förbättra.'],
-['Vad är kaizen?',['Ständig förbättring','En tavla','Ett startmöte'],'Bättre över tid, inte bäst från början.'],
-['Hur inför man Kanban?',['Utgå från hur ni jobbar i dag','Byt alla roller första dagen','Börja med en sprint'],'Första principen: börja där ni är.'],
-["Vad menas med att visualisera flödet?",["Att varje uppgift blir ett kort på en tavla","Att man filmar hur teamet arbetar","Att man ritar den färdiga produkten"],"Då ser alla vad som pågår och var det tar stopp."],
-["Vad händer ofta när alla har många saker på gång samtidigt?",["Varje sak tar längre tid","Allt blir klart snabbare","Kön försvinner"],"Den som växlar mellan många uppgifter tappar fart, precis som Kajsa."],
-["Vad händer med rollerna när man inför Kanban?",["De som finns behålls","Alla får nya roller","Man utser en Scrum Master"],"Tredje principen: respektera roller som redan finns."]],
-valj:[
-['Varför är Kanban ingen projektmetod?',['Den saknar start, slut och budget','Den är för gammal','Den kräver en tavla'],'Däremot passar den bra inuti ett projekt.'],
-['Vem är projektledare i Scrum?',['Rollen finns inte, ansvaret delas','Scrum Master','Product Owner'],'Product Owner, Scrum Master och Developers delar på det.'],
-['Supporten får ärenden hela tiden, i oförutsägbar ordning. Vad passar?',['Kanban','Vattenfall','Scrum'],'Ett ständigt flöde utan slut passar Kanban.'],
-['Vad är en nackdel med Scrumban?',['Det kan bli rörigt utan fasta roller','Det saknar tavla','Det tillåter inga möten'],'Ingen har ett uttalat ledaransvar.'],
-['När passar vattenfall bäst?',['När kraven är kända och låsta från början','När kunden ofta ändrar sig','När arbetet aldrig tar slut'],'Med fasta krav går det att planera alla steg i förväg.'],
-["Vilken är den största risken med vattenfall?",["Att fel upptäcks sent","Att det blir för många möten","Att inga krav skrivs ner"],"Kunden får se resultatet först i slutet."],
-["Vad begränsar hur mycket man gör samtidigt i Kanban?",["WIP-gränsen","Sprint Goal","Budgeten"],"I Scrum är det i stället sprinten som sätter gränsen."],
-["Vad lånar Scrumban från Kanban?",["WIP-gränser","Rollen Product Owner","Fasta sprintar"],"Dagliga möten och retrospectives kommer från Scrum."]]};
-Q.start=[Q.projekt[0],Q.projektledning[0],Q.metoder[0],Q.scrum[2],Q.kanban[0],Q.projekt[2],Q.scrum[0],Q.kanban[1]];
-function quiz(box,qs,done){box.textContent='';let n=0,r=0;const sum=el('p');sum.setAttribute('aria-live','polite');
- qs.forEach((q,i)=>{const d=el('div','qz');d.append(el('b',0,(i+1)+'. '+q[0]));const ops=el('div','ops'),fb=el('p');fb.setAttribute('aria-live','polite');fb.style.marginTop='8px';
-  shuf(q[1]).forEach(t=>{const b=el('button','q',t);b.onclick=()=>{const ok=t===q[1][0];n++;r+=ok;$$('button',ops).forEach(x=>{x.disabled=true;if(x.textContent===q[1][0])x.classList.add('r')});if(!ok)b.classList.add('w');fb.append(el('span',ok?'ok':'no',ok?'Rätt. ':'Inte riktigt. '),q[2]);
-   if(n===qs.length){sum.append(el('b',0,r+' av '+qs.length+' rätt. '));const a=el('button','q','Gör om');a.onclick=()=>quiz(box,qs,done);sum.append(a);done&&done(r)}};ops.append(b)});
-  d.append(ops,fb);box.append(d)});box.append(sum)}
-$$('[data-quiz]').forEach(b=>{const k=b.dataset.quiz;quiz(b,Q[k],k==='start'?null:r=>{b.append(el('p',r/Q[k].length>=.8?'ok':0,r/Q[k].length>=.8?'Bra jobbat! Du kan gå vidare till nästa sida.':'Läs igenom sidan igen och gör om quizet.'))})});
-const all=Object.entries(Q).filter(([k])=>k!=='start').flatMap(x=>x[1]);
-$('#fq').onclick=()=>quiz($('#final'),shuf(all).slice(0,15));$('#fq').click();
+      <section class="section">
+        <div class="inner">
+          <h2>Quiz</h2>
+          <div data-quiz="projekt"></div>
+        </div>
+      </section>
+    </article>
 
-/* sorteringsövningar */
-const SORT={
-projekt:[['Projekt','Inte projekt'],[['Lansera en ny webbutik före Black Friday',0,'Tydligt mål och slutdatum.'],['Ringa tio kunder varje dag',1,'Löpande arbete utan slut.'],['Flytta företagets servrar till molnet',0,'En engångssatsning med mål och slut.'],['Svara på supportmejl',1,'Det tar aldrig slut.'],['Arrangera företagets jubileumsfest',0,'Mål, budget, datum och tillfällig grupp.']]],
-metoder:[['Vattenfall','Agilt'],[['Bygga en bro efter godkända ritningar',0,'Kraven är fasta och ändringar mitt i är mycket dyra.'],['Ta fram en app där ingen vet vad användarna vill ha',1,'Ni behöver testa och ändra er.'],['Byta alla datorer på ett kontor, med fast lista',0,'Allt är känt från början.'],['Webbutik där kunden vill se nytt varje månad',1,'Täta leveranser och återkoppling.']]],
-valj:[['Scrum','Kanban','Scrumban','Vattenfall'],[['Ett team på sju ska utveckla en ny produkt med täta kundvisningar',0,'Fast team, komplext problem och återkoppling varje sprint.'],['IT-supporten vill korta sina kötider',1,'Ständigt flöde där WIP-gränser hjälper.'],['Teamet kör Scrum, men akuta buggar spräcker varje sprint',2,'Behåll mötena men låt arbetet flöda med WIP-gränser.'],['En myndighet har en komplett kravspec och fast pris',3,'Låsta krav gör en sekventiell plan rimlig.']]]};
-$$('[data-sort]').forEach(b=>{const[ch,it]=SORT[b.dataset.sort];it.forEach(([t,a,why])=>{const d=el('div','ex'),r=el('div','row'),f=el('span');f.setAttribute('aria-live','polite');d.append(el('p',0,t));r.style.marginBottom=0;ch.forEach((c,i)=>{const x=el('button','q',c);x.setAttribute('aria-pressed','false');x.onclick=()=>{$$('button',r).forEach(y=>y.setAttribute('aria-pressed',y===x));f.textContent='';f.append(el('span',i===a?'ok':'no',i===a?'Ja. ':'Tänk en gång till. '),i===a?why:'')};r.append(x)});r.append(f);d.append(r);b.append(d)})});
+    <article id="page-projektledning" hidden>
+      <header class="page-header">
+        <div class="inner">
+          <h1>Vad gör en projektledare?</h1>
+          <p class="page-goal">
+            Efter sidan kan du beskriva projektledarens, beställarens och teamets roller och förklara varför
+            man använder en projektmetodik.
+          </p>
+        </div>
+      </header>
 
-/* navigering */
-const nav=$('#nav');P.forEach(([id,n])=>{const a=el('a',0,n);a.href='#'+id;nav.append(a)});
-function route(){let h=location.hash.slice(1);if(!P.some(p=>p[0]===h))h='start';P.forEach(([id],i)=>{$('#p-'+id).hidden=id!==h;const a=nav.children[i];if(id===h){a.setAttribute('aria-current','page');nav.scrollLeft=a.offsetLeft-nav.offsetLeft-60}else a.removeAttribute('aria-current')});
- if(h!=='kanban')stop();if(h!=='scrum')sxStop();scrollTo(0,0)}
+      <section class="section">
+        <div class="inner">
+          <h2>Planera, organisera och leda</h2>
+          <p>
+            Projektledaren driver projektet från start till mål med ett strukturerat arbetssätt. Det behövs i
+            stora och små företag.
+          </p>
+          <div class="grid-3">
+            <div class="note">
+              <h3>Planera</h3>
+              <ul>
+                <li>Ta fram projektplan med aktiviteter</li>
+                <li>Identifiera och hantera risker och beroenden</li>
+              </ul>
+            </div>
+            <div class="note note-pink">
+              <h3>Organisera</h3>
+              <ul>
+                <li>Vilka resurser behöver projektet?</li>
+                <li>Hur ska de användas?</li>
+              </ul>
+            </div>
+            <div class="note note-blue">
+              <h3>Leda</h3>
+              <ul>
+                <li>Driva arbetet mot målet</li>
+                <li>Kommunicera i möten och rapporter</li>
+              </ul>
+            </div>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "Projektledning.se"</h3>
+              <p>Välj en artikel om projektledarens arbete. Skriv ner tre saker du inte visste.</p>
+            </div>
+            <a class="button-link" href="https://projektledning.se/" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="pl-sajt" data-done> Jag har läst</label>
+          </div>
+        </div>
+      </section>
 
-/* triangeln */
-[['Kortare tid','Vill kunden ha det snabbare? Då behövs fler personer (högre kostnad) eller färre funktioner (mindre omfattning).'],['Mindre pengar','Minskar budgeten? Då tar det längre tid med färre personer, eller så måste ni stryka funktioner.'],['Fler funktioner','Ökar omfattningen? Då behövs mer tid, mer pengar eller båda.']].forEach(([t,x],i)=>{const b=el('button','q',t);b.setAttribute('aria-pressed','false');b.onclick=()=>{$$('#tri button').forEach(y=>y.setAttribute('aria-pressed',y===b));$('#trit').textContent=x;$$('[data-c]').forEach(c=>{const on=+c.dataset.c===i;c.setAttribute('r',on?17:12);c.setAttribute('fill',on?'#e0326e':'currentColor')})};$('#tri').append(b);if(!i)b.click()});
+      <section class="section">
+        <div class="inner">
+          <h2>Tre roller som behöver varandra</h2>
+          <div class="grid-3">
+            <div>
+              <h3>Beställaren</h3>
+              <p>
+                Vill ha resultatet och betalar. Bestämmer målet, fattar besluten mellan faserna och tar emot
+                leveransen.
+              </p>
+            </div>
+            <div>
+              <h3>Projektledaren</h3>
+              <p>
+                Gör om beställarens mål till en plan, leder teamet och varnar tidigt när något hotar tid,
+                kostnad eller omfattning.
+              </p>
+            </div>
+            <div>
+              <h3>Projektteamet</h3>
+              <p>Gör arbetet, bedömer hur lång tid saker tar och säger till när något inte fungerar.</p>
+            </div>
+          </div>
+          <p>
+            <b>Så samverkar de:</b> otydligt mål från beställaren ger en dålig plan. Dålig plan ger ett vilset
+            team. Ett tyst team ger en projektledare som upptäcker problemen för sent.
+          </p>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "Intressentanalys"</h3>
+              <p>Vilka mer än beställaren kan påverka ett projekt? Ge två exempel.</p>
+            </div>
+            <a class="button-link" href="https://projektledning.se/intressentanalys/" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="pl-intressent" data-done> Jag har läst</label>
+          </div>
+        </div>
+      </section>
 
-/* scrumtavlan */
-const SC=[['3 roller','y',[['Product Owner','Maximerar produktens värde. Äger Product Backlog: skapar, förklarar och rangordnar posterna. Får delegera men har ansvaret.'],['Scrum Master','Ser till att Scrum fungerar och att teamet blir effektivt. Coachar, tar bort hinder och ser till att mötena blir av.'],['Developers','Gör arbetet och skapar ett increment varje sprint. Planerar i Sprint Backlog, håller kvaliteten och anpassar planen dagligen.']]],
-['5 värderingar','p',[['Commitment','Åtagande: vi vill nå målen och stöttar varandra.'],['Focus','Fokus: sprintens arbete kommer först.'],['Openness','Öppenhet: vi berättar om arbetet och om det som är svårt.'],['Respect','Respekt: vi ser varandra som kunniga människor.'],['Courage','Mod: vi gör det rätta och vågar ta tag i svåra problem.']]],
-['3 artefakter','b',[['Product Backlog','Rangordnad lista över allt som produkten behöver. Product Owner ansvarar. Hör ihop med Product Goal.'],['Sprint Backlog','Utvecklarnas plan för sprinten: Sprint Goal, valda poster och hur de ska göras. Uppdateras under sprinten. Hör ihop med Sprint Goal.'],['Increment','Ett användbart steg mot Product Goal. Räknas bara om det uppfyller Definition of Done.']]],
-['5 aktiviteter','o',[['Sprint','Ramen för allt arbete. Högst en månad, ofta två veckor. Inget får ändras så att Sprint Goal hotas.'],['Sprint Planning','Upp till 4 timmar för två veckor. Varför är sprinten värdefull, vad kan bli klart och hur gör vi? Teamet sätter Sprint Goal.'],['Daily Scrum','15 minuter varje dag för Developers. Fokus på Sprint Goal. Ett vanligt upplägg: vad gjorde jag i går, vad gör jag i dag, vad hindrar mig? De frågorna är ett tips och inte längre en regel.'],['Sprint Review','Upp till 2 timmar för två veckor. Teamet visar resultatet för intressenterna och ni bestämmer vad som är viktigast härnäst.'],['Sprint Retrospective','Upp till 1,5 timmar för två veckor. Hur gick det, vilka problem hade vi och hur löste vi dem? Välj en förbättring.']]],
-['3 åtaganden','l',[['Product Goal','Det långsiktiga målet för produkten. Hör till Product Backlog.'],['Sprint Goal','Sprintens enda mål. Hela Scrumteamet tar fram det under Sprint Planning. Ändras inte under sprinten.'],['Definition of Done','Gemensam beskrivning av vad som krävs för att något ska vara klart. Gäller hela produkten och sätts av teamet eller organisationen.']]]];
-SC.forEach(([t,c,it])=>{const r=el('div','lay'),g=el('div');r.append(el('h3',0,t));it.forEach(([n,d])=>{const b=el('button',0,n);b.dataset.n=n;b.style.setProperty('--c','var(--'+c+')');b.setAttribute('aria-pressed','false');b.onclick=()=>{$$('#sboard button').forEach(y=>y.setAttribute('aria-pressed',y===b));b.textContent=n;b.removeAttribute('aria-label');$('#sdet').replaceChildren(el('h2',0,n),el('p','hint',t),el('p',0,d))};g.append(b)});r.append(g);$('#sboard').append(r)});
-$('#sboard button').click();
-$('#hide').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);$$('#sboard button').forEach(b=>{b.textContent=on?'?':b.dataset.n;b.setAttribute('aria-pressed','false');on?b.setAttribute('aria-label','Dold lapp, klicka för att visa'):b.removeAttribute('aria-label')});$('#sdet').replaceChildren(el('h2',0,on?'Vad står på lapparna?':'Klicka på en lapp'),el('p',0,on?'Säg svaret högt och klicka sedan på lappen för att se om du hade rätt.':'Då visas förklaringen här.'))};
-const OR=['Sprint Planning','Daily Scrum','Sprint Review','Sprint Retrospective'];let oi=0;
-function ord(){oi=0;const o=$('#ord');o.textContent='';shuf(OR).forEach(t=>{const b=el('button','q',t);b.onclick=()=>{if(t===OR[oi]){oi++;b.textContent=oi+'. '+t;b.disabled=true;b.setAttribute('aria-pressed','true');$('#ordt').textContent=oi<4?'Rätt. Vad kommer sedan?':'Klart! Alla fyra mötena ryms inuti det femte begreppet: Sprint.'}else $('#ordt').textContent='Inte riktigt. Vilket möte kommer på plats '+(oi+1)+'?'};o.append(b)});const r=el('button',0,'Börja om');r.onclick=ord;o.append(r);$('#ordt').textContent='Klicka på mötena i den ordning de sker.'}ord();
+      <section class="section">
+        <div class="inner grid-2">
+          <div>
+            <h2>Metod och metodik</h2>
+            <p><b>Projektmetod:</b> ett sätt att leda ett projekt.</p>
+            <p><b>Projektmetodik:</b> en samling metoder, tekniker och system.</p>
+            <p>
+              Bo Tonnquist pekar i <i>Projektledning</i> (2016) ut förmågan att välja rätt metod, modell och
+              verktyg som avgörande för att lyckas.
+            </p>
+          </div>
+          <div>
+            <h2>Varför metodik?</h2>
+            <ul>
+              <li>Arbetet blir strukturerat</li>
+              <li>Arbetsgången blir tydlig</li>
+              <li>Alla förstår hur man ska arbeta</li>
+              <li>Kommunikationen blir tydlig, internt och externt</li>
+            </ul>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "Projektmodeller"</h3>
+              <p>Jämför med faserna på sidan Projekt. Vad är lika och vad skiljer?</p>
+            </div>
+            <a class="button-link" href="https://projektledning.se/projektmodell/" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="pl-modell" data-done> Jag har läst</label>
+          </div>
+        </div>
+      </section>
 
-/* Kåffi */
-const DR=[['Brygg S',1,.35,'y'],['Cappuccino M',2,.25,'p'],['Latte M',2,.2,'b'],['Pumpkin Spice L',3,.13,'o'],['Dubbelmocka XL',5,.07,'l']];
-const KT=1;
-let C={w:8,r:4.5,g:0,p:1,l:0},M,timer=null;
-const fresh=()=>({t:0,nx:.2,sd:4711,kr:{sd:90210},lr:{sd:6526},wr:{sd:6667},q:[],k:[],m:[],d:[],n:0,sum:0,av:0});
-const rnd=s=>(s.sd=s.sd*16807%2147483647)/2147483647;
-function step(s,c,dt){s.t+=dt;s.nx-=dt;if(s.nx<=0){const slow=rnd(s.lr)<.05,slowW=rnd(s.wr)<.05;s.nx+=c.r*(.6+.8*rnd(s));let x=rnd(s),d=DR[0];for(const e of DR){if(x<e[2]){d=e;break}x-=e[2]}s.q.push({d,t0:s.t,slow,ws:slowW?2*d[1]:0,k:KT*(1+.5*rnd(s.kr)),w:d[1],full:d[1]})}
- const serve=x=>{s.n++;s.sum+=s.t-x.t0;s.d.push(x);if(s.d.length>7)s.d.shift()};
- if(!s.k.length&&s.q.length){s.k.push(s.q.shift());s.k[0].kf=s.k[0].k;s.k[0].ks=s.k[0].slow?2*s.k[0].k:0};
- let own=0;const x=s.k[0];if(x){x.st=0;if(x.k>0){if(x.ks>0&&x.k<=x.kf/2){x.ks-=dt;x.st=1}else if(c.g>0)x.k-=dt;else own=1}else if(c.g==2&&x.d===DR[0]){x.who='Greger';if(x.ws>0&&x.w<=x.full/2){x.ws-=dt;x.st=1}else x.w-=dt;if(x.w<=0){s.k.shift();serve(x)}}
-  else if(!c.p||s.m.length<c.w){s.k.shift();x.who='';s.m.push(x)}}
- const has=w=>s.m.filter(y=>y.who===w),near=()=>c.l&&has('Lily').length<has('Kajsa').length+own?'Lily':'Kajsa';
- s.m.forEach(y=>{if(!y.who||y.who==='Lily'&&!c.l)y.who=near()});
- if(c.l){const a=has('Kajsa'),b=has('Lily');if(a.length+own-b.length>1&&a.length)a[a.length-1].who='Lily';else if(b.length-a.length-own>1)b[b.length-1].who='Kajsa'}
- s.m.forEach(y=>{y.st=y.ws>0&&y.w<=y.full/2?1:0;if(y.st)y.ws-=dt});const ac=s.m.filter(y=>!y.st),n=ac.length+own,m=1+c.l;if(n){const cap=Math.min(n,m)/(1+.2*Math.min(6,Math.max(0,n/m-1))),e=cap*dt/n;if(own)x.k-=e;ac.forEach(y=>y.w-=e);s.m=s.m.filter(y=>y.w>0||(serve(y),0))}}
-const mn=v=>v.toFixed(1).replace('.',',')+' min';
-const pill=n=>el('b','who '+n,n);
-function who(x,i){const l=el('div','wl');if(i===0)l.append('Väntar i kön');else if(i===1&&x!==M.k[0])l.append('Väntar i kassan');else if(i===1){const n=C.g?'Greger':'Kajsa';l.append(pill(n),x.k>0?(x.st?': kassan står still':' tar betalt'):C.g==2&&x.d===DR[0]?(x.st?': kaffet står still':' brygger'):' väntar på plats')}else if(i===2)l.append(pill(x.who==='Lily'&&C.l?'Lily':'Kajsa'),x.st?': kaffet står still':' gör kaffet');else l.append('Gjord av ',pill(x.who||'Kajsa'));return l}
-function staff(){const b=$('#staff');b.textContent='';[['Kajsa',C.g?(C.g==2?'gör allt kaffe utom brygg':'gör kaffe'):'tar betalt och gör kaffe'],C.g?['Greger',C.g==2?'tar betalt och gör bryggkaffe':'tar betalt']:0,C.l?['Lily',C.g==2?'gör allt kaffe utom brygg':'gör kaffe']:0].filter(Boolean).forEach(([n,t])=>{const d=el('span');d.append(pill(n),' '+t);b.append(d)})}
-function draw(){staff();const b=$('#kb');b.textContent='';[['Kaffekö',M.q],['Kassa, 1–1,5 min',M.k],['Göra kaffe'+(C.p?', max '+C.w:''),M.m],['Serverat',M.d]].forEach(([t,a],i)=>{const d=el('div');if(i===2&&C.p&&a.length>=C.w||i===0&&a.length>5)d.className='full';d.append(el('h3',0,t));a.slice(0,7).forEach(x=>{const u=el('div','cup',x.d[0]);u.style.background='var(--'+x.d[3]+')';if((i===1||i===2)&&x.st)u.classList.add('still');else if(i===1&&x===M.k[0]||i===2){const g=el('i'),dn=i===1&&x.k>0?1-x.k/x.kf:i===1&&!(C.g==2&&x.d===DR[0])?1:1-x.w/x.full;g.style.width=Math.min(100,Math.max(4,100*dn))+'%';u.append(g)}u.append(who(x,i));d.append(u)});const more=(i===3?M.n:a.length)-Math.min(7,a.length);if(more>0)d.append(el('b',0,'+ '+more+' till'));b.append(d)});
- const st=$('#kst');st.textContent='';[['Tid',Math.floor(M.t)+' min'],['Serverade',M.n],['Väntar',M.q.length+M.k.length+M.m.length],['Väntetid i snitt',M.n?mn(M.sum/M.n):'–']].forEach(([a,v])=>{const d=el('div',0,a);d.prepend(el('b',0,v));st.append(d)})}
-function sync(){$('#kw').value=C.w;$('#kwv').textContent=C.p?C.w:'gäller inte vid push';$('#kr').value=C.r;$('#kg').value=C.g;$('#kp').value=C.p;$('#kl').checked=!!C.l}
-function stop(){clearInterval(timer);timer=null;$('#krun').textContent='Starta'}
-function go(){stop();timer=setInterval(()=>{step(M,C,.1);draw()},100);$('#krun').textContent='Pausa'}
-function reset(pre){M=fresh();for(let i=0;i<(pre||0);i++)step(M,C,.1);draw()}
-const CH=[['1. Kajsa ensam',{w:2,r:4.5,g:0,p:1,l:0},'Kaffe-Kajsa är Kåffis enda anställd. Det är lugnt, så hon hinner med både kassan och kaffet.'],['2. Succé!',{w:2,r:1.5,g:0,p:1,l:0},'Alla vill ha Kåffis kaffe. Kön växer fort. Hur skulle du lösa det?'],['3. Greger anställs',{w:8,r:1.5,g:1,p:0,l:0},'Greger tar kassan och skickar beställningarna rakt till Kajsa. Det kallas push. Se vad som händer med Göra kaffe.'],['4. Pull',{w:2,r:1.5,g:1,p:1,l:0},'Nu hämtar Kajsa nästa beställning först när hon har plats. Kön finns kvar, men hon får jobba i fred. Jämför antal serverade med steg 3.'],['5. Greger brygger',{w:2,r:1.5,g:2,p:1,l:0},'Greger tar bryggkaffet själv och Kajsa gör resten. Arbetet fördelas om, utan ny personal.'],['6. Lily',{w:3,r:1.5,g:2,p:1,l:1},'Ninja coffee maker Lily börjar. Prova WIP-gräns 1: då står en av dem utan arbete. Gränsen kan alltså bli för låg också. Prova sedan att låta Greger bara sköta kassan. Vad händer med flaskhalsen?']];
-let cur='';
-CH.forEach(([t,c,x],i)=>{const b=el('button','q',t);b.onclick=()=>{$$('#chap button').forEach(y=>y.setAttribute('aria-pressed',y===b));$('#chapt').textContent=x;C={...c};cur=t.slice(3);stop();sync();reset(150)};$('#chap').append(b)});
-const set=()=>{C={w:+$('#kw').value,r:+$('#kr').value,g:+$('#kg').value,p:+$('#kp').value,l:+$('#kl').checked};cur='Egen';$$('#chap button').forEach(y=>y.setAttribute('aria-pressed',false));sync();draw()};
-['kw','kr','kg','kp','kl'].forEach(i=>$('#'+i).oninput=set);
-$('#krun').onclick=()=>timer?stop():go();$('#kres').onclick=()=>{stop();reset()};
-function hour(){stop();M=fresh();for(let i=0;i<600;i++)step(M,C,.1);draw();const tr=el('tr');tr.append(el('td',0,cur+(C.p?', WIP '+C.w:', push')+(C.l?', Lily':'')),el('td','num',M.n),el('td','num',M.q.length+M.k.length+M.m.length),el('td','num',M.n?mn(M.sum/M.n):'–'));$('#klog').prepend(tr);while($('#klog').children.length>8)$('#klog').lastChild.remove()}
-$('#khour').onclick=hour;
-$('#kadd').onclick=()=>{const d=DR[Math.random()*DR.length|0],k=KT*(1+.5*Math.random());M.k.push({d,t0:M.t,slow:false,ws:0,k,kf:k,ks:Math.random()<.05?2*k:0,w:d[1],full:d[1]});draw()};
-$('#chap').children[2].click();hour();$('#chap').children[3].click();hour();$('#chap').children[2].click();
+      <section class="section">
+        <div class="inner">
+          <h2>Quiz</h2>
+          <div data-quiz="projektledning"></div>
+        </div>
+      </section>
+    </article>
 
-/* Sprintsimulator: regler */
-const SX=[['kund','se menyn','jag vet vad som finns',2,1],['kund','välja storlek','jag får lagom mycket kaffe',1,1],['kund','se vad allt kostar','jag inte blir överraskad',1,1],['kund','skicka min beställning','jag slipper stå i kö',3,1],['barista','se nya beställningar','jag kan börja direkt',3,1],
-['barista','markera en kaffe som klar','kunden vet när den kan hämtas',2,1],['kund','få en notis när kaffet är klart','det inte hinner kallna',3,1],['ägare','ändra menyn själv','den alltid stämmer',3,0],
-['kund','betala med kort','jag slipper stå i kassan',5,2],['kund','betala med Swish','det går snabbt',3,2],['kund','få ett kvitto','jag kan visa vad jag köpt',2,2],
-['kund','spara min favorit','jag kan beställa med ett tryck',2,0],['ägare','se dagens försäljning','jag vet hur det går',3,2],['barista','pausa beställningar','vi hinner ikapp',2,2],
-['kund','samla stämplar','var tionde kaffe blir gratis',5,3],['kund','hämta ut min gratiskaffe','jag får min belöning',3,3],['ägare','skicka ett erbjudande','fler kommer tillbaka',2,3],
-['kund','välja havremjölk','jag kan dricka kaffet',1,0],['kund','förbeställa till en viss tid','kaffet är klart när jag kommer',5,3],['kund','betygsätta kaffet','Kåffi kan bli bättre',2,0],['barista','se vad som säljer bäst','jag kan förbereda mig',3,0],['kund','beställa på engelska','alla kan handla',3,0]];
-const SXF=[['kund','ändra min beställning','jag kan rätta ett fel',2,0],['kund','dela en beställning med en vän','vi kan hämta tillsammans',3,0],['kund','se hur lång kön är','jag vet när jag ska gå',2,0]];
-const SXG=['Göra appen ännu bättre','Kunden kan beställa en kaffe i appen','Kunden kan betala i appen','Kunden får en anledning att komma tillbaka'];
-const SXP=[['Kajsa','Product Owner'],['Greger','Scrum Master'],['Lily','Utvecklare'],['Amir','Utvecklare'],['Sara','Utvecklare'],['Olle','Utvecklare']],SXD=SXP.slice(2).map(x=>x[0]);
-const SXI={hjalp:['Hjälp varandra','När någon är borta tar en annan över kortet direkt.'],test:['Testa smartare','Testerna går fortare.'],hinder:['Säg till om hinder direkt','Hinder löses dubbelt så fort.']};
-const sxCard=(x,id)=>{const bf=x[3]*14*(.8+.5*Math.random()),tf=x[3]*6;return{id,u:x[0],v:x[1],s:x[2],p:x[3],g:x[4],col:'pb',b:bf,bf,t:tf,tf,dev:'',by:'',hold:0,out:0,help:[],sn:0,at:0}};
-function sxNew(){const s={n:1,ph:'plan',d:1,k:0,w:0,c:SX.map(sxCard),who:{},im:[],log:[],rows:[],seq:0};SXP.forEach(([a])=>s.who[a]={away:'',left:0});sxPrep(s);return s}
-const sxIn=(s,...k)=>s.c.filter(c=>k.includes(c.col)),sxHere=(s,n)=>!s.who[n].away,sxLog=(s,t)=>{s.log.unshift(t);s.log.length=Math.min(s.log.length,5)},sxSum=a=>a.reduce((n,c)=>n+c.p,0),sxDone=s=>s.c.filter(c=>c.col==='ok'&&c.sn===s.n);
-function sxPrep(s){s.ph='plan';s.d=1;s.k=s.w=s.sum=s.abs=0;s.tgt=null;const g=s.c.filter(c=>c.g&&c.col!=='ok').map(c=>c.g);s.goal=g.length?Math.min(...g):0;const rank=c=>s.goal&&c.g===s.goal?0:c.b<c.bf?1:2;s.c.sort((a,b)=>rank(a)-rank(b))}
-const sxBase=s=>s.rows.length?Math.min(26,Math.max(15,s.rows[s.rows.length-1].done)):19;
-const sxTgt=(s,f)=>Math.max(15,Math.round(sxBase(s)*f));
-function sxPlan(s,o){s.tgt??=sxTgt(s,o.plan);const c=sxIn(s,'pb')[0];if(c&&s.sum+c.p<=s.tgt){c.col='sb';s.sum+=c.p;return}
- s.ph='day';sxIn(s,'sb').forEach(c=>{if(c.b<=0)c.col='te'});sxLog(s,`Sprint ${s.n} startar. Teamet tror att det hinner ${s.sum} poäng.`)}
-const sxAway=s=>SXP.filter(([a])=>!sxHere(s,a)).map(([a])=>a+' är '+s.who[a].away);
-function sxWork(s,o){
- for(const[a]of SXP){const w=s.who[a];if(w.away){if(SXD.includes(a))s.abs++;if(--w.left<=0){w.away='';sxLog(s,`Dag ${s.d}: ${a} är tillbaka.`)}}
-  else if(Math.random()<o.abs/12&&sxAway(s).length<2){const sick=Math.random()<.7,n=sick?1+Math.floor(Math.random()*3):1;w.away=sick?'sjuk':'ledig';w.left=n*12;sxLog(s,`Dag ${s.d}: ${a} ${sick?'blev sjuk':'är ledig'}, ${n===1?'en dag':n+' dagar'}.`)}}
- const act=sxIn(s,'do','te');
- act.forEach(c=>{c.help=[];if(c.dev&&!sxHere(s,c.dev)){if(++c.out>=(s.im.includes('hjalp')?1:12)){c.dev='';c.out=0}}else c.out=0});
- const here=SXD.filter(d=>sxHere(s,d)),idle=[];
- here.filter(d=>!act.some(c=>c.dev===d)).forEach(d=>{const f=sxIn(s,'te').find(c=>!c.dev&&(c.by!==d||here.length===1))||sxIn(s,'do').find(c=>!c.dev)||sxIn(s,'sb')[0];if(f){if(f.col==='sb')f.col='do';f.dev=d;f.out=0}else idle.push(d)});
- const on=sxIn(s,'do','te').filter(c=>c.dev&&sxHere(s,c.dev));
- idle.forEach(d=>{const t=on.filter(c=>!c.hold&&c.help.length<1).sort((a,b)=>(b.b>0?b.b+b.t:b.t)-(a.b>0?a.b+a.t:a.t))[0];if(t)t.help.push(d)});
- if(idle.length&&!sxIn(s,'sb','do','te').length&&s.d<9&&sxHere(s,'Kajsa')){const c=sxIn(s,'pb')[0];if(c){c.col=c.b<=0?'te':'sb';sxLog(s,`Dag ${s.d}: Allt är klart, så teamet hämtar ett kort till.`)}}
- on.forEach(c=>{if(c.hold>0){c.hold=Math.max(0,c.hold-(sxHere(s,'Greger')?1:.33)*(s.im.includes('hinder')?2:1));return}
-  const v=1+.5*c.help.length;
-  if(c.col==='do'){c.b-=v;if(c.b<=0){c.col='te';c.by=c.dev;c.dev='';c.help=[]}else if(Math.random()<.004){c.hold=10;sxLog(s,`Dag ${s.d}: ${c.dev} har fått ett hinder. ${sxHere(s,'Greger')?'Greger hjälper till.':'Greger är borta, så det tar längre tid.'}`)}}
-  else{c.t-=v*(s.im.includes('test')?1.6:1);if(c.t<=0){c.col='ok';c.sn=s.n;c.at=++s.seq;c.dev='';c.help=[]}}})}
-function sxReview(s){s.ph='review';s.w=0;const done=sxSum(sxDone(s)),hit=s.goal?s.c.every(c=>c.g!==s.goal||c.col==='ok'):!sxIn(s,'sb','do','te').length;
- s.rows.push({n:s.n,plan:s.sum,done,abs:s.abs/12,hit});sxLog(s,`Sprint ${s.n} är slut: ${done} av ${s.sum} planerade poäng blev klara.`)}
-function sxLeave(s){sxIn(s,'sb','do','te').forEach(c=>{c.col='pb';c.dev='';c.hold=c.out=0;c.help=[]});
- if(sxHere(s,'Kajsa')){const c=sxCard(SXF[s.n-1],SX.length+s.n-1);c.fb=1;s.c.unshift(c);sxLog(s,'Kunden kom med ett önskemål. Kajsa lägger det i produktbackloggen.')}else sxLog(s,'Kajsa var borta, så kundens önskemål kom aldrig med.');
- s.ph=s.n<3?'retro':'end'}
-function sxTick(s,o){s.w++;if(s.ph==='plan'){if(s.w%4===0)sxPlan(s,o)}else if(s.ph==='day'){sxWork(s,o);if(++s.k>=12){s.k=0;if(s.d>=10)sxReview(s);else{s.d++;const a=sxAway(s);sxLog(s,`Dag ${s.d}, Daily Scrum: ${a.length?a.join(', '):'Alla är på plats'}. ${sxSum(sxDone(s))} av ${s.sum} poäng klara.`)}}}else if(s.ph==='review'){if(s.w>=30)sxLeave(s)}else return false;return true}
-function sxRetro(s,k){s.im.push(k);s.n++;sxPrep(s)}
-/* Sprintsimulator: slut på regler */
-let sx,sxT=null,sxEls=new Map(),sxSig={},sxPh='';
-const sxCalm=matchMedia('(prefers-reduced-motion: reduce)'),sxO=()=>({plan:+$('#sxplan').value,abs:+$('#sxabs').value});
-const SXC=[['pb','Produktbacklog'],['sb','Sprint backlog'],['do','Pågår'],['te','Testas'],['ok','Klart']],SXK={kund:'y',barista:'b',ägare:'p'};
-const SXDAY=['Mån','Tis','Ons','Tors','Fre','Mån','Tis','Ons','Tors','Fre'].map((t,i)=>{const d=el('div');d.append(el('b',0,t),el('span',0,'Dag '+(i+1)),el('small',0,i===0?'Planning':i===9?'Review och Retro':'Daily'));$('#sxdays').append(d);return d});
-const sxPpl={};SXP.forEach(([n,r])=>{let g=$(`#sxppl [data-r="${r}"]`);if(!g){g=el('div');g.dataset.r=r;g.append(el('h3',0,r),el('div','sxg'));$('#sxppl').append(g)}
- const b=el('button','sxp'),t=el('span');b.append(pill(n),t);b.onclick=()=>{const w=sx.who[n],x=w.away?w.away==='sjuk'?'ledig':'':'sjuk';w.away=x;w.left=x?1e9:0;sxLog(sx,n+(x==='sjuk'?' blev sjuk.':x?' är ledig.':' är tillbaka.'));sxDraw()};g.lastChild.append(b);sxPpl[n]=[b,t]});
-function sxDoing(n){const w=sx.who[n];if(w.away)return w.away+(w.left>1e6?'':', '+Math.ceil(w.left/12)+(Math.ceil(w.left/12)===1?' dag kvar':' dagar kvar'));
- if(n==='Kajsa')return sx.ph==='plan'?'visar målet':sx.ph==='review'?'visar appen':'ordnar backloggen';
- if(n==='Greger')return sx.ph==='day'?(sx.c.some(c=>c.hold>0)?'röjer ett hinder':'stöttar teamet'):sx.ph==='end'?'klar':'håller i mötet';
- if(sx.ph!=='day')return sx.ph==='end'?'klar':'på mötet';const c=sx.c.find(x=>x.dev===n),h=sx.c.find(x=>x.help.includes(n));return c?(c.hold>0?'har ett hinder':c.col==='te'?'testar':'bygger'):h?'hjälper '+h.dev:'ledig för nästa kort'}
-function sxCardEl(c){let e=sxEls.get(c.id);if(!e){e=el('div','cup sxc');const t=el('b',0,`Som ${c.u} vill jag ${c.v}`);e.append(el('span','sxpt',c.p+' p'),t,el('div','sxs','så att '+c.s+'.'),el('i'),el('div','wl'));e.style.background='var(--'+(c.id>=SX.length?'o':SXK[c.u])+')';sxEls.set(c.id,e)}
- const g=c.col!=='pb'&&c.col!=='ok'&&sx.goal&&c.g===sx.goal||sx.ph==='plan'&&c.col==='pb'&&sx.goal&&c.g===sx.goal,[pt,,,bar,wl]=e.children,work=c.col==='do'||c.col==='te';
- const ptx=(g?'★ ':'')+c.p+' p';if(pt.textContent!==ptx)pt.textContent=ptx;
- bar.hidden=!work;if(work)bar.style.width=Math.min(100,Math.max(4,100*(c.col==='do'?1-c.b/c.bf:1-c.t/c.tf)))+'%';
- const aw=c.dev&&!sxHere(sx,c.dev),k=c.col+c.dev+c.help+!!c.hold+aw+(c.b<c.bf)+sx.ph;e.classList.toggle('still',!!(work&&(aw||c.hold>0)));
- if(e.dataset.k!==k){e.dataset.k=k;wl.textContent='';if(work){if(!c.dev)wl.append(c.col==='te'?'Väntar på test':'Väntar på någon ledig');else{wl.append(pill(c.dev));if(aw)wl.append(' är borta, kortet väntar');else{c.help.forEach(h=>wl.append(' ',pill(h)));wl.append(c.hold>0?' har ett hinder':c.col==='te'?' testar':' bygger')}}}else if(c.col==='ok')wl.append('Byggt och testat');else if(c.col==='pb'&&c.b<c.bf)wl.append('Påbörjat, inte klart');wl.hidden=!wl.childNodes.length}
- return e}
-const sxCols=SXC.map(([k,t])=>{const d=el('div'),h=el('h3',0,t),b=el('div'),m=el('b');d.append(h,b,m);$('#sxb').append(d);return{k,t,h,b,m}});
-function sxDraw(){
- const moved=[];sxCols.forEach(q=>{let a=sxIn(sx,q.k);if(q.k==='ok')a=a.sort((x,y)=>y.at-x.at);q.a=a.slice(0,7);q.sig=q.a.map(c=>c.id).join();q.h.textContent=q.t+(a.length?` (${sxSum(a)} p)`:'');const n=a.length-q.a.length;q.m.textContent=n>0?`+ ${n} till`:''});
- sxCols.forEach(q=>q.a.forEach(c=>{const e=sxCardEl(c);if(e.dataset.c&&e.dataset.c!==q.k&&e.isConnected&&!sxCalm.matches)moved.push([e,e.getBoundingClientRect()]);e.dataset.c=q.k}));
- sxCols.forEach(q=>{if(q.sig!==q.b.dataset.s){q.b.dataset.s=q.sig;q.b.replaceChildren(...q.a.map(c=>sxEls.get(c.id)))}});
- moved.forEach(([e,r])=>{const n=e.getBoundingClientRect();if(n.width&&r.width)e.animate([{transform:`translate(${r.x-n.x}px,${r.y-n.y}px)`},{transform:'none'}],{duration:450,easing:'ease-out'})});
- const di=sx.ph==='plan'?0:sx.ph==='day'?sx.d-1:9;SXDAY.forEach((d,i)=>{d.className=i===di?'now':i<di?'past':'';if(i===di)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current')});
- SXP.forEach(([n])=>{const[b,t]=sxPpl[n],x=sxDoing(n);if(t.textContent!==x)t.textContent=x;b.classList.toggle('away',!sxHere(sx,n))});
- $('#sxh').textContent=`Sprint ${sx.n} av 3: `+({plan:'Sprint Planning',day:'dag '+sx.d+' av 10',review:'Sprint Review',retro:'Sprint Retrospective',end:'klart'})[sx.ph];
- $('#sxgoal').textContent='Sprint Goal: '+SXG[sx.goal]+'.';
- const r=sx.rows[sx.rows.length-1],ph=sx.ph+sx.n;
- $('#sxtgt').textContent=sx.ph==='plan'?'Ungefär '+(sx.tgt??sxTgt(sx,sxO().plan))+' poäng.':'Gäller nästa sprint.';
- if(ph!==sxPh){sxPh=ph;$('#sxwhat').textContent={plan:'Kajsa visar sprintmålet. Teamet väljer kort från toppen av produktbackloggen. Kort med stjärna behövs för målet.',day:'Utvecklarna hämtar kort, bygger och testar. Ett kort är klart när någon annan har testat det.',review:r?`Teamet visar appen för kunden. ${r.done} poäng blev klara. Sprintmålet ${r.hit?'är nått.':'nåddes inte.'}`:'',retro:'Vad ska teamet förbättra till nästa sprint? Välj en sak.',end:'Alla tre sprintar är klara. Jämför dem i tabellen här under.'}[sx.ph];
-  const x=$('#sxretro');x.textContent='';if(sx.ph==='retro')Object.keys(SXI).filter(k=>!sx.im.includes(k)).slice(0,2).forEach(k=>{const b=el('button','q sxi');b.append(el('b',0,SXI[k][0]),el('span',0,SXI[k][1]));b.onclick=()=>{const go=sxWas;sxRetro(sx,k);sxLog(sx,'Teamets förbättring: '+SXI[k][0].toLowerCase()+'.');sxDraw();$('#sxrun').focus({preventScroll:true});if(go)sxGo()};x.append(b)});
-  const tb=$('#sxtab');tb.textContent='';sx.rows.forEach(r=>{const tr=el('tr');[['Sprint '+r.n],[r.plan+' p',1],[r.done+' p',1],[r.abs.toFixed(1).replace('.',','),1],[r.hit?'Ja':'Nej']].forEach(([v,n])=>tr.append(el('td',n?'num':0,v)));tb.append(tr)});$('#sxnone').hidden=!!sx.rows.length}
- const st=$('#sxst'),dn=sxSum(sxDone(sx)),vals=[['Planerade poäng',sx.sum],['Klara den här sprinten',dn],['Borta just nu',SXP.filter(([n])=>!sxHere(sx,n)).length+' av 6']];if(!st.children.length)vals.forEach(([a])=>{const d=el('div',0,a);d.prepend(el('b'));st.append(d)});vals.forEach(([,v],i)=>st.children[i].firstChild.textContent=v);
- const lg=sx.log.join('|');if($('#sxlog').dataset.s!==lg){$('#sxlog').dataset.s=lg;$('#sxlog').replaceChildren(...sx.log.map(t=>el('li',0,t)))}
- const w=sx.ph==='retro'||sx.ph==='end';['sxrun','sxday','sxall'].forEach(i=>$('#'+i).disabled=w)}
-let sxWas=false;
-function sxStop(){clearInterval(sxT);sxT=null;$('#sxrun').textContent='Starta'}
-function sxGo(){sxStop();sxT=setInterval(()=>{sxTick(sx,sxO());if(sx.ph==='retro'||sx.ph==='end'){sxStop();sxWas=true}sxDraw()},+$('#sxspd').value);$('#sxrun').textContent='Pausa'}
-$('#sxrun').onclick=()=>sxT?sxStop():sxGo();
-$('#sxspd').oninput=()=>{if(sxT)sxGo()};
-$('#sxplan').oninput=()=>sxDraw();
-$('#sxday').onclick=()=>{sxStop();sxWas=false;const p=sx.ph,d=sx.d;while(sx.ph===p&&sx.d===d&&sxTick(sx,sxO()));sxDraw()};
-$('#sxall').onclick=()=>{sxStop();sxWas=false;while(sxTick(sx,sxO()));sxDraw()};
-function sxReset(){sxStop();sxWas=false;sx=sxNew();sxEls.clear();sxPh='';sxDraw()}
-$('#sxres').onclick=sxReset;
-sxReset();
+    <article id="page-metoder" hidden>
+      <header class="page-header">
+        <div class="inner">
+          <h1>Från vattenfall till agilt</h1>
+          <p class="page-goal">
+            Efter sidan kan du jämföra vattenfall och agila metoder och förklara varför agilt ofta passar
+            IT-projekt.
+          </p>
+        </div>
+      </header>
 
-/* jämförelse, grupper */
-const fill=(id,heads,rows)=>rows.forEach(r=>{const tr=el('tr');r.forEach((c,i)=>{const td=el('td',0,c);if(!i)td.style.fontWeight=700;td.dataset.l=heads[i];tr.append(td)});$(id).append(tr)});
-fill('#cmp',['Fråga','Vattenfall','Scrum','Kanban','Scrumban'],[['Arbetstakt','Faser efter varandra','Sprintar, högst en månad','Ständigt flöde','Flöde, planering vid behov'],['Roller','Projektledare och team','Tre fasta roller','Behåll de roller ni har','Inga fasta'],['Ändringar','Svårt och dyrt','Mellan sprintar, backloggen när som helst','När som helst','När som helst'],['Begränsar arbetet','Planen','Sprint Goal och Sprint Backlog','WIP-gräns','WIP-gräns'],['Passar när','Kraven är kända och låsta','Problemet är komplext','Arbetet strömmar in','Scrum känns för stelt'],['Risk','Fel upptäcks sent','Många möten, kräver engagemang','Inget tydligt mål eller slut','Kan bli rörigt']]);
+      <section class="section">
+        <div class="inner grid-2">
+          <div>
+            <h2>Vattenfall: ett steg i taget</h2>
+            <div class="stairs">
+              <div style="--step:0">Krav</div>
+              <div style="--step:1">Design</div>
+              <div style="--step:2">Konstruktion</div>
+              <div style="--step:3">Integration</div>
+              <div style="--step:4">Test</div>
+              <div style="--step:5">Installation</div>
+            </div>
+            <p style="margin-top:14px">Kunden får se resultatet först i slutet.</p>
+          </div>
+          <div>
+            <h2>Agilt: lite bättre varje varv</h2>
+            <div class="iterations">
+              <div style="height:90px">Varv 1</div>
+              <div style="height:140px">Varv 2</div>
+              <div style="height:190px">Varv 3</div>
+              <div style="height:240px">Varv 4</div>
+            </div>
+            <p style="margin-top:14px">Kunden får se något användbart efter varje varv.</p>
+          </div>
+        </div>
+      </section>
 
-/* checklistor, texter, ordlista */
-const CK={g:['Redogöra för vad ett IT-projekt är och när projekt är en lämplig arbetsform','Beskriva projektmodellerna i kursen','Redogöra för projektledarens, beställarens och teamets roller','Grundläggande redogöra för grupputveckling och fallgropar','Identifiera styrkor och svagheter med projekt','Grundläggande analysera risker och omvärldsberoende','Välja strategier utifrån analysen','Producera en projektplan med tydlig rapportstruktur'],
-vg:['Förstå i vilka situationer de olika projektmodellerna är lämpliga','Förklara hur rollerna samverkar för att projektet ska lyckas','Visa fördjupad förståelse för grupputveckling och fallgropar','Göra en fördjupad analys av risker och omvärld','Välja välanpassade strategier och argumentera för dem','Producera en projektplan som visar fördjupad förståelse']};
-$$('[data-chk]').forEach(b=>CK[b.dataset.chk].forEach((t,i)=>{const k=b.dataset.chk+i,l=el('label'),c=el('input');c.type='checkbox';c.id='c-'+k;c.checked=!!S.chk[k];c.onchange=()=>{S.chk[k]=c.checked;save()};l.append(c,el('span',0,t));b.append(l)}));
-$$('[data-done]').forEach(c=>{c.checked=!!S.chk[c.id];c.onchange=()=>{S.chk[c.id]=c.checked;save()}});
-$$('[data-save]').forEach(t=>{t.value=S.txt[t.id]||'';t.oninput=()=>{S.txt[t.id]=t.value;save()}});
-const GL=[['Agil','Lättrörlig. Ett flexibelt arbetssätt i små steg.'],['Agila manifestet','Fyra värderingar och tolv principer från 2001.'],['Avgränsning','Det projektet inte ska leverera.'],['Beroende','När en uppgift måste vänta på en annan. Dependency på engelska.'],['Beställare','Den som vill ha resultatet och betalar.'],['Daily Scrum','Dagligt möte på 15 minuter. Kallas även daily standup.'],['Definition of Done','Vad som krävs för att något ska räknas som klart.'],['Developers','De som bygger produkten i ett Scrumteam.'],['Empiri','Kunskap som bygger på erfarenhet.'],['Flaskhals','Steget där arbetet fastnar.'],['Gantt-schema','Tidsplan med en stapel per aktivitet.'],['Increment','Ett användbart och klart steg mot produktmålet.'],['Inkrementellt','Att bygga på lite i taget.'],['Intressent','Någon som påverkar eller påverkas. Stakeholder på engelska.'],['Iteration','Upprepning, ett varv i arbetet.'],['Kaizen','Ständig förbättring.'],['Kanban','Metod för att förbättra ett flöde med en tavla och WIP-gränser.'],['Lean','Att göra rätt saker till rätt pris vid rätt tillfälle.'],['Product Backlog','Rangordnad lista över vad produkten behöver.'],['Product Goal','Produktens långsiktiga mål.'],['Product Owner','Ansvarar för produktens värde och backloggen.'],['Projekt','Målstyrt, tidsbegränsat, egen budget, tillfällig organisation.'],['Projektmetodik','Samling metoder, tekniker och system.'],['Projekttriangeln','Tid, kostnad och omfattning påverkar varandra.'],['Pull','Nästa steg hämtar arbete när det har plats.'],['Push','Arbete skickas vidare även om det är fullt.'],['Scrum','Ramverk för komplexa problem, med sprintar.'],['Scrum Master','Hjälper teamet att använda Scrum och tar bort hinder.'],['Scrumban','Blandning av Scrum och Kanban.'],['Sprint','Arbetsperiod på högst en månad.'],['Sprint Backlog','Planen för sprinten.'],['Sprint Goal','Sprintens mål.'],['Sprint Planning','Mötet som startar sprinten.'],['Sprint Retrospective','Mötet om hur teamet arbetar.'],['Sprint Review','Mötet där resultatet visas.'],['Transparens','Alla kan se läget.'],['User story','Som [roll] vill jag [mål] så jag kan [behov].'],['Vattenfall','Sekventiell metod, ett steg i taget.'],['WIP-gräns','Max antal uppgifter som får pågå samtidigt.']];
-function gl(){const q=$('#gs').value.trim().toLowerCase(),d=$('#gl');d.textContent='';GL.filter(x=>x.join(' ').toLowerCase().includes(q)).forEach(([a,b])=>{const w=el('div');w.append(el('dt',0,a),el('dd',0,b));d.append(w)});if(!d.children.length)d.append(el('div',0,'Inget begrepp matchar sökningen.'))}
-$('#gs').oninput=gl;gl();
-addEventListener('hashchange',route);route();
-}</script>
+      <section class="section">
+        <div class="inner grid-2">
+          <div>
+            <h2>Vattenfallsmodellen</h2>
+            <p>En traditionell, sekventiell metod från 1970-talet. Varje steg avslutas innan nästa börjar.</p>
+            <p><b>Bra:</b> lätt att förstå, tydlig struktur, fungerar i många branscher.</p>
+            <p>
+              <b>Dåligt:</b> låst och svårt att korrigera efter hand. Svårt att svara på när det blir klart
+              och vad det kostar.
+            </p>
+          </div>
+          <div>
+            <h2>Gantt-schema</h2>
+            <p>Den klassiska tidsplanen för ett vattenfallsprojekt. Här är ett exempel på tio veckor.</p>
+            <div class="gantt">
+              <div>
+                <b>Vecka</b><span class="gantt-weeks"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>10</b></span>
+              </div>
+              <div>Krav<i style="--start:0;--length:2"></i></div>
+              <div>Design<i style="--start:2;--length:2"></i></div>
+              <div>Konstruktion<i style="--start:4;--length:3"></i></div>
+              <div>Test<i style="--start:7;--length:2"></i></div>
+              <div>Installation<i style="--start:9;--length:1"></i></div>
+            </div>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "Vattenfallsmodellen"</h3>
+              <p>När skulle du själv välja vattenfall? Motivera.</p>
+            </div>
+            <a class="button-link" href="https://projektledning.se/vattenfallsmodellen/" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="me-vatten" data-done> Jag har läst</label>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "Gantt-diagrammets grunder"</h3>
+              <p>Rita sedan ett eget Gantt-schema för något du ska göra i veckan.</p>
+            </div>
+            <a class="button-link" href="https://asana.com/sv/resources/gantt-chart-basics" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="me-gantt" data-done> Jag har läst</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Lean: rötterna</h2>
+          <p>
+            Lean betyder mager. Tanken är att göra rätt saker, till rätt pris, vid rätt tillfälle, och att ta
+            bort allt som inte ger kunden något värde. Agila metoder har sina rötter här.
+          </p>
+          <ol class="timeline">
+            <li>
+              <b>1924</b>
+              <div>
+                <h3>Vävstolen som stannar själv</h3>
+                <p>
+                  Uppfinnaren Sakichi Toyoda och sonen Kiichiro bygger en automatisk vävstol. Går en tråd av
+                  stannar den direkt, så att felet rättas innan det blir fler.
+                </p>
+              </div>
+            </li>
+            <li>
+              <b>1937</b>
+              <div>
+                <h3>Toyota blir ett eget bilföretag</h3>
+                <p>
+                  Kiichiro Toyoda gör bilarna till ett eget företag, skilt från vävstolarna. Hans idé är att
+                  varje del ska komma precis när den behövs. Det kallas just-in-time.
+                </p>
+              </div>
+            </li>
+            <li>
+              <b>Sent 1940-tal</b>
+              <div>
+                <h3>Ont om pengar efter kriget</h3>
+                <p>
+                  Toyota har inte råd med stora lager som de amerikanska biljättarna. Ingenjören Taiichi Ohno
+                  jagar därför allt slöseri. Han inspireras av snabbköp, där hyllan fylls på först när någon
+                  har tagit en vara. Den idén blir Kanban.
+                </p>
+              </div>
+            </li>
+            <li>
+              <b>1990</b>
+              <div>
+                <h3>Lean blir ett begrepp</h3>
+                <p>
+                  Forskare från USA jämför världens bilfabriker och skriver boken The Machine That Changed the
+                  World. Toyotas sätt att arbeta blir känt som lean.
+                </p>
+              </div>
+            </li>
+            <li>
+              <b>2000-talet</b>
+              <div>
+                <h3>Från fabrik till mjukvara</h3>
+                <p>
+                  Utvecklare märker att samma tankar fungerar för kod: små leveranser, snabb återkoppling och
+                  ständig förbättring.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <div class="grid-3">
+            <div>
+              <h3>Slöseri</h3>
+              <p>
+                Allt som kostar tid eller pengar utan att hjälpa kunden. Till exempel väntan, dubbelarbete,
+                fel som måste göras om och funktioner som ingen använder.
+              </p>
+            </div>
+            <div>
+              <h3>Just-in-time</h3>
+              <p>
+                Gör det som behövs, när det behövs. I Kanban heter det pull: nästa steg hämtar arbete när det
+                har plats.
+              </p>
+            </div>
+            <div>
+              <h3>Kaizen</h3>
+              <p>Ständig förbättring i små steg. I Scrum märks det på varje Sprint Retrospective.</p>
+            </div>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "Toyota Production System"</h3>
+              <p>På engelska. Vilka idéer känner du igen från agila metoder?</p>
+            </div>
+            <a class="button-link" href="https://global.toyota/en/company/vision-and-philosophy/production-system/" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="me-toyota" data-done> Jag har läst</label>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: hitta slöseri</h3>
+              <p>
+                Ge tre exempel på slöseri från ett jobb eller från skolan, till exempel väntan eller
+                dubbelarbete. Hur skulle du minska det?
+              </p>
+              <p class="task-time">Enskilt, 10 min</p>
+            </div>
+            <label><input type="checkbox" id="g-sloseri" data-done> Klart</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Agil betyder lättrörlig</h2>
+          <ul>
+            <li><b>Iteration:</b> upprepning, man arbetar i varv</li>
+            <li><b>Inkrementellt:</b> man bygger på i små steg</li>
+            <li>Dynamisk utveckling i stället för allt i serie</li>
+            <li>Kunden är med mycket mer</li>
+            <li>Mer transparens, inåt och utåt</li>
+          </ul>
+          <div class="task">
+            <div>
+              <h3>Uppgift: se "What is Agile?"</h3>
+              <p>Video på engelska, 12 min. Skriv sedan med egna ord vad agil betyder.</p>
+            </div>
+            <a class="button-link" href="https://www.youtube.com/watch?v=Z9QbYZh1YXY" target="_blank" rel="noopener">
+              Öppna videon
+            </a>
+            <label><input type="checkbox" id="me-agile" data-done> Jag har sett</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Agila manifestet, 2001</h2>
+          <p>
+            Det är ingen metod utan ett förhållningssätt. Det högra har värde, men det vänstra värderas högre.
+          </p>
+          <div class="manifesto-pair">
+            <b>Individer och interaktion</b><span>framför processer och verktyg</span>
+          </div>
+          <div class="manifesto-pair">
+            <b>Fungerande mjukvara</b><span>framför omfattande dokumentation</span>
+          </div>
+          <div class="manifesto-pair">
+            <b>Samarbete med kunden</b><span>framför att förhandla om kontrakt</span>
+          </div>
+          <div class="manifesto-pair">
+            <b>Reagera på förändringar</b><span>framför att följa en uppgjord plan</span>
+          </div>
+          <h3 style="margin-top:22px">De 12 principerna i korthet</h3>
+          <div class="grid-2">
+            <ol>
+              <li>Nöjd kund genom tidig och löpande leverans</li>
+              <li>Välkomna ändrade krav, även sent</li>
+              <li>Leverera ofta, hellre veckor än månader</li>
+              <li>Verksamhet och utvecklare arbetar ihop dagligen</li>
+              <li>Motiverade människor som får förtroende</li>
+              <li>Prata ansikte mot ansikte</li>
+            </ol>
+            <ol start="7">
+              <li>Fungerande programvara är måttet på framsteg</li>
+              <li>Håll en takt som går att hålla länge</li>
+              <li>Bra teknik och design ger rörlighet</li>
+              <li>Enkelhet: gör inte mer än som behövs</li>
+              <li>Självorganiserande team ger bäst lösningar</li>
+              <li>Stanna upp regelbundet och förbättra</li>
+            </ol>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "Agila manifestet"</h3>
+              <p>Läs originalet på svenska. Vilken av de fyra värderingarna tycker du är viktigast?</p>
+            </div>
+            <a class="button-link" href="https://agilemanifesto.org/iso/sv/manifesto.html" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="me-manifest" data-done> Jag har läst</label>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "De 12 principerna"</h3>
+              <p>Välj två principer och ge ett exempel på hur de kan märkas på en arbetsplats.</p>
+            </div>
+            <a class="button-link" href="https://agilemanifesto.org/iso/sv/principles.html" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="me-princip" data-done> Jag har läst</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Övning: vattenfall eller agilt?</h2>
+          <div data-sort="metoder"></div>
+          <h3 style="margin-top:24px">Övning: agil i verkligheten</h3>
+          <p>Leta i 20 minuter efter jobbannonser med ordet "agil". Vad menar företagen med det?</p>
+          <label for="ann2">Det här hittade vi</label>
+          <textarea id="ann2" data-save></textarea>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Quiz</h2>
+          <div data-quiz="metoder"></div>
+        </div>
+      </section>
+    </article>
+
+    <article id="page-scrum" hidden>
+      <header class="page-header">
+        <div class="inner">
+          <h1>Scrum: 3-5-3-5-3</h1>
+          <p class="page-goal">
+            Klicka på lapparna. Efter sidan kan du beskriva alla delar av Scrum och fördelarna med ramverket.
+          </p>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="inner">
+          <div class="row">
+            <button class="button-quiet" id="scrum-map-hide" aria-pressed="false">
+              Förhör mig: dölj orden
+            </button>
+          </div>
+          <div class="scrum-map">
+            <div id="scrum-map-notes"></div>
+            <div class="scrum-map-details" id="scrum-map-details" aria-live="polite"></div>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: rita Scrumtavlan ur minnet</h3>
+              <p>
+                Ta ett tomt papper och skriv upp alla delar i 3-5-3-5-3. Rätta sedan mot tavlan här ovanför.
+              </p>
+              <p class="task-time">Enskilt, 10 min</p>
+            </div>
+            <label><input type="checkbox" id="g-tavla" data-done> Klart</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner grid-2">
+          <div>
+            <h2>Vad är Scrum?</h2>
+            <p>
+              Ett lättviktigt ramverk som hjälper människor att skapa värde när problemen är komplexa. Ken
+              Schwaber och Jeff Sutherland presenterade det 1995. Scrumguiden kom 2010 och den senaste
+              versionen är från 2020.
+            </p>
+            <p>
+              Namnet kommer från rugby, där laget flyttar bollen framåt tillsammans. Liknelsen är hämtad från
+              en artikel av Takeuchi och Nonaka 1986.
+            </p>
+          </div>
+          <div>
+            <h2>Tre grundpelare</h2>
+            <p>Scrum bygger på empiri, alltså erfarenhet.</p>
+            <ul>
+              <li><b>Transparens:</b> alla kan se läget</li>
+              <li><b>Inspektion:</b> vi granskar det ofta</li>
+              <li><b>Anpassning:</b> vi ändrar det som inte fungerar</li>
+            </ul>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: se "Intro to Scrum"</h3>
+              <p>Video på engelska, 9 min. Vilka av lapparna på Scrumtavlan nämns?</p>
+            </div>
+            <a class="button-link" href="https://www.youtube.com/watch?v=XU0llRltyFM" target="_blank" rel="noopener">
+              Öppna videon
+            </a>
+            <label><input type="checkbox" id="sc-intro" data-done> Jag har sett</label>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "Scrumguiden"</h3>
+              <p>Pdf på svenska. Det är källan till allt på den här sidan. Läs om roller och aktiviteter.</p>
+            </div>
+            <a class="button-link" href="https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Swedish.pdf" target="_blank" rel="noopener">
+              Öppna guiden
+            </a>
+            <label><input type="checkbox" id="sc-guide" data-done> Jag har läst</label>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "The New New Product Development Game"</h3>
+              <p>Artikeln bakom namnet Scrum, på engelska. Läs inledningen.</p>
+            </div>
+            <a class="button-link" href="https://hbr.org/1986/01/the-new-new-product-development-game" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="sc-hbr" data-done> Jag har läst</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>En sprint på två veckor</h2>
+          <p>Två veckor är vanligt. Scrumguiden tillåter upp till en månad.</p>
+          <div class="sprint-weeks">
+            <div>
+              <h3>Vecka 1</h3>
+              <div class="sprint-week">
+                <div><b>Måndag</b><span style="background:var(--blue)">Sprint Planning</span></div>
+                <div><b>Tisdag</b><span style="background:var(--orange)">Daily Scrum</span></div>
+                <div><b>Onsdag</b><span style="background:var(--orange)">Daily Scrum</span></div>
+                <div><b>Torsdag</b><span style="background:var(--orange)">Daily Scrum</span></div>
+                <div><b>Fredag</b><span style="background:var(--orange)">Daily Scrum</span></div>
+              </div>
+            </div>
+            <div>
+              <h3>Vecka 2</h3>
+              <div class="sprint-week">
+                <div><b>Måndag</b><span style="background:var(--orange)">Daily Scrum</span></div>
+                <div><b>Tisdag</b><span style="background:var(--orange)">Daily Scrum</span></div>
+                <div><b>Onsdag</b><span style="background:var(--orange)">Daily Scrum</span></div>
+                <div><b>Torsdag</b><span style="background:var(--orange)">Daily Scrum</span></div>
+                <div>
+                  <b>Fredag</b><span style="background:var(--orange)">Daily
+                  Scrum</span><span style="background:var(--pink)">Sprint
+                  Review</span><span style="background:var(--yellow)">Sprint Retro&shy;spective</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="stacked-table">
+              <thead>
+                <tr>
+                  <th>När</th>
+                  <th>Vad</th>
+                  <th>Längd</th>
+                  <th>Frågan man svarar på</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-l="När">Dag 1</td>
+                  <td data-l="Vad">Sprint Planning</td>
+                  <td data-l="Längd">4 h</td>
+                  <td data-l="Frågan">Varför är sprinten värdefull? Vad hinner vi? Hur gör vi?</td>
+                </tr>
+                <tr>
+                  <td data-l="När">Varje dag</td>
+                  <td data-l="Vad">Daily Scrum</td>
+                  <td data-l="Längd">15 min</td>
+                  <td data-l="Frågan">Är vi på väg mot Sprint Goal?</td>
+                </tr>
+                <tr>
+                  <td data-l="När">Sista dagen</td>
+                  <td data-l="Vad">Sprint Review</td>
+                  <td data-l="Längd">2 h</td>
+                  <td data-l="Frågan">Vad har vi gjort och vad gör vi härnäst?</td>
+                </tr>
+                <tr>
+                  <td data-l="När">Allra sist</td>
+                  <td data-l="Vad">Sprint Retrospective</td>
+                  <td data-l="Längd">1,5 h</td>
+                  <td data-l="Frågan">Hur kan vi arbeta bättre?</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 style="margin-top:26px">Övning: lägg sprinten i rätt ordning</h3>
+          <div class="row" id="event-order"></div>
+          <p id="event-order-feedback" aria-live="polite"></p>
+          <label for="sp">Återberätta nu sprinten med egna ord. Få med alla fem begreppen.</label>
+          <textarea id="sp" data-save></textarea>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "What is Scrum?"</h3>
+              <p>Från Atlassian, på engelska. Läs om sprinten och jämför med schemat här ovanför.</p>
+            </div>
+            <a class="button-link" href="https://www.atlassian.com/agile/scrum" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="sc-atl" data-done> Jag har läst</label>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: planera en egen sprint</h3>
+              <p>
+                Planera dina studier de kommande två veckorna. Skriv ett Sprint Goal, minst fem poster i en
+                Sprint Backlog och en Definition of Done.
+              </p>
+              <p class="task-time">Enskilt, 20 min</p>
+            </div>
+            <label><input type="checkbox" id="g-sprint" data-done> Klart</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Sprintsimulator: Kåffi bygger en app</h2>
+          <p>
+            Kaffebaren Kåffi vill ha en app där kunderna kan beställa kaffe. Följ teamet genom tre sprintar.
+            Klicka på en person för att göra personen sjuk, ledig eller frisk igen.
+          </p>
+          <div class="row">
+            <button id="sprint-run">Starta</button>
+            <button class="button-quiet" id="sprint-next-day">En dag framåt</button>
+            <button class="button-quiet" id="sprint-finish">Hela sprinten</button>
+            <button class="button-quiet" id="sprint-reset">Börja om</button>
+          </div>
+          <h3 id="sprint-heading" class="sprint-title"></h3>
+          <p id="sprint-goal"></p>
+          <div id="sprint-days"></div>
+          <p id="sprint-explanation" aria-live="polite"></p>
+          <div id="sprint-improvements"></div>
+          <div id="sprint-people"></div>
+          <div id="sprint-board" tabindex="0" role="region" aria-label="Scrumtavla"></div>
+          <div class="stats" id="sprint-stats"></div>
+          <h3 style="margin-top:18px">Det här har hänt</h3>
+          <ul id="sprint-log"></ul>
+          <div class="grid-3">
+            <div>
+              <label for="sprint-planning">Hur mycket ska teamet planera?</label>
+              <select id="sprint-planning">
+                <option value=".8">Försiktigt</option>
+                <option value="1" selected>Lagom</option>
+                <option value="1.5">För mycket</option>
+              </select>
+              <span class="hint" id="sprint-target"></span>
+            </div>
+            <div>
+              <label for="sprint-absence">Frånvaro</label>
+              <select id="sprint-absence">
+                <option value="0">Ingen</option>
+                <option value=".07" selected>Ibland</option>
+                <option value=".2">Ofta</option>
+              </select>
+            </div>
+            <div>
+              <label for="sprint-speed">Hastighet</label>
+              <select id="sprint-speed">
+                <option value="260">Långsam</option>
+                <option value="130" selected>Normal</option>
+                <option value="45">Snabb</option>
+              </select>
+            </div>
+          </div>
+          <h3 style="margin-top:22px">Sprintarna</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sprint</th>
+                  <th class="number">Planerat</th>
+                  <th class="number">Klart</th>
+                  <th class="number">Dagar borta</th>
+                  <th>Nådde målet</th>
+                </tr>
+              </thead>
+              <tbody id="sprint-results"></tbody>
+            </table>
+          </div>
+          <p class="hint" id="sprint-no-results">Här kommer en rad för varje sprint.</p>
+          <h3 style="margin-top:22px">Fundera på</h3>
+          <ul>
+            <li>Vad händer med sprintmålet när någon blir sjuk?</li>
+            <li>När är det bättre att planera lite mindre?</li>
+            <li>Vilka kort borde teamet ta först om bara två utvecklare är på plats?</li>
+          </ul>
+          <p class="hint">
+            Simulatorn är förenklad. Poäng är teamets uppskattning av hur stort ett kort är. De är vanliga,
+            men inget krav i Scrum. Planen är en prognos: kort som inte blir klara går tillbaka till
+            produktbackloggen. Dagar borta gäller utvecklarna. Slumpen gör varje omgång olika.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner grid-3">
+          <div>
+            <h2>Scrum Master hjälper teamet</h2>
+            <p>Coachar till självledarskap, tar bort hinder och ser till att mötena blir av.</p>
+          </div>
+          <div>
+            <h2>Product Owner</h2>
+            <p>Får hjälp med tydligt mål, bra ordning i backloggen och samarbete med intressenter.</p>
+          </div>
+          <div>
+            <h2>Organisationen</h2>
+            <p>Får utbildning i Scrum, och hinder mellan intressenter och team röjs bort.</p>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: se "Agile Product Ownership in a Nutshell"</h3>
+              <p>Video på engelska, 16 min. Varför måste en Product Owner kunna säga nej?</p>
+            </div>
+            <a class="button-link" href="https://www.youtube.com/watch?v=502ILHjX9EE" target="_blank" rel="noopener">
+              Öppna videon
+            </a>
+            <label><input type="checkbox" id="sc-po" data-done> Jag har sett</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner grid-2">
+          <div>
+            <h2>Fördelar</h2>
+            <ul>
+              <li>Värde levereras ofta</li>
+              <li>Fel upptäcks tidigt</li>
+              <li>Kunden kan påverka under resans gång</li>
+              <li>Teamet förbättras varje sprint</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Vad Scrum inte är</h2>
+            <p>
+              Scrum löser inte alla problem. Det gör problemen synliga så att ni kan förbättra processen. Det
+              är inte heller en heltäckande teknik. Inom ramarna får man röra sig fritt, eller som Ken
+              Schwaber säger: "Make it yours!"
+            </p>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "Prioritera, fokusera, leverera"</h3>
+              <p>Pdf på svenska. Läs om Scrum och lägg till en fördel på listan.</p>
+            </div>
+            <a class="button-link" href="https://www.crisp.se/wp-content/uploads/2026/03/Prioritera-fokuser-leverera19_web.pdf" target="_blank" rel="noopener">
+              Öppna guiden
+            </a>
+            <label><input type="checkbox" id="sc-crisp" data-done> Jag har läst</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Quiz</h2>
+          <div data-quiz="scrum"></div>
+        </div>
+      </section>
+    </article>
+
+    <article id="page-kanban" hidden>
+      <header class="page-header">
+        <div class="inner">
+          <h1>Kanban på kaffebaren Kåffi</h1>
+          <p class="page-goal">
+            Kåffi har precis öppnat på Mölndalsvägen. Följ berättelsen och hitta vad som gör att kaffet kommer
+            fram snabbast.
+          </p>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="inner">
+          <div class="row" id="kaffi-chapters"></div>
+          <p id="kaffi-story" aria-live="polite" style="min-height:3.2em"></p>
+          <div id="kaffi-staff" aria-label="Personal"></div>
+          <div id="kaffi-board"></div>
+          <div class="stats" id="kaffi-stats"></div>
+          <div class="row" style="margin-top:16px">
+            <button id="kaffi-run">Starta</button>
+            <button class="button-quiet" id="kaffi-add">Lägg till en beställning i kassan</button>
+            <button class="button-quiet" id="kaffi-hour">Kör en timme</button>
+            <button class="button-quiet" id="kaffi-reset">Börja om</button>
+          </div>
+          <div class="grid-4">
+            <div>
+              <label for="kaffi-wip">WIP-gräns i Göra kaffe: <span id="kaffi-wip-value"></span></label>
+              <input type="range" id="kaffi-wip" min="1" max="8">
+            </div>
+            <div>
+              <label for="kaffi-customers">Kunder</label>
+              <select id="kaffi-customers">
+                <option value="4.5">Lugnt</option>
+                <option value="1.5">Rusning</option>
+              </select>
+            </div>
+            <div>
+              <label for="kaffi-greger">Greger</label>
+              <select id="kaffi-greger">
+                <option value="none">Inte anställd</option>
+                <option value="till">Kassan</option>
+                <option value="till-and-brew">Kassan och bryggkaffe</option>
+              </select>
+            </div>
+            <div>
+              <label for="kaffi-method">Arbetssätt</label>
+              <select id="kaffi-method">
+                <option value="pull">Pull: hämta när det finns plats</option>
+                <option value="push">Push: skicka vidare direkt</option>
+              </select>
+            </div>
+          </div>
+          <label class="row" style="margin-top:12px">
+            <input type="checkbox" id="kaffi-lily"> Anställ Lily, ninja coffee maker
+          </label>
+          <h3>Dina timmar</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Inställning</th>
+                  <th class="number">Serverade</th>
+                  <th class="number">Kvar i kö</th>
+                  <th class="number">Väntetid</th>
+                </tr>
+              </thead>
+              <tbody id="kaffi-log"></tbody>
+            </table>
+          </div>
+          <p class="hint" style="margin-top:10px">
+            "Kör en timme" börjar alltid från en tom bar med samma kunder, så att du kan jämföra. Simulatorn
+            är förenklad: att ta betalt tar mellan 1 och 1,5 minuter, olika för varje kund. Ungefär en gång av
+            20 står kassan still, och lika ofta ett kaffe. Då tar det tre gånger så lång tid. Dessutom gäller
+            att den som växlar mellan många saker samtidigt tappar fart. Väntetid är snittet för dem som
+            hunnit få sitt kaffe.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner grid-2">
+          <div>
+            <h2>Vad är Kanban?</h2>
+            <p>
+              Kanban utvecklades av en ingenjör på Toyota i slutet av 1940-talet. Ordet brukar översättas med
+              tavla.
+            </p>
+            <p>
+              Det är ingen process, utan en metod för att gradvis förbättra den process du redan har. Det
+              fungerar i IT, rekrytering, marknadsföring och försäljning.
+            </p>
+          </div>
+          <div>
+            <h2>Fyra grundprinciper</h2>
+            <ol>
+              <li><b>Börja där ni är.</b> Kartlägg hur ni jobbar nu.</li>
+              <li><b>Förändra i små steg.</b> Det är ett maraton.</li>
+              <li><b>Respektera roller som finns.</b> Ni behöver inte börja om.</li>
+              <li><b>Uppmuntra ledarskap på alla nivåer.</b> Alla får ta initiativ.</li>
+            </ol>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: se "What is Kanban?"</h3>
+              <p>Video på engelska, 6 min. Hur skulle en Kanban-tavla se ut för ditt plugg?</p>
+            </div>
+            <a class="button-link" href="https://www.youtube.com/watch?v=iVaFVa7HYj4" target="_blank" rel="noopener">
+              Öppna videon
+            </a>
+            <label><input type="checkbox" id="ka-video" data-done> Jag har sett</label>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "The Official Guide to the Kanban Method"</h3>
+              <p>På engelska. Läs om principer och praktiker och jämför med den här sidan.</p>
+            </div>
+            <a class="button-link" href="https://kanban.university/kanban-guide/" target="_blank" rel="noopener">
+              Öppna guiden
+            </a>
+            <label><input type="checkbox" id="ka-guide" data-done> Jag har läst</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Sex grundpraktiker, och hur de syns på Kåffi</h2>
+          <div class="grid-3">
+            <div class="note">
+              <h3>Visualisera flödet</h3>
+              <p>Varje beställning blir ett kort som flyttas från kön till servering.</p>
+            </div>
+            <div class="note note-pink">
+              <h3>Begränsa WIP</h3>
+              <p>
+                Bestäm hur många kort som får ligga i en kolumn. Färre saker samtidigt ger fokus och kortare
+                väntan.
+              </p>
+            </div>
+            <div class="note note-blue">
+              <h3>Hantera flödet</h3>
+              <p>
+                Översvämmas en kolumn är den flaskhalsen. Med pull ber steget efter om nytt arbete när det har
+                plats.
+              </p>
+            </div>
+            <div class="note note-orange">
+              <h3>Gör reglerna tydliga</h3>
+              <p>När är något klart? Var står termosmuggarna? Skriv ner det vid tavlan.</p>
+            </div>
+            <div class="note note-lilac">
+              <h3>Återkoppla</h3>
+              <p>Vad fungerar? Behöver ett moment ändras eller tas bort?</p>
+            </div>
+            <div class="note">
+              <h3>Kaizen</h3>
+              <p>Ständig förbättring. Bli bättre över tid, låt teamet hitta lösningarna.</p>
+            </div>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: se "The resource utilization trap"</h3>
+              <p>Video på engelska, 6 min. Varför går det inte snabbare när alla har fullt upp?</p>
+            </div>
+            <a class="button-link" href="https://www.youtube.com/watch?v=CostXs2p6r0" target="_blank" rel="noopener">
+              Öppna videon
+            </a>
+            <label><input type="checkbox" id="ka-trap" data-done> Jag har sett</label>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "WIP limits"</h3>
+              <p>På engelska. Testa sedan vilken WIP-gräns som fungerar bäst på Kåffi.</p>
+            </div>
+            <a class="button-link" href="https://www.atlassian.com/agile/kanban/wip-limits" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="ka-wip" data-done> Jag har läst</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Övning: Kåffi börjar servera mackor</h2>
+          <p>
+            Larizza, en mack-drottning, blir fjärde anställd. Hur ser den nya tavlan ut? Vilka kolumner
+            behövs, och vilka WIP-gränser sätter ni?
+          </p>
+          <details style="margin-top:10px">
+            <summary>Visa ett förslag</summary>
+            <p style="margin-top:8px">
+              Kö, Kassa, sedan två spår: Göra kaffe (gräns 3) och Göra macka (gräns 1), och till sist Servera.
+              En beställning med båda serveras först när båda korten är klara. Andra lösningar kan vara lika
+              bra.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Scrumban: det bästa från båda</h2>
+          <p>
+            Sprintar och planering som startar när de behövs, dagliga möten, retrospectives, kort i storlek XS
+            till XL och WIP-gränser.
+          </p>
+          <div class="grid-2">
+            <div>
+              <h3>Fördelar</h3>
+              <ul>
+                <li>Friare än Scrum</li>
+                <li>Transparens i projektet</li>
+                <li>Mindre överbelastning tack vare WIP-gränser</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Nackdelar</h3>
+              <ul>
+                <li>Kan kännas rörigt utan fasta roller</li>
+                <li>Ingen har ett uttalat ledaransvar</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Quiz</h2>
+          <div data-quiz="kanban"></div>
+        </div>
+      </section>
+    </article>
+
+    <article id="page-valj" hidden>
+      <header class="page-header">
+        <div class="inner">
+          <h1>Välj rätt arbetssätt</h1>
+          <p class="page-goal">
+            Efter sidan kan du jämföra metoderna, välja en och motivera valet. Det är det som skiljer VG från
+            G.
+          </p>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Jämför</h2>
+          <table class="stacked-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Vattenfall</th>
+                <th>Scrum</th>
+                <th>Kanban</th>
+                <th>Scrumban</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-rows"></tbody>
+          </table>
+          <div class="task">
+            <div>
+              <h3>Uppgift: se "Scrum vs Kanban"</h3>
+              <p>Video på engelska, 5 min. Nämn två likheter och två skillnader.</p>
+            </div>
+            <a class="button-link" href="https://www.youtube.com/watch?v=rIaz-l1Kf8w" target="_blank" rel="noopener">
+              Öppna videon
+            </a>
+            <label><input type="checkbox" id="va-video" data-done> Jag har sett</label>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "Kanban vs. Scrum"</h3>
+              <p>Från Atlassian, på engelska. Vilken metod skulle passa bäst för er grupp, och varför?</p>
+            </div>
+            <a class="button-link" href="https://www.atlassian.com/agile/kanban/kanban-vs-scrum" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="va-atl" data-done> Jag har läst</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner grid-2">
+          <div>
+            <h2>Är Kanban en projektmetod?</h2>
+            <p>
+              <b>Nej.</b> Ett projekt kräver start och slut, omfattning, planering, budget och oftast en
+              projektledare. Det säger Kanban inget om.
+            </p>
+            <p>
+              Men Kanban används ofta <b>inuti</b> projekt: för att följa uppgifter, visa flödet och minska
+              överbelastning.
+            </p>
+          </div>
+          <div>
+            <h2>Vart tar projektledaren vägen?</h2>
+            <p>
+              <b>I Scrum</b> finns rollen inte. Ansvaret delas mellan Product Owner, Scrum Master och
+              Developers.
+            </p>
+            <p><b>I Kanban</b> ändras inga roller. Finns det en projektledare är hen kvar.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Övning: vad passar bäst?</h2>
+          <div data-sort="valj"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Prova en egen tavla</h2>
+          <p>Du förstår Kanban bäst när du själv har flyttat några kort. Gör de två uppgifterna i ordning.</p>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "Kom igång med Trello"</h3>
+              <p>På engelska. Skapa en tavla med listorna Todo, Ongoing och Done.</p>
+            </div>
+            <a class="button-link" href="https://trello.com/guide" target="_blank" rel="noopener">
+              Öppna guiden
+            </a>
+            <label><input type="checkbox" id="va-trello" data-done> Jag har läst</label>
+          </div>
+          <div class="task">
+            <div>
+              <h3>Uppgift: läs "User stories"</h3>
+              <p>
+                På engelska. Skriv tre egna: "Som [roll] vill jag [mål] så jag kan [behov]". Lägg dem på
+                tavlan.
+              </p>
+            </div>
+            <a class="button-link" href="https://www.atlassian.com/agile/project-management/user-stories" target="_blank" rel="noopener">
+              Öppna artikeln
+            </a>
+            <label><input type="checkbox" id="va-story" data-done> Jag har läst</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Quiz</h2>
+          <div data-quiz="valj"></div>
+        </div>
+      </section>
+    </article>
+
+    <article id="page-ordlista" hidden>
+      <header class="page-header">
+        <div class="inner">
+          <h1>Ordlista och repetition</h1>
+          <p class="page-goal">Slå upp begrepp, testa dig på hela kursen och bocka av betygskriterierna.</p>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Ordlista</h2>
+          <label for="glossary-search">Sök begrepp</label>
+          <input id="glossary-search" type="search" style="max-width:420px">
+          <dl id="glossary"></dl>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner">
+          <h2>Slutquiz</h2>
+          <p>Femton slumpade frågor från hela kursen.</p>
+          <button id="final-quiz-new">Nytt slutquiz</button>
+          <div id="final-quiz" style="margin-top:14px"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="inner grid-2">
+          <div>
+            <h2>Kan jag det här? Godkänd</h2>
+            <div class="checklist" data-chk="g"></div>
+          </div>
+          <div>
+            <h2>Väl godkänd</h2>
+            <p>Allt för G, och dessutom:</p>
+            <div class="checklist" data-chk="vg"></div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <p>
+        Dina svar och kryss sparas bara i den här webbläsaren. Scrum enligt Scrumguiden 2020 av Ken Schwaber
+        och Jeff Sutherland.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Innehåll -->
+  <script src="js/data/course-content.js"></script>
+  <script src="js/data/quiz-questions.js"></script>
+  <script src="js/data/kaffi-data.js"></script>
+  <script src="js/data/sprint-data.js"></script>
+
+  <!-- Funktioner. Ordningen spelar roll. -->
+  <script src="js/helpers.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/reference.js"></script>
+  <script src="js/kaffi-rules.js"></script>
+  <script src="js/kaffi-view.js"></script>
+  <script src="js/sprint-rules.js"></script>
+  <script src="js/sprint-view.js"></script>
+  <script src="js/navigation.js"></script>
 </body>
 </html>

@@ -1,0 +1,218 @@
+/* Sprintsimulatorn på Scrum-sidan. */
+
+.sprint-title {
+  font-size: 22px;
+}
+
+#sprint-goal {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+#sprint-days {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+#sprint-days div {
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  line-height: 1.25;
+  font-size: 14px;
+}
+
+#sprint-days b,
+#sprint-days span,
+#sprint-days small {
+  display: block;
+}
+
+#sprint-days small {
+  font-size: 13px;
+}
+
+#sprint-days .is-past {
+  background: var(--blue);
+  color: var(--note-ink);
+  border-color: var(--blue);
+}
+
+#sprint-days .is-today {
+  background: var(--yellow);
+  color: var(--note-ink);
+  border-color: var(--note-ink);
+  outline: 2px solid var(--ink);
+}
+
+#sprint-explanation {
+  min-height: 3.2em;
+  margin-bottom: 8px;
+}
+
+#sprint-improvements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#sprint-improvements:not(:empty) {
+  margin-bottom: 16px;
+}
+
+.sprint-improvement {
+  background: var(--bg) !important;
+  border-color: var(--ink) !important;
+  text-align: left;
+}
+
+.sprint-improvement b,
+.sprint-improvement span {
+  display: block;
+  font-weight: 400;
+}
+
+.sprint-improvement b {
+  font-weight: 700;
+}
+
+#sprint-people {
+  display: grid;
+  grid-template-columns: 1fr 1fr 4fr;
+  gap: 10px;
+}
+
+#sprint-people h3 {
+  font-size: 16px;
+}
+
+.sprint-role-people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.sprint-person {
+  background: var(--bg);
+  color: var(--ink);
+  border-color: var(--line);
+  font-weight: 400;
+  font-size: 14px;
+  text-align: left;
+  padding: 8px 10px;
+  line-height: 1.35;
+}
+
+.sprint-person > span {
+  display: block;
+  margin-top: 4px;
+  min-height: 2.7em;
+}
+
+.sprint-person:hover {
+  border-color: var(--ink);
+}
+
+.sprint-person.is-away {
+  border-style: dashed;
+  border-color: var(--wrong);
+}
+
+.sprint-person.is-away .person {
+  background: #57536b;
+}
+
+.sprint-person.is-away > span {
+  color: var(--wrong);
+  font-weight: 700;
+}
+
+.Amir {
+  background: #7a4100;
+}
+
+.Sara {
+  background: #5a2d91;
+}
+
+.Olle {
+  background: #3b3a44;
+}
+
+#sprint-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(175px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+  overflow-x: auto;
+  padding: 3px;
+}
+
+#sprint-board > div {
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  min-height: 340px;
+}
+
+#sprint-board h3 {
+  font-size: 16px;
+}
+
+.story-card {
+  font-weight: 400;
+}
+
+.story-card > b {
+  display: block;
+}
+
+.story-points {
+  float: right;
+  margin-left: 6px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.story-reason {
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+#sprint-log {
+  min-height: 8em;
+}
+
+@media (max-width: 860px) {
+  #sprint-people {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #sprint-people > div:last-child {
+    grid-column: 1/-1;
+  }
+
+  .sprint-role-people {
+    grid-template-columns: 1fr;
+  }
+
+  #sprint-people > div:last-child .sprint-role-people {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #sprint-days {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  #sprint-days small {
+    display: none;
+  }
+
+  #sprint-days div {
+    padding: 5px;
+  }
+}

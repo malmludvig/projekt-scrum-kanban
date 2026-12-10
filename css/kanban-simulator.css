@@ -1,0 +1,104 @@
+/* Kåffi på Kanban-sidan. Kort, personbrickor och siffror används även av sprintsimulatorn. */
+
+#kaffi-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+#kaffi-board > div {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  min-height: 250px;
+}
+
+#kaffi-board > div.is-full {
+  border-color: var(--wrong);
+}
+
+.card {
+  color: var(--note-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  border-radius: 2px 2px 8px 2px;
+}
+
+.card i {
+  display: block;
+  height: 5px;
+  background: #1d1a2b;
+  margin-top: 4px;
+}
+
+.card.is-stopped {
+  outline: 3px dashed #1d1a2b;
+  outline-offset: -3px;
+}
+
+.card.is-stopped .card-status {
+  font-weight: 700;
+}
+
+.card-status {
+  margin-top: 5px;
+  font-weight: 400;
+}
+
+.person {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 99px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.Kajsa {
+  background: #a30f46;
+}
+
+.Greger {
+  background: #1c4796;
+}
+
+.Lily {
+  background: #0a5c4b;
+}
+
+#kaffi-staff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 6px;
+}
+
+#kaffi-staff .person {
+  font-size: 16px;
+  padding: 3px 12px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+}
+
+.stats b {
+  display: block;
+  font: 700 28px/1.1 var(--heading-font);
+}
+
+@media (max-width: 700px) {
+  #kaffi-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #kaffi-board > div {
+    min-height: 150px;
+  }
+}
