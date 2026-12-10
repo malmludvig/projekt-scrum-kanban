@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
 /* VOICE everyday learning, playful and clear
-   IDEA a team's sticky-note wall: the course itself is a kanban board
-   PICTURE the board of lesson notes (start), the Scrum board, the Kåffi board
+   IDEA a team's sticky-note wall
+   PICTURE the Scrum board and the Kåffi board
    COLOUR sticky yellow field, white wall, ink plum; pink, sky, orange, lilac notes
    TYPE Cairo Bold + PT Sans, as in the course slides
-   LAYOUT yellow title band, board directly under; on a phone columns stack */
+   LAYOUT yellow title band, sections below; stacks on a phone */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#191726);--ink:light-dark(#1d1a2b,#f3f0fa);--soft:light-dark(#57536b,#b9b3cc);--band:light-dark(#ffd94a,#2d2848);--col:light-dark(#f1eff6,#252238);--line:light-dark(#c9c4d8,#4a4563);--link:light-dark(#b8124f,#ff9dbb);--btn:light-dark(#1d1a2b,#ffd94a);--btnt:light-dark(#ffffff,#1d1a2b);--ok:light-dark(#0b6b57,#6fe0c3);--no:light-dark(#b3261e,#ffa59e);
 --y:#ffd94a;--p:#ff9dbb;--b:#8fdcf5;--o:#ffb570;--l:#cdbcff;--note:#1d1a2b;--head:Cairo,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -54,15 +54,6 @@ input[type=checkbox]{width:22px;min-height:22px;flex:none}
 textarea{min-height:110px;resize:vertical}
 label{font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.cols>div{background:var(--col);border:2px solid var(--line);border-radius:10px;padding:12px;min-height:120px}
-.cols h3{display:flex;justify-content:space-between;gap:8px}
-.cols .n{margin-top:10px}
-@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.cols>div{min-height:70px}}
-.n a.t{font:700 17px/1.2 var(--head);display:block;padding:4px 0}
-.mv{display:flex;gap:6px;margin-top:6px}
-#board .n{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px}#board .mv{margin:0}
-.mv button{min-height:44px;padding:2px 12px;background:transparent;border:1.5px solid #1d1a2b88;color:var(--note)}
 .hint{font-size:15px;color:var(--soft)}
 .ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
 .qz{border-top:2px solid var(--line);padding:16px 0}
@@ -124,8 +115,7 @@ footer{padding:24px max(4vw,16px);background:var(--band);font-size:15px}footer p
 <main>
 
 <article id="p-start">
-<header class="top"><div class="in"><h1>Lär dig projekt, Scrum och Kanban</h1><p>Kursen är en Kanban-tavla. Öppna en lapp, läs och gör quizet längst ner på sidan och få 4 av 5 rätt. Då hamnar lappen i Klart.</p></div></header>
-<section class="sec"><div class="in"><div class="cols" id="board"></div><p class="hint" id="wip" style="margin-top:12px" aria-live="polite"></p></div></section>
+<header class="top"><div class="in"><h1>Lär dig projekt, Scrum och Kanban</h1><p>Välj en del i menyn. Varje sida har teori, uppgifter och ett quiz.</p></div></header>
 <section class="sec"><div class="in g2"><div><h2>Varför ska en säljare kunna projekt?</h2><ul><li>Inom IT arbetar man ofta i projekt, särskilt med mjukvara.</li><li>I tekniktunga företag behöver du förstå hur utvecklare jobbar.</li><li>Du blir mer trovärdig när du vet hur produkten du säljer blir till.</li><li>Säljare och projektledare liknar varandra, så projektledning är en bra väg om du vill byta inriktning.</li></ul></div>
 <div><h2>Kursens mål</h2><p>Du ska självständigt kunna skapa och genomföra olika typer av enklare IT-projekt. På sidan <a href="#ordlista">Repetition</a> finns en checklista mot betygskriterierna.</p></div></div></section>
 <section class="sec"><div class="in"><h2>Vad kan du redan?</h2><p>Fem frågor från hela kursen. Det gör inget om du gissar.</p><div data-quiz="start"></div></div></section>
@@ -203,17 +193,16 @@ footer{padding:24px max(4vw,16px);background:var(--band);font-size:15px}footer p
 <section class="sec"><div class="in g2"><div><h2>Kan jag det här? Godkänd</h2><div class="chk" data-chk="g"></div></div><div><h2>Väl godkänd</h2><p>Allt för G, och dessutom:</p><div class="chk" data-chk="vg"></div></div></div></section>
 </article>
 </main>
-<footer><div class="in"><p>Dina framsteg sparas bara i den här webbläsaren. Scrum enligt Scrumguiden 2020 av Ken Schwaber och Jeff Sutherland.</p></div></footer>
+<footer><div class="in"><p>Dina svar och kryss sparas bara i den här webbläsaren. Scrum enligt Scrumguiden 2020 av Ken Schwaber och Jeff Sutherland.</p></div></footer>
 
 <script>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const KEY='pskurs1';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-S.st??={};S.txt??={};S.chk??={};
+S.txt??={};S.chk??={};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const P=[['start','Start'],['projekt','Projekt'],['projektledning','Projektledning'],['metoder','Metoder'],['scrum','Scrum'],['kanban','Kanban'],['valj','Välj rätt'],['ordlista','Repetition']];
-const L=P.slice(1,7),COL=['','p','b','o','l','','p'];
 
 /* quiz: rätt svar står först i listan, blandas vid visning */
 const Q={
@@ -259,7 +248,7 @@ function quiz(box,qs,done){box.textContent='';let n=0,r=0;const sum=el('p');sum.
   shuf(q[1]).forEach(t=>{const b=el('button','q',t);b.onclick=()=>{const ok=t===q[1][0];n++;r+=ok;$$('button',ops).forEach(x=>{x.disabled=true;if(x.textContent===q[1][0])x.classList.add('r')});if(!ok)b.classList.add('w');fb.append(el('span',ok?'ok':'no',ok?'Rätt. ':'Inte riktigt. '),q[2]);
    if(n===qs.length){sum.append(el('b',0,r+' av '+qs.length+' rätt. '));const a=el('button','q','Gör om');a.onclick=()=>quiz(box,qs,done);sum.append(a);done&&done(r)}};ops.append(b)});
   d.append(ops,fb);box.append(d)});box.append(sum)}
-$$('[data-quiz]').forEach(b=>{const k=b.dataset.quiz;quiz(b,Q[k],k==='start'?null:r=>{if(r>=4){S.st[k]=2;save();board();b.append(el('p','ok','Lappen har flyttats till Klart på tavlan.'))}else b.append(el('p',0,'Du behöver 4 rätt för att flytta lappen till Klart. Läs igen och gör om.'))})});
+$$('[data-quiz]').forEach(b=>{const k=b.dataset.quiz;quiz(b,Q[k],k==='start'?null:r=>{b.append(el('p',r>=4?'ok':0,r>=4?'Bra jobbat! Du kan gå vidare till nästa sida.':'Läs igenom sidan igen och gör om quizet.'))})});
 const all=Object.entries(Q).filter(([k])=>k!=='start').flatMap(x=>x[1]);
 $('#fq').onclick=()=>quiz($('#final'),shuf(all).slice(0,10));$('#fq').click();
 
@@ -270,14 +259,10 @@ metoder:[['Vattenfall','Agilt'],[['Bygga en bro efter godkända ritningar',0,'Kr
 valj:[['Scrum','Kanban','Scrumban','Vattenfall'],[['Ett team på sju ska utveckla en ny produkt med täta kundvisningar',0,'Fast team, komplext problem och återkoppling varje sprint.'],['IT-supporten vill korta sina kötider',1,'Ständigt flöde där WIP-gränser hjälper.'],['Teamet kör Scrum, men akuta buggar spräcker varje sprint',2,'Behåll mötena men låt arbetet flöda med WIP-gränser.'],['En myndighet har en komplett kravspec och fast pris',3,'Låsta krav gör en sekventiell plan rimlig.']]]};
 $$('[data-sort]').forEach(b=>{const[ch,it]=SORT[b.dataset.sort];it.forEach(([t,a,why])=>{const d=el('div','ex'),r=el('div','row'),f=el('span');f.setAttribute('aria-live','polite');d.append(el('p',0,t));r.style.marginBottom=0;ch.forEach((c,i)=>{const x=el('button','q',c);x.setAttribute('aria-pressed','false');x.onclick=()=>{$$('button',r).forEach(y=>y.setAttribute('aria-pressed',y===x));f.textContent='';f.append(el('span',i===a?'ok':'no',i===a?'Ja. ':'Tänk en gång till. '),i===a?why:'')};r.append(x)});r.append(f);d.append(r);b.append(d)})});
 
-/* kurstavlan */
-function board(){const b=$('#board');b.textContent='';['Att göra','Pågår','Klart'].forEach((t,c)=>{const d=el('div'),h=el('h3',0,t);const its=L.map((x,i)=>[...x,i]).filter(x=>(S.st[x[0]]||0)===c);h.append(el('span',0,its.length+(c===1?' / 2':'')));d.append(h);
- its.forEach(([id,n,i])=>{const k=el('div','n '+COL[i]),a=el('a','t',n);a.href='#'+id;const m=el('div','mv');[[-1,'←','vänster'],[1,'→','höger']].forEach(([v,s,w])=>{if(c+v<0||c+v>2)return;const x=el('button',0,s);x.setAttribute('aria-label','Flytta '+n+' åt '+w);x.onclick=()=>{S.st[id]=c+v;save();board()};m.append(x)});k.append(a,m);d.append(k)});b.append(d)});
- const w=L.filter(x=>S.st[x[0]]===1).length,dn=L.filter(x=>S.st[x[0]]===2).length;
- $('#wip').textContent=dn===L.length?'Alla lappar är klara. Avsluta med slutquizet under Repetition.':w>2?'Du har '+w+' saker på gång, men WIP-gränsen är 2. Avsluta något innan du börjar på nytt. Precis så fungerar Kanban.':'Kolumnen Pågår har WIP-gräns 2. Du märker om du bryter den.'}
+/* navigering */
 const nav=$('#nav');P.forEach(([id,n])=>{const a=el('a',0,n);a.href='#'+id;nav.append(a)});
 function route(){let h=location.hash.slice(1);if(!P.some(p=>p[0]===h))h='start';P.forEach(([id],i)=>{$('#p-'+id).hidden=id!==h;const a=nav.children[i];if(id===h){a.setAttribute('aria-current','page');nav.scrollLeft=a.offsetLeft-nav.offsetLeft-60}else a.removeAttribute('aria-current')});
- if(L.some(x=>x[0]===h)&&!S.st[h]){S.st[h]=1;save()}if(h!=='kanban')stop();board();scrollTo(0,0)}
+ if(h!=='kanban')stop();scrollTo(0,0)}
 
 /* triangeln */
 [['Kortare tid','Vill kunden ha det snabbare? Då behövs fler personer (högre kostnad) eller färre funktioner (mindre omfattning).'],['Mindre pengar','Minskar budgeten? Då tar det längre tid med färre personer, eller så måste ni stryka funktioner.'],['Fler funktioner','Ökar omfattningen? Då behövs mer tid, mer pengar eller båda.']].forEach(([t,x],i)=>{const b=el('button','q',t);b.setAttribute('aria-pressed','false');b.onclick=()=>{$$('#tri button').forEach(y=>y.setAttribute('aria-pressed',y===b));$('#trit').textContent=x;$$('[data-c]').forEach(c=>{const on=+c.dataset.c===i;c.setAttribute('r',on?17:12);c.setAttribute('fill',on?'#e0326e':'currentColor')})};$('#tri').append(b);if(!i)b.click()});
