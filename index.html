@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projekt, Scrum och Kanban</title>
-<meta name="claude:search" content="Kurssajt på svenska om projekt, projektledning, vattenfall, agila metoder, Scrum, Kanban och Scrumban. Studenten läser, gör övningar och quiz, klickar på en Scrumtavla, kör en kaffebar i en Kanban-simulator och skriver user stories. Ser ut som en tavla med färgglada lappar mot koboltblått. Utbildning, lärplattform, studiematerial.">
+<meta name="claude:search" content="Kurssajt på svenska om projekt, projektledning, vattenfall, agila metoder, Scrum, Kanban och Scrumban. Studenten läser, gör övningar och quiz, klickar på en Scrumtavla och kör en kaffebar i en Kanban-simulator. Ser ut som en tavla med färgglada lappar mot koboltblått. Utbildning, lärplattform, studiematerial.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
 /* VOICE everyday learning, playful and clear
@@ -188,9 +188,6 @@ footer{color:#fff;padding:24px max(4vw,16px);background:var(--band);font-size:15
 <section class="sec"><div class="in"><h2>Jämför</h2><table class="stack"><thead><tr><th></th><th>Vattenfall</th><th>Scrum</th><th>Kanban</th><th>Scrumban</th></tr></thead><tbody id="cmp"></tbody></table></div></section>
 <section class="sec"><div class="in g2"><div><h2>Är Kanban en projektmetod?</h2><p><b>Nej.</b> Ett projekt kräver start och slut, omfattning, planering, budget och oftast en projektledare. Det säger Kanban inget om.</p><p>Men Kanban används ofta <b>inuti</b> projekt: för att följa uppgifter, visa flödet och minska överbelastning.</p></div><div><h2>Vart tar projektledaren vägen?</h2><p><b>I Scrum</b> finns rollen inte. Ansvaret delas mellan Product Owner, Scrum Master och Developers.</p><p><b>I Kanban</b> ändras inga roller. Finns det en projektledare är hen kvar.</p></div></div></section>
 <section class="sec"><div class="in"><h2>Övning: vad passar bäst?</h2><div data-sort="valj"></div></div></section>
-<section class="sec"><div class="in"><h2>Övning: julfesten på SINUS AB</h2><p>113 anställda har tackat ja till årets julfest. Ni har gedigen budget och fria tyglar. Skriv minst 10 user stories på 15 minuter om aktiviteter, plockmat, middag, dryck, pynt och underhållning. Flytta dem sedan över tavlan.</p>
-<form id="usf"><div class="g3"><div><label for="u1">Som (vem)</label><input id="u1" required maxlength="80" placeholder="vegetarian"></div><div><label for="u2">vill jag (vad)</label><input id="u2" required maxlength="140" placeholder="kunna förbeställa mat"></div><div><label for="u3">så jag kan (varför)</label><input id="u3" required maxlength="140" placeholder="äta mig mätt"></div></div><div class="row" style="margin-top:12px"><button>Lägg till</button><button type="button" class="q" id="tim">Starta 15 minuter</button><button type="button" class="q" id="ucp">Kopiera alla</button><span id="umsg" aria-live="polite"></span></div></form>
-<div class="cols" id="ub"></div><p class="hint" style="margin-top:10px">Första lappen är ett exempel. Kopiera alla och klistra in i en lista i <a href="https://trello.com" target="_blank" rel="noopener">Trello</a> så blir varje rad ett kort.</p></div></section>
 <section class="sec"><div class="in"><h2>Quiz</h2><div data-quiz="valj"></div></div></section>
 <section class="sec"><div class="in"><h2>Läs mer</h2><ul class="links" data-links="valj"></ul></div></section>
 </article>
@@ -251,7 +248,7 @@ valj:[
 ['Vem är projektledare i Scrum?',['Rollen finns inte, ansvaret delas','Scrum Master','Product Owner'],'Product Owner, Scrum Master och Developers delar på det.'],
 ['Supporten får ärenden hela tiden, i oförutsägbar ordning. Vad passar?',['Kanban','Vattenfall','Scrum'],'Ett ständigt flöde utan slut passar Kanban.'],
 ['Vad är en nackdel med Scrumban?',['Det kan bli rörigt utan fasta roller','Det saknar tavla','Det tillåter inga möten'],'Ingen har ett uttalat ledaransvar.'],
-['Vilken är en riktig user story?',['Som gäst vill jag se menyn så jag kan välja mat','Menyn ska vara klar på fredag','Bygg en meny i blått'],'Vem, vad och varför ska vara med.']]};
+['När passar vattenfall bäst?',['När kraven är kända och låsta från början','När kunden ofta ändrar sig','När arbetet aldrig tar slut'],'Med fasta krav går det att planera alla steg i förväg.']]};
 Q.start=[Q.projekt[0],Q.projektledning[0],Q.metoder[0],Q.scrum[2],Q.kanban[0]];
 function quiz(box,qs,done){box.textContent='';let n=0,r=0;const sum=el('p');sum.setAttribute('aria-live','polite');
  qs.forEach((q,i)=>{const d=el('div','qz');d.append(el('b',0,(i+1)+'. '+q[0]));const ops=el('div','ops'),fb=el('p');fb.setAttribute('aria-live','polite');fb.style.marginTop='8px';
@@ -264,7 +261,7 @@ $('#fq').onclick=()=>quiz($('#final'),shuf(all).slice(0,10));$('#fq').click();
 
 /* sorteringsövningar */
 const SORT={
-projekt:[['Projekt','Inte projekt'],[['Lansera en ny webbutik före Black Friday',0,'Tydligt mål och slutdatum.'],['Ringa tio kunder varje dag',1,'Löpande arbete utan slut.'],['Flytta företagets servrar till molnet',0,'En engångssatsning med mål och slut.'],['Svara på supportmejl',1,'Det tar aldrig slut.'],['Planera julfesten för 113 personer',0,'Mål, budget, datum och tillfällig grupp.']]],
+projekt:[['Projekt','Inte projekt'],[['Lansera en ny webbutik före Black Friday',0,'Tydligt mål och slutdatum.'],['Ringa tio kunder varje dag',1,'Löpande arbete utan slut.'],['Flytta företagets servrar till molnet',0,'En engångssatsning med mål och slut.'],['Svara på supportmejl',1,'Det tar aldrig slut.'],['Arrangera företagets jubileumsfest',0,'Mål, budget, datum och tillfällig grupp.']]],
 metoder:[['Vattenfall','Agilt'],[['Bygga en bro efter godkända ritningar',0,'Kraven är fasta och ändringar mitt i är mycket dyra.'],['Ta fram en app där ingen vet vad användarna vill ha',1,'Ni behöver testa och ändra er.'],['Byta alla datorer på ett kontor, med fast lista',0,'Allt är känt från början.'],['Webbutik där kunden vill se nytt varje månad',1,'Täta leveranser och återkoppling.']]],
 valj:[['Scrum','Kanban','Scrumban','Vattenfall'],[['Ett team på sju ska utveckla en ny produkt med täta kundvisningar',0,'Fast team, komplext problem och återkoppling varje sprint.'],['IT-supporten vill korta sina kötider',1,'Ständigt flöde där WIP-gränser hjälper.'],['Teamet kör Scrum, men akuta buggar spräcker varje sprint',2,'Behåll mötena men låt arbetet flöda med WIP-gränser.'],['En myndighet har en komplett kravspec och fast pris',3,'Låsta krav gör en sekventiell plan rimlig.']]]};
 $$('[data-sort]').forEach(b=>{const[ch,it]=SORT[b.dataset.sort];it.forEach(([t,a,why])=>{const d=el('div','ex'),r=el('div','row'),f=el('span');f.setAttribute('aria-live','polite');d.append(el('p',0,t));r.style.marginBottom=0;ch.forEach((c,i)=>{const x=el('button','q',c);x.setAttribute('aria-pressed','false');x.onclick=()=>{$$('button',r).forEach(y=>y.setAttribute('aria-pressed',y===x));f.textContent='';f.append(el('span',i===a?'ok':'no',i===a?'Ja. ':'Tänk en gång till. '),i===a?why:'')};r.append(x)});r.append(f);d.append(r);b.append(d)})});
@@ -334,15 +331,6 @@ $('#chap').children[2].click();hour();$('#chap').children[3].click();hour();$('#
 /* jämförelse, grupper */
 const fill=(id,heads,rows)=>rows.forEach(r=>{const tr=el('tr');r.forEach((c,i)=>{const td=el('td',0,c);if(!i)td.style.fontWeight=700;td.dataset.l=heads[i];tr.append(td)});$(id).append(tr)});
 fill('#cmp',['Fråga','Vattenfall','Scrum','Kanban','Scrumban'],[['Arbetstakt','Faser efter varandra','Sprintar, högst en månad','Ständigt flöde','Flöde, planering vid behov'],['Roller','Projektledare och team','Tre fasta roller','Behåll de roller ni har','Inga fasta'],['Ändringar','Svårt och dyrt','Mellan sprintar, backloggen när som helst','När som helst','När som helst'],['Begränsar arbetet','Planen','Sprint Goal och Sprint Backlog','WIP-gräns','WIP-gräns'],['Passar när','Kraven är kända och låsta','Problemet är komplext','Arbetet strömmar in','Scrum känns för stelt'],['Risk','Fel upptäcks sent','Många möten, kräver engagemang','Inget tydligt mål eller slut','Kan bli rörigt']]);
-
-/* user stories */
-S.us??=[{v:'vegetarian',w:'kunna förbeställa mat',y:'äta mig mätt',c:0}];
-const ust=u=>'Som '+u.v+' vill jag '+u.w+' så jag kan '+u.y+'.';
-function ub(){const b=$('#ub');b.textContent='';['Todo','Ongoing','Done'].forEach((t,c)=>{const d=el('div'),h=el('h3',0,t),its=S.us.filter(u=>u.c===c);h.append(el('span',0,its.length+(c===1?' / 3':'')));d.append(h);if(c===1&&its.length>3)d.append(el('p','no','Över WIP-gränsen'));its.forEach(u=>{const n=el('div','n '+['','p','b'][c],ust(u)),m=el('div','mv');[[-1,'←','Flytta bakåt'],[1,'→','Flytta framåt']].forEach(([v,s,l])=>{if(c+v<0||c+v>2)return;const x=el('button',0,s);x.setAttribute('aria-label',l);x.onclick=()=>{u.c+=v;save();ub()};m.append(x)});const x=el('button',0,'Ta bort');x.onclick=()=>{S.us=S.us.filter(y=>y!==u);save();ub()};m.append(x);n.append(m);d.append(n)});b.append(d)});$('#umsg').textContent=S.us.length+' av minst 10'+(S.us.length>=10?'. Bra jobbat!':'')}
-ub();
-$('#usf').onsubmit=e=>{e.preventDefault();const[a,b,c]=['u1','u2','u3'].map(i=>$('#'+i).value.trim());if(!a||!b||!c)return;S.us.push({v:a,w:b,y:c,c:0});save();ub();['u1','u2','u3'].forEach(i=>$('#'+i).value='');$('#u1').focus()};
-$('#ucp').onclick=async()=>{try{await navigator.clipboard.writeText(S.us.map(ust).join('\n'));$('#umsg').textContent='Kopierat'}catch(e){$('#umsg').textContent='Det gick inte att kopiera här. Markera texten på lapparna i stället.'}};
-let tm=null;$('#tim').onclick=e=>{const b=e.target;if(tm){clearInterval(tm);tm=null;b.textContent='Starta 15 minuter';return}const end=Date.now()+9e5,f=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));b.textContent=s?'Stoppa '+(s/60|0)+':'+String(s%60).padStart(2,'0'):'Tiden är ute';if(!s){clearInterval(tm);tm=null}};tm=setInterval(f,500);f()};
 
 /* checklistor, texter, ordlista */
 const CK={g:['Redogöra för vad ett IT-projekt är och när projekt är en lämplig arbetsform','Beskriva projektmodellerna i kursen','Redogöra för projektledarens, beställarens och teamets roller','Grundläggande redogöra för grupputveckling och fallgropar','Identifiera styrkor och svagheter med projekt','Grundläggande analysera risker och omvärldsberoende','Välja strategier utifrån analysen','Producera en projektplan med tydlig rapportstruktur'],
