@@ -113,6 +113,24 @@ th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid va
 .wk b{border:1px solid var(--line);background:var(--bg);min-height:42px}.wk span{color:var(--note);font-weight:700}
 @media(max-width:980px){.spr{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.wk{grid-template-columns:minmax(0,1fr)}.wk>div{grid-template-columns:84px repeat(3,minmax(0,1fr))}.wk b,.wk span{min-height:44px}.wk span:only-of-type{grid-column:2/-1}}
+.sxh{font-size:22px}#sxgoal{font-weight:700;margin-bottom:10px}
+#sxdays{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-bottom:12px}
+#sxdays div{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:6px 8px;line-height:1.25;font-size:14px}
+#sxdays b,#sxdays span,#sxdays small{display:block}#sxdays small{font-size:13px}
+#sxdays .past{background:var(--b);color:var(--note);border-color:var(--b)}#sxdays .now{background:var(--y);color:var(--note);border-color:var(--note);outline:2px solid var(--ink)}
+#sxwhat{min-height:3.2em;margin-bottom:8px}
+#sxretro{display:flex;flex-wrap:wrap;gap:10px}#sxretro:not(:empty){margin-bottom:16px}.sxi{background:var(--bg)!important;border-color:var(--ink)!important;text-align:left}.sxi b,.sxi span{display:block;font-weight:400}.sxi b{font-weight:700}
+#sxppl{display:grid;grid-template-columns:1fr 1fr 4fr;gap:10px}#sxppl h3{font-size:16px}
+.sxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.sxp{background:var(--bg);color:var(--ink);border-color:var(--line);font-weight:400;font-size:14px;text-align:left;padding:8px 10px;line-height:1.35}.sxp>span{display:block;margin-top:4px;min-height:2.7em}.sxp:hover{border-color:var(--ink)}
+.sxp.away{border-style:dashed;border-color:var(--no)}.sxp.away .who{background:#57536b}.sxp.away>span{color:var(--no);font-weight:700}
+.Amir{background:#7a4100}.Sara{background:#5a2d91}.Olle{background:#3b3a44}
+#sxb{display:grid;grid-template-columns:repeat(5,minmax(175px,1fr));gap:10px;margin:14px 0;overflow-x:auto;padding:3px}
+#sxb>div{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px;min-height:340px}
+#sxb h3{font-size:16px}
+.sxc{font-weight:400}.sxc>b{display:block}.sxpt{float:right;margin-left:6px;font-weight:700;white-space:nowrap}.sxs{font-size:13px;line-height:1.3}
+#sxlog{min-height:8em}button:disabled{opacity:.5;cursor:default}
+@media(max-width:860px){#sxppl{grid-template-columns:1fr 1fr}#sxppl>div:last-child{grid-column:1/-1}.sxg{grid-template-columns:1fr}#sxppl>div:last-child .sxg{grid-template-columns:1fr 1fr}#sxdays{grid-template-columns:repeat(5,minmax(0,1fr))}#sxdays small{display:none}#sxdays div{padding:5px}}
 dt{font:700 17px var(--head);margin-top:12px}dd{margin:0}
 dl{columns:2;column-gap:36px}dl div{break-inside:avoid}@media(max-width:700px){dl{columns:1}}
 footer{padding:24px max(4vw,16px);background:var(--band);font-size:15px}footer p{max-width:none;margin:0}
@@ -167,6 +185,17 @@ footer{padding:24px max(4vw,16px);background:var(--band);font-size:15px}footer p
 <section class="sec"><div class="in"><div class="row"><button class="q" id="hide" aria-pressed="false">Förhör mig: dölj orden</button></div><div class="sb"><div id="sboard"></div><div class="det" id="sdet" aria-live="polite"></div></div><div class="todo"><div><h3>Uppgift: rita Scrumtavlan ur minnet</h3><p>Ta ett tomt papper och skriv upp alla delar i 3-5-3-5-3. Rätta sedan mot tavlan här ovanför.</p><p class="tid">Enskilt, 10 min</p></div><label><input type="checkbox" id="g-tavla" data-done> Klart</label></div></div></section>
 <section class="sec"><div class="in g2"><div><h2>Vad är Scrum?</h2><p>Ett lättviktigt ramverk som hjälper människor att skapa värde när problemen är komplexa. Ken Schwaber och Jeff Sutherland presenterade det 1995. Scrumguiden kom 2010 och den senaste versionen är från 2020.</p><p>Namnet kommer från rugby, där laget flyttar bollen framåt tillsammans. Liknelsen är hämtad från en artikel av Takeuchi och Nonaka 1986.</p></div><div><h2>Tre grundpelare</h2><p>Scrum bygger på empiri, alltså erfarenhet.</p><ul><li><b>Transparens:</b> alla kan se läget</li><li><b>Inspektion:</b> vi granskar det ofta</li><li><b>Anpassning:</b> vi ändrar det som inte fungerar</li></ul></div><div class="todo"><div><h3>Uppgift: se "Intro to Scrum"</h3><p>Video på engelska, 9 min. Vilka av lapparna på Scrumtavlan nämns?</p></div><a class="bt" href="https://www.youtube.com/watch?v=XU0llRltyFM" target="_blank" rel="noopener">Öppna videon</a><label><input type="checkbox" id="sc-intro" data-done> Jag har sett</label></div><div class="todo"><div><h3>Uppgift: läs "Scrumguiden"</h3><p>Pdf på svenska. Det är källan till allt på den här sidan. Läs om roller och aktiviteter.</p></div><a class="bt" href="https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Swedish.pdf" target="_blank" rel="noopener">Öppna guiden</a><label><input type="checkbox" id="sc-guide" data-done> Jag har läst</label></div><div class="todo"><div><h3>Uppgift: läs "The New New Product Development Game"</h3><p>Artikeln bakom namnet Scrum, på engelska. Läs inledningen.</p></div><a class="bt" href="https://hbr.org/1986/01/the-new-new-product-development-game" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="sc-hbr" data-done> Jag har läst</label></div></div></section>
 <section class="sec"><div class="in"><h2>En sprint på två veckor</h2><p>Två veckor är vanligt. Scrumguiden tillåter upp till en månad.</p><div class="spr"><div><h3>Vecka 1</h3><div class="wk"><div><b>Måndag</b><span style="background:var(--b)">Sprint Planning</span></div><div><b>Tisdag</b><span style="background:var(--o)">Daily Scrum</span></div><div><b>Onsdag</b><span style="background:var(--o)">Daily Scrum</span></div><div><b>Torsdag</b><span style="background:var(--o)">Daily Scrum</span></div><div><b>Fredag</b><span style="background:var(--o)">Daily Scrum</span></div></div></div><div><h3>Vecka 2</h3><div class="wk"><div><b>Måndag</b><span style="background:var(--o)">Daily Scrum</span></div><div><b>Tisdag</b><span style="background:var(--o)">Daily Scrum</span></div><div><b>Onsdag</b><span style="background:var(--o)">Daily Scrum</span></div><div><b>Torsdag</b><span style="background:var(--o)">Daily Scrum</span></div><div><b>Fredag</b><span style="background:var(--o)">Daily Scrum</span><span style="background:var(--p)">Sprint Review</span><span style="background:var(--y)">Sprint Retro&shy;spective</span></div></div></div></div><div class="scroll"><table class="stack"><thead><tr><th>När</th><th>Vad</th><th>Längd</th><th>Frågan man svarar på</th></tr></thead><tbody><tr><td data-l="När">Dag 1</td><td data-l="Vad">Sprint Planning</td><td data-l="Längd">4 h</td><td data-l="Frågan">Varför är sprinten värdefull? Vad hinner vi? Hur gör vi?</td></tr><tr><td data-l="När">Varje dag</td><td data-l="Vad">Daily Scrum</td><td data-l="Längd">15 min</td><td data-l="Frågan">Är vi på väg mot Sprint Goal?</td></tr><tr><td data-l="När">Sista dagen</td><td data-l="Vad">Sprint Review</td><td data-l="Längd">2 h</td><td data-l="Frågan">Vad har vi gjort och vad gör vi härnäst?</td></tr><tr><td data-l="När">Allra sist</td><td data-l="Vad">Sprint Retrospective</td><td data-l="Längd">1,5 h</td><td data-l="Frågan">Hur kan vi arbeta bättre?</td></tr></tbody></table></div><h3 style="margin-top:26px">Övning: lägg sprinten i rätt ordning</h3><div class="row" id="ord"></div><p id="ordt" aria-live="polite"></p><label for="sp">Återberätta nu sprinten med egna ord. Få med alla fem begreppen.</label><textarea id="sp" data-save></textarea><div class="todo"><div><h3>Uppgift: läs "What is Scrum?"</h3><p>Från Atlassian, på engelska. Läs om sprinten och jämför med schemat här ovanför.</p></div><a class="bt" href="https://www.atlassian.com/agile/scrum" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="sc-atl" data-done> Jag har läst</label></div><div class="todo"><div><h3>Uppgift: planera en egen sprint</h3><p>Planera dina studier de kommande två veckorna. Skriv ett Sprint Goal, minst fem poster i en Sprint Backlog och en Definition of Done.</p><p class="tid">Enskilt, 20 min</p></div><label><input type="checkbox" id="g-sprint" data-done> Klart</label></div></div></section>
+<section class="sec"><div class="in"><h2>Sprintsimulator: Kåffi bygger en app</h2><p>Kaffebaren Kåffi vill ha en app där kunderna kan beställa kaffe. Följ teamet genom tre sprintar. Klicka på en person för att göra personen sjuk, ledig eller frisk igen.</p>
+<div class="row"><button id="sxrun">Starta</button><button class="q" id="sxday">En dag framåt</button><button class="q" id="sxall">Hela sprinten</button><button class="q" id="sxres">Börja om</button></div>
+<h3 id="sxh" class="sxh"></h3><p id="sxgoal"></p><div id="sxdays"></div><p id="sxwhat" aria-live="polite"></p><div id="sxretro"></div>
+<div id="sxppl"></div>
+<div id="sxb" tabindex="0" role="region" aria-label="Scrumtavla"></div>
+<div class="st" id="sxst"></div>
+<h3 style="margin-top:18px">Det här har hänt</h3><ul id="sxlog"></ul>
+<div class="g3"><div><label for="sxplan">Hur mycket ska teamet planera?</label><select id="sxplan"><option value=".8">Försiktigt</option><option value="1" selected>Lagom</option><option value="1.5">För mycket</option></select><span class="hint" id="sxtgt"></span></div><div><label for="sxabs">Frånvaro</label><select id="sxabs"><option value="0">Ingen</option><option value=".07" selected>Ibland</option><option value=".2">Ofta</option></select></div><div><label for="sxspd">Hastighet</label><select id="sxspd"><option value="260">Långsam</option><option value="130" selected>Normal</option><option value="45">Snabb</option></select></div></div>
+<h3 style="margin-top:22px">Sprintarna</h3><div class="scroll"><table><thead><tr><th>Sprint</th><th class="num">Planerat</th><th class="num">Klart</th><th class="num">Dagar borta</th><th>Nådde målet</th></tr></thead><tbody id="sxtab"></tbody></table></div><p class="hint" id="sxnone">Här kommer en rad för varje sprint.</p>
+<h3 style="margin-top:22px">Fundera på</h3><ul><li>Vad händer med sprintmålet när någon blir sjuk?</li><li>När är det bättre att planera lite mindre?</li><li>Vilka kort borde teamet ta först om bara två utvecklare är på plats?</li></ul>
+<p class="hint">Simulatorn är förenklad. Poäng är teamets uppskattning av hur stort ett kort är. De är vanliga, men inget krav i Scrum. Planen är en prognos: kort som inte blir klara går tillbaka till produktbackloggen. Dagar borta gäller utvecklarna. Slumpen gör varje omgång olika.</p></div></section>
 <section class="sec"><div class="in g3"><div><h2>Scrum Master hjälper teamet</h2><p>Coachar till självledarskap, tar bort hinder och ser till att mötena blir av.</p></div><div><h2>Product Owner</h2><p>Får hjälp med tydligt mål, bra ordning i backloggen och samarbete med intressenter.</p></div><div><h2>Organisationen</h2><p>Får utbildning i Scrum, och hinder mellan intressenter och team röjs bort.</p></div><div class="todo"><div><h3>Uppgift: se "Agile Product Ownership in a Nutshell"</h3><p>Video på engelska, 16 min. Varför måste en Product Owner kunna säga nej?</p></div><a class="bt" href="https://www.youtube.com/watch?v=502ILHjX9EE" target="_blank" rel="noopener">Öppna videon</a><label><input type="checkbox" id="sc-po" data-done> Jag har sett</label></div></div></section>
 <section class="sec"><div class="in g2"><div><h2>Fördelar</h2><ul><li>Värde levereras ofta</li><li>Fel upptäcks tidigt</li><li>Kunden kan påverka under resans gång</li><li>Teamet förbättras varje sprint</li></ul></div><div><h2>Vad Scrum inte är</h2><p>Scrum löser inte alla problem. Det gör problemen synliga så att ni kan förbättra processen. Det är inte heller en heltäckande teknik. Inom ramarna får man röra sig fritt, eller som Ken Schwaber säger: "Make it yours!"</p></div><div class="todo"><div><h3>Uppgift: läs "Prioritera, fokusera, leverera"</h3><p>Pdf på svenska. Läs om Scrum och lägg till en fördel på listan.</p></div><a class="bt" href="https://www.crisp.se/wp-content/uploads/2026/03/Prioritera-fokuser-leverera19_web.pdf" target="_blank" rel="noopener">Öppna guiden</a><label><input type="checkbox" id="sc-crisp" data-done> Jag har läst</label></div></div></section>
 <section class="sec"><div class="in"><h2>Quiz</h2><div data-quiz="scrum"></div></div></section>
@@ -290,7 +319,7 @@ $$('[data-sort]').forEach(b=>{const[ch,it]=SORT[b.dataset.sort];it.forEach(([t,a
 /* navigering */
 const nav=$('#nav');P.forEach(([id,n])=>{const a=el('a',0,n);a.href='#'+id;nav.append(a)});
 function route(){let h=location.hash.slice(1);if(!P.some(p=>p[0]===h))h='start';P.forEach(([id],i)=>{$('#p-'+id).hidden=id!==h;const a=nav.children[i];if(id===h){a.setAttribute('aria-current','page');nav.scrollLeft=a.offsetLeft-nav.offsetLeft-60}else a.removeAttribute('aria-current')});
- if(h!=='kanban')stop();scrollTo(0,0)}
+ if(h!=='kanban')stop();if(h!=='scrum')sxStop();scrollTo(0,0)}
 
 /* triangeln */
 [['Kortare tid','Vill kunden ha det snabbare? Då behövs fler personer (högre kostnad) eller färre funktioner (mindre omfattning).'],['Mindre pengar','Minskar budgeten? Då tar det längre tid med färre personer, eller så måste ni stryka funktioner.'],['Fler funktioner','Ökar omfattningen? Då behövs mer tid, mer pengar eller båda.']].forEach(([t,x],i)=>{const b=el('button','q',t);b.setAttribute('aria-pressed','false');b.onclick=()=>{$$('#tri button').forEach(y=>y.setAttribute('aria-pressed',y===b));$('#trit').textContent=x;$$('[data-c]').forEach(c=>{const on=+c.dataset.c===i;c.setAttribute('r',on?17:12);c.setAttribute('fill',on?'#e0326e':'currentColor')})};$('#tri').append(b);if(!i)b.click()});
@@ -341,6 +370,95 @@ $('#krun').onclick=()=>timer?stop():go();$('#kres').onclick=()=>{stop();reset()}
 function hour(){stop();M=fresh();for(let i=0;i<600;i++)step(M,C,.1);draw();const tr=el('tr');tr.append(el('td',0,cur+(C.p?', WIP '+C.w:', push')+(C.l?', Lily':'')),el('td','num',M.n),el('td','num',M.q.length+M.k.length+M.m.length),el('td','num',M.n?mn(M.sum/M.n):'–'));$('#klog').prepend(tr);while($('#klog').children.length>8)$('#klog').lastChild.remove()}
 $('#khour').onclick=hour;
 $('#chap').children[2].click();hour();$('#chap').children[3].click();hour();$('#chap').children[2].click();
+
+/* Sprintsimulator: regler */
+const SX=[['kund','se menyn','jag vet vad som finns',2,1],['kund','välja storlek','jag får lagom mycket kaffe',1,1],['kund','se vad allt kostar','jag inte blir överraskad',1,1],['kund','skicka min beställning','jag slipper stå i kö',3,1],['barista','se nya beställningar','jag kan börja direkt',3,1],
+['barista','markera en kaffe som klar','kunden vet när den kan hämtas',2,1],['kund','få en notis när kaffet är klart','det inte hinner kallna',3,1],['ägare','ändra menyn själv','den alltid stämmer',3,0],
+['kund','betala med kort','jag slipper stå i kassan',5,2],['kund','betala med Swish','det går snabbt',3,2],['kund','få ett kvitto','jag kan visa vad jag köpt',2,2],
+['kund','spara min favorit','jag kan beställa med ett tryck',2,0],['ägare','se dagens försäljning','jag vet hur det går',3,2],['barista','pausa beställningar','vi hinner ikapp',2,2],
+['kund','samla stämplar','var tionde kaffe blir gratis',5,3],['kund','hämta ut min gratiskaffe','jag får min belöning',3,3],['ägare','skicka ett erbjudande','fler kommer tillbaka',2,3],
+['kund','välja havremjölk','jag kan dricka kaffet',1,0],['kund','förbeställa till en viss tid','kaffet är klart när jag kommer',5,3],['kund','betygsätta kaffet','Kåffi kan bli bättre',2,0],['barista','se vad som säljer bäst','jag kan förbereda mig',3,0],['kund','beställa på engelska','alla kan handla',3,0]];
+const SXF=[['kund','ändra min beställning','jag kan rätta ett fel',2,0],['kund','dela en beställning med en vän','vi kan hämta tillsammans',3,0],['kund','se hur lång kön är','jag vet när jag ska gå',2,0]];
+const SXG=['Göra appen ännu bättre','Kunden kan beställa en kaffe i appen','Kunden kan betala i appen','Kunden får en anledning att komma tillbaka'];
+const SXP=[['Kajsa','Product Owner'],['Greger','Scrum Master'],['Lily','Utvecklare'],['Amir','Utvecklare'],['Sara','Utvecklare'],['Olle','Utvecklare']],SXD=SXP.slice(2).map(x=>x[0]);
+const SXI={hjalp:['Hjälp varandra','När någon är borta tar en annan över kortet direkt.'],test:['Testa smartare','Testerna går fortare.'],hinder:['Säg till om hinder direkt','Hinder löses dubbelt så fort.']};
+const sxCard=(x,id)=>{const bf=x[3]*14*(.8+.5*Math.random()),tf=x[3]*6;return{id,u:x[0],v:x[1],s:x[2],p:x[3],g:x[4],col:'pb',b:bf,bf,t:tf,tf,dev:'',by:'',hold:0,out:0,help:[],sn:0,at:0}};
+function sxNew(){const s={n:1,ph:'plan',d:1,k:0,w:0,c:SX.map(sxCard),who:{},im:[],log:[],rows:[],seq:0};SXP.forEach(([a])=>s.who[a]={away:'',left:0});sxPrep(s);return s}
+const sxIn=(s,...k)=>s.c.filter(c=>k.includes(c.col)),sxHere=(s,n)=>!s.who[n].away,sxLog=(s,t)=>{s.log.unshift(t);s.log.length=Math.min(s.log.length,5)},sxSum=a=>a.reduce((n,c)=>n+c.p,0),sxDone=s=>s.c.filter(c=>c.col==='ok'&&c.sn===s.n);
+function sxPrep(s){s.ph='plan';s.d=1;s.k=s.w=s.sum=s.abs=0;s.tgt=null;const g=s.c.filter(c=>c.g&&c.col!=='ok').map(c=>c.g);s.goal=g.length?Math.min(...g):0;const rank=c=>s.goal&&c.g===s.goal?0:c.b<c.bf?1:2;s.c.sort((a,b)=>rank(a)-rank(b))}
+const sxBase=s=>s.rows.length?Math.min(26,Math.max(15,s.rows[s.rows.length-1].done)):19;
+const sxTgt=(s,f)=>Math.max(15,Math.round(sxBase(s)*f));
+function sxPlan(s,o){s.tgt??=sxTgt(s,o.plan);const c=sxIn(s,'pb')[0];if(c&&s.sum+c.p<=s.tgt){c.col='sb';s.sum+=c.p;return}
+ s.ph='day';sxIn(s,'sb').forEach(c=>{if(c.b<=0)c.col='te'});sxLog(s,`Sprint ${s.n} startar. Teamet tror att det hinner ${s.sum} poäng.`)}
+const sxAway=s=>SXP.filter(([a])=>!sxHere(s,a)).map(([a])=>a+' är '+s.who[a].away);
+function sxWork(s,o){
+ for(const[a]of SXP){const w=s.who[a];if(w.away){if(SXD.includes(a))s.abs++;if(--w.left<=0){w.away='';sxLog(s,`Dag ${s.d}: ${a} är tillbaka.`)}}
+  else if(Math.random()<o.abs/12&&sxAway(s).length<2){const sick=Math.random()<.7,n=sick?1+Math.floor(Math.random()*3):1;w.away=sick?'sjuk':'ledig';w.left=n*12;sxLog(s,`Dag ${s.d}: ${a} ${sick?'blev sjuk':'är ledig'}, ${n===1?'en dag':n+' dagar'}.`)}}
+ const act=sxIn(s,'do','te');
+ act.forEach(c=>{c.help=[];if(c.dev&&!sxHere(s,c.dev)){if(++c.out>=(s.im.includes('hjalp')?1:12)){c.dev='';c.out=0}}else c.out=0});
+ const here=SXD.filter(d=>sxHere(s,d)),idle=[];
+ here.filter(d=>!act.some(c=>c.dev===d)).forEach(d=>{const f=sxIn(s,'te').find(c=>!c.dev&&(c.by!==d||here.length===1))||sxIn(s,'do').find(c=>!c.dev)||sxIn(s,'sb')[0];if(f){if(f.col==='sb')f.col='do';f.dev=d;f.out=0}else idle.push(d)});
+ const on=sxIn(s,'do','te').filter(c=>c.dev&&sxHere(s,c.dev));
+ idle.forEach(d=>{const t=on.filter(c=>!c.hold&&c.help.length<1).sort((a,b)=>(b.b>0?b.b+b.t:b.t)-(a.b>0?a.b+a.t:a.t))[0];if(t)t.help.push(d)});
+ if(idle.length&&!sxIn(s,'sb','do','te').length&&s.d<9&&sxHere(s,'Kajsa')){const c=sxIn(s,'pb')[0];if(c){c.col=c.b<=0?'te':'sb';sxLog(s,`Dag ${s.d}: Allt är klart, så teamet hämtar ett kort till.`)}}
+ on.forEach(c=>{if(c.hold>0){c.hold=Math.max(0,c.hold-(sxHere(s,'Greger')?1:.33)*(s.im.includes('hinder')?2:1));return}
+  const v=1+.5*c.help.length;
+  if(c.col==='do'){c.b-=v;if(c.b<=0){c.col='te';c.by=c.dev;c.dev='';c.help=[]}else if(Math.random()<.004){c.hold=10;sxLog(s,`Dag ${s.d}: ${c.dev} har fått ett hinder. ${sxHere(s,'Greger')?'Greger hjälper till.':'Greger är borta, så det tar längre tid.'}`)}}
+  else{c.t-=v*(s.im.includes('test')?1.6:1);if(c.t<=0){c.col='ok';c.sn=s.n;c.at=++s.seq;c.dev='';c.help=[]}}})}
+function sxReview(s){s.ph='review';s.w=0;const done=sxSum(sxDone(s)),hit=s.goal?s.c.every(c=>c.g!==s.goal||c.col==='ok'):!sxIn(s,'sb','do','te').length;
+ s.rows.push({n:s.n,plan:s.sum,done,abs:s.abs/12,hit});sxLog(s,`Sprint ${s.n} är slut: ${done} av ${s.sum} planerade poäng blev klara.`)}
+function sxLeave(s){sxIn(s,'sb','do','te').forEach(c=>{c.col='pb';c.dev='';c.hold=c.out=0;c.help=[]});
+ if(sxHere(s,'Kajsa')){const c=sxCard(SXF[s.n-1],SX.length+s.n-1);c.fb=1;s.c.unshift(c);sxLog(s,'Kunden kom med ett önskemål. Kajsa lägger det i produktbackloggen.')}else sxLog(s,'Kajsa var borta, så kundens önskemål kom aldrig med.');
+ s.ph=s.n<3?'retro':'end'}
+function sxTick(s,o){s.w++;if(s.ph==='plan'){if(s.w%4===0)sxPlan(s,o)}else if(s.ph==='day'){sxWork(s,o);if(++s.k>=12){s.k=0;if(s.d>=10)sxReview(s);else{s.d++;const a=sxAway(s);sxLog(s,`Dag ${s.d}, Daily Scrum: ${a.length?a.join(', '):'Alla är på plats'}. ${sxSum(sxDone(s))} av ${s.sum} poäng klara.`)}}}else if(s.ph==='review'){if(s.w>=30)sxLeave(s)}else return false;return true}
+function sxRetro(s,k){s.im.push(k);s.n++;sxPrep(s)}
+/* Sprintsimulator: slut på regler */
+let sx,sxT=null,sxEls=new Map(),sxSig={},sxPh='';
+const sxCalm=matchMedia('(prefers-reduced-motion: reduce)'),sxO=()=>({plan:+$('#sxplan').value,abs:+$('#sxabs').value});
+const SXC=[['pb','Produktbacklog'],['sb','Sprint backlog'],['do','Pågår'],['te','Testas'],['ok','Klart']],SXK={kund:'y',barista:'b',ägare:'p'};
+const SXDAY=['Mån','Tis','Ons','Tors','Fre','Mån','Tis','Ons','Tors','Fre'].map((t,i)=>{const d=el('div');d.append(el('b',0,t),el('span',0,'Dag '+(i+1)),el('small',0,i===0?'Planning':i===9?'Review och Retro':'Daily'));$('#sxdays').append(d);return d});
+const sxPpl={};SXP.forEach(([n,r])=>{let g=$(`#sxppl [data-r="${r}"]`);if(!g){g=el('div');g.dataset.r=r;g.append(el('h3',0,r),el('div','sxg'));$('#sxppl').append(g)}
+ const b=el('button','sxp'),t=el('span');b.append(pill(n),t);b.onclick=()=>{const w=sx.who[n],x=w.away?w.away==='sjuk'?'ledig':'':'sjuk';w.away=x;w.left=x?1e9:0;sxLog(sx,n+(x==='sjuk'?' blev sjuk.':x?' är ledig.':' är tillbaka.'));sxDraw()};g.lastChild.append(b);sxPpl[n]=[b,t]});
+function sxDoing(n){const w=sx.who[n];if(w.away)return w.away+(w.left>1e6?'':', '+Math.ceil(w.left/12)+(Math.ceil(w.left/12)===1?' dag kvar':' dagar kvar'));
+ if(n==='Kajsa')return sx.ph==='plan'?'visar målet':sx.ph==='review'?'visar appen':'ordnar backloggen';
+ if(n==='Greger')return sx.ph==='day'?(sx.c.some(c=>c.hold>0)?'röjer ett hinder':'stöttar teamet'):sx.ph==='end'?'klar':'håller i mötet';
+ if(sx.ph!=='day')return sx.ph==='end'?'klar':'på mötet';const c=sx.c.find(x=>x.dev===n),h=sx.c.find(x=>x.help.includes(n));return c?(c.hold>0?'har ett hinder':c.col==='te'?'testar':'bygger'):h?'hjälper '+h.dev:'ledig för nästa kort'}
+function sxCardEl(c){let e=sxEls.get(c.id);if(!e){e=el('div','cup sxc');const t=el('b',0,`Som ${c.u} vill jag ${c.v}`);e.append(el('span','sxpt',c.p+' p'),t,el('div','sxs','så att '+c.s+'.'),el('i'),el('div','wl'));e.style.background='var(--'+(c.id>=SX.length?'o':SXK[c.u])+')';sxEls.set(c.id,e)}
+ const g=c.col!=='pb'&&c.col!=='ok'&&sx.goal&&c.g===sx.goal||sx.ph==='plan'&&c.col==='pb'&&sx.goal&&c.g===sx.goal,[pt,,,bar,wl]=e.children,work=c.col==='do'||c.col==='te';
+ const ptx=(g?'★ ':'')+c.p+' p';if(pt.textContent!==ptx)pt.textContent=ptx;
+ bar.hidden=!work;if(work)bar.style.width=Math.min(100,Math.max(4,100*(c.col==='do'?1-c.b/c.bf:1-c.t/c.tf)))+'%';
+ const aw=c.dev&&!sxHere(sx,c.dev),k=c.col+c.dev+c.help+!!c.hold+aw+(c.b<c.bf)+sx.ph;e.classList.toggle('still',!!(work&&(aw||c.hold>0)));
+ if(e.dataset.k!==k){e.dataset.k=k;wl.textContent='';if(work){if(!c.dev)wl.append(c.col==='te'?'Väntar på test':'Väntar på någon ledig');else{wl.append(pill(c.dev));if(aw)wl.append(' är borta, kortet väntar');else{c.help.forEach(h=>wl.append(' ',pill(h)));wl.append(c.hold>0?' har ett hinder':c.col==='te'?' testar':' bygger')}}}else if(c.col==='ok')wl.append('Byggt och testat');else if(c.col==='pb'&&c.b<c.bf)wl.append('Påbörjat, inte klart');wl.hidden=!wl.childNodes.length}
+ return e}
+const sxCols=SXC.map(([k,t])=>{const d=el('div'),h=el('h3',0,t),b=el('div'),m=el('b');d.append(h,b,m);$('#sxb').append(d);return{k,t,h,b,m}});
+function sxDraw(){
+ const moved=[];sxCols.forEach(q=>{let a=sxIn(sx,q.k);if(q.k==='ok')a=a.sort((x,y)=>y.at-x.at);q.a=a.slice(0,7);q.sig=q.a.map(c=>c.id).join();q.h.textContent=q.t+(a.length?` (${sxSum(a)} p)`:'');const n=a.length-q.a.length;q.m.textContent=n>0?`+ ${n} till`:''});
+ sxCols.forEach(q=>q.a.forEach(c=>{const e=sxCardEl(c);if(e.dataset.c&&e.dataset.c!==q.k&&e.isConnected&&!sxCalm.matches)moved.push([e,e.getBoundingClientRect()]);e.dataset.c=q.k}));
+ sxCols.forEach(q=>{if(q.sig!==q.b.dataset.s){q.b.dataset.s=q.sig;q.b.replaceChildren(...q.a.map(c=>sxEls.get(c.id)))}});
+ moved.forEach(([e,r])=>{const n=e.getBoundingClientRect();if(n.width&&r.width)e.animate([{transform:`translate(${r.x-n.x}px,${r.y-n.y}px)`},{transform:'none'}],{duration:450,easing:'ease-out'})});
+ const di=sx.ph==='plan'?0:sx.ph==='day'?sx.d-1:9;SXDAY.forEach((d,i)=>{d.className=i===di?'now':i<di?'past':'';if(i===di)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current')});
+ SXP.forEach(([n])=>{const[b,t]=sxPpl[n],x=sxDoing(n);if(t.textContent!==x)t.textContent=x;b.classList.toggle('away',!sxHere(sx,n))});
+ $('#sxh').textContent=`Sprint ${sx.n} av 3: `+({plan:'Sprint Planning',day:'dag '+sx.d+' av 10',review:'Sprint Review',retro:'Sprint Retrospective',end:'klart'})[sx.ph];
+ $('#sxgoal').textContent='Sprint Goal: '+SXG[sx.goal]+'.';
+ const r=sx.rows[sx.rows.length-1],ph=sx.ph+sx.n;
+ $('#sxtgt').textContent=sx.ph==='plan'?'Ungefär '+(sx.tgt??sxTgt(sx,sxO().plan))+' poäng.':'Gäller nästa sprint.';
+ if(ph!==sxPh){sxPh=ph;$('#sxwhat').textContent={plan:'Kajsa visar sprintmålet. Teamet väljer kort från toppen av produktbackloggen. Kort med stjärna behövs för målet.',day:'Utvecklarna hämtar kort, bygger och testar. Ett kort är klart när någon annan har testat det.',review:r?`Teamet visar appen för kunden. ${r.done} poäng blev klara. Sprintmålet ${r.hit?'är nått.':'nåddes inte.'}`:'',retro:'Vad ska teamet förbättra till nästa sprint? Välj en sak.',end:'Alla tre sprintar är klara. Jämför dem i tabellen här under.'}[sx.ph];
+  const x=$('#sxretro');x.textContent='';if(sx.ph==='retro')Object.keys(SXI).filter(k=>!sx.im.includes(k)).slice(0,2).forEach(k=>{const b=el('button','q sxi');b.append(el('b',0,SXI[k][0]),el('span',0,SXI[k][1]));b.onclick=()=>{const go=sxWas;sxRetro(sx,k);sxLog(sx,'Teamets förbättring: '+SXI[k][0].toLowerCase()+'.');sxDraw();$('#sxrun').focus({preventScroll:true});if(go)sxGo()};x.append(b)});
+  const tb=$('#sxtab');tb.textContent='';sx.rows.forEach(r=>{const tr=el('tr');[['Sprint '+r.n],[r.plan+' p',1],[r.done+' p',1],[r.abs.toFixed(1).replace('.',','),1],[r.hit?'Ja':'Nej']].forEach(([v,n])=>tr.append(el('td',n?'num':0,v)));tb.append(tr)});$('#sxnone').hidden=!!sx.rows.length}
+ const st=$('#sxst'),dn=sxSum(sxDone(sx)),vals=[['Planerade poäng',sx.sum],['Klara den här sprinten',dn],['Borta just nu',SXP.filter(([n])=>!sxHere(sx,n)).length+' av 6']];if(!st.children.length)vals.forEach(([a])=>{const d=el('div',0,a);d.prepend(el('b'));st.append(d)});vals.forEach(([,v],i)=>st.children[i].firstChild.textContent=v);
+ const lg=sx.log.join('|');if($('#sxlog').dataset.s!==lg){$('#sxlog').dataset.s=lg;$('#sxlog').replaceChildren(...sx.log.map(t=>el('li',0,t)))}
+ const w=sx.ph==='retro'||sx.ph==='end';['sxrun','sxday','sxall'].forEach(i=>$('#'+i).disabled=w)}
+let sxWas=false;
+function sxStop(){clearInterval(sxT);sxT=null;$('#sxrun').textContent='Starta'}
+function sxGo(){sxStop();sxT=setInterval(()=>{sxTick(sx,sxO());if(sx.ph==='retro'||sx.ph==='end'){sxStop();sxWas=true}sxDraw()},+$('#sxspd').value);$('#sxrun').textContent='Pausa'}
+$('#sxrun').onclick=()=>sxT?sxStop():sxGo();
+$('#sxspd').oninput=()=>{if(sxT)sxGo()};
+$('#sxplan').oninput=()=>sxDraw();
+$('#sxday').onclick=()=>{sxStop();sxWas=false;const p=sx.ph,d=sx.d;while(sx.ph===p&&sx.d===d&&sxTick(sx,sxO()));sxDraw()};
+$('#sxall').onclick=()=>{sxStop();sxWas=false;while(sxTick(sx,sxO()));sxDraw()};
+function sxReset(){sxStop();sxWas=false;sx=sxNew();sxEls.clear();sxPh='';sxDraw()}
+$('#sxres').onclick=sxReset;
+sxReset();
 
 /* jämförelse, grupper */
 const fill=(id,heads,rows)=>rows.forEach(r=>{const tr=el('tr');r.forEach((c,i)=>{const td=el('td',0,c);if(!i)td.style.fontWeight=700;td.dataset.l=heads[i];tr.append(td)});$(id).append(tr)});
