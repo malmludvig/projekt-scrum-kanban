@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projekt, Scrum och Kanban</title>
-<meta name="claude:search" content="Kurssajt på svenska om projekt, projektledning, vattenfall, agila metoder, Scrum, Kanban och Scrumban. Studenten läser, gör övningar och quiz, klickar på en Scrumtavla och kör en kaffebar i en Kanban-simulator. Ser ut som en tavla med färgglada lappar mot koboltblått. Utbildning, lärplattform, studiematerial.">
+<meta name="claude:search" content="Kurssajt på svenska om projekt, projektledning, vattenfall, agila metoder, Scrum, Kanban och Scrumban. Studenten läser, gör övningar och quiz, klickar på en Scrumtavla och kör en kaffebar i en Kanban-simulator. Ser ut som en tavla med färgglada klisterlappar. Utbildning, lärplattform, studiematerial.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
 /* VOICE everyday learning, playful and clear
    IDEA a team's sticky-note wall: the course itself is a kanban board
    PICTURE the board of lesson notes (start), the Scrum board, the Kåffi board
-   COLOUR cobalt field, white wall, near-black ink, lime accent; coral, sky, apricot, lilac notes
+   COLOUR sticky yellow field, white wall, ink plum; pink, sky, orange, lilac notes
    TYPE Cairo Bold + PT Sans, as in the course slides
-   LAYOUT cobalt title band, board directly under; on a phone columns stack */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f18);--ink:light-dark(#10131f,#eef0fa);--soft:light-dark(#51576b,#a9b0c8);--band:light-dark(#2b3ff2,#1c2ba8);--col:light-dark(#f2f4fb,#171a28);--line:light-dark(#d5d9ea,#343a54);--link:light-dark(#2b3ff2,#a5b4ff);--btn:light-dark(#10131f,#d4f55a);--btnt:light-dark(#ffffff,#10131f);--ok:light-dark(#08705a,#6fe0c3);--no:light-dark(#b8261c,#ffa59e);
---y:#d4f55a;--p:#ffb5a8;--b:#a8e1ff;--o:#ffd391;--l:#cfc9ff;--note:#10131f;--head:Cairo,system-ui,sans-serif}
+   LAYOUT yellow title band, board directly under; on a phone columns stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#191726);--ink:light-dark(#1d1a2b,#f3f0fa);--soft:light-dark(#57536b,#b9b3cc);--band:light-dark(#ffd94a,#2d2848);--col:light-dark(#f1eff6,#252238);--line:light-dark(#c9c4d8,#4a4563);--link:light-dark(#b8124f,#ff9dbb);--btn:light-dark(#1d1a2b,#ffd94a);--btnt:light-dark(#ffffff,#1d1a2b);--ok:light-dark(#0b6b57,#6fe0c3);--no:light-dark(#b3261e,#ffa59e);
+--y:#ffd94a;--p:#ff9dbb;--b:#8fdcf5;--o:#ffb570;--l:#cdbcff;--note:#1d1a2b;--head:Cairo,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -30,9 +30,9 @@ a{color:var(--link)}
 nav{border-bottom:1px solid var(--line);background:var(--bg);padding:0 max(4vw,16px)}
 nav .in{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;padding:12px 9px;color:var(--ink);text-decoration:none;font-weight:400;font-size:15px;border-bottom:4px solid transparent}
-nav a[aria-current]{border-color:var(--link);font-weight:700}
+nav a[aria-current]{border-color:var(--p);font-weight:700}
 @media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
-.top{background:var(--band);color:#fff;padding:clamp(24px,3.5vw,44px) max(4vw,16px)}
+.top{background:var(--band);padding:clamp(24px,3.5vw,44px) max(4vw,16px)}
 .top p{font-size:17px;margin:12px 0 0}
 .goals{margin:14px 0 0;font-size:16px}
 .sec{padding:clamp(26px,3.5vw,46px) max(4vw,16px)}
@@ -41,28 +41,28 @@ nav a[aria-current]{border-color:var(--link);font-weight:700}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}}
-.n{background:var(--y);color:var(--note);padding:14px 16px;border-radius:14px}
+.n{background:var(--y);color:var(--note);padding:14px 16px;border-radius:2px 2px 14px 2px;box-shadow:2px 3px 0 #0002}
 .n p:last-child,.n ul:last-child{margin-bottom:0}.n a{color:var(--note)}
 .p{background:var(--p)}.b{background:var(--b)}.o{background:var(--o)}.l{background:var(--l)}
-button,.bt{font:700 16px 'PT Sans',system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--btn);border-radius:12px;background:var(--btn);color:var(--btnt);cursor:pointer;text-decoration:none;display:inline-block}
+button,.bt{font:700 16px 'PT Sans',system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--btn);border-radius:8px;background:var(--btn);color:var(--btnt);cursor:pointer;text-decoration:none;display:inline-block}
 button.q{background:transparent;color:var(--ink);border-color:var(--line)}
 button.q:hover{border-color:var(--ink)}button.q[aria-pressed=true]{background:var(--y);color:var(--note);border-color:var(--note)}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}
 input,select,textarea{font:16px 'PT Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
-input[type=range],input[type=checkbox]{padding:0;accent-color:light-dark(#2b3ff2,#d4f55a)}
+input[type=range],input[type=checkbox]{padding:0;accent-color:light-dark(#b8124f,#ff9dbb)}
 input[type=checkbox]{width:22px;min-height:22px;flex:none}
 textarea{min-height:110px;resize:vertical}
 label{font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.cols>div{background:var(--col);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:120px}
+.cols>div{background:var(--col);border:2px solid var(--line);border-radius:10px;padding:12px;min-height:120px}
 .cols h3{display:flex;justify-content:space-between;gap:8px}
 .cols .n{margin-top:10px}
 @media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.cols>div{min-height:70px}}
 .n a.t{font:700 17px/1.2 var(--head);display:block;padding:4px 0}
 .mv{display:flex;gap:6px;margin-top:6px}
 #board .n{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px}#board .mv{margin:0}
-.mv button{min-height:44px;padding:2px 12px;background:transparent;border:1.5px solid #10131f88;color:var(--note)}
+.mv button{min-height:44px;padding:2px 12px;background:transparent;border:1.5px solid #1d1a2b88;color:var(--note)}
 .hint{font-size:15px;color:var(--soft)}
 .ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
 .qz{border-top:2px solid var(--line);padding:16px 0}
@@ -78,32 +78,32 @@ th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid va
 .ph{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 @media(max-width:860px){.ph{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:420px){.ph{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ph .n{font-size:15px;padding:12px}
-.stairs>div{border-radius:8px;width:38%;margin-left:calc(var(--i)*12%);padding:7px 12px;margin-bottom:4px;background:var(--b);color:var(--note);font-weight:700}
+.stairs>div{width:38%;margin-left:calc(var(--i)*12%);padding:7px 12px;margin-bottom:4px;background:var(--b);color:var(--note);font-weight:700}
 .iter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
-.iter div{border-radius:8px;background:var(--p);color:var(--note);padding:8px;font-size:15px;font-weight:700;display:flex;align-items:end}
+.iter div{background:var(--p);color:var(--note);padding:8px;font-size:15px;font-weight:700;display:flex;align-items:end}
 .gantt div{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin-bottom:6px;font-size:15px}
-.gantt i{border-radius:8px;display:block;height:24px;background:var(--o);margin-left:calc(var(--s)*10%);width:calc(var(--w)*10%)}
+.gantt i{display:block;height:24px;background:var(--o);margin-left:calc(var(--s)*10%);width:calc(var(--w)*10%)}
 .pair{display:grid;grid-template-columns:3fr 2fr;gap:8px;margin-bottom:8px}
-.pair b{border-radius:8px;background:var(--y);color:var(--note);padding:10px 14px;font:700 18px/1.3 var(--head)}.pair span{padding:10px;color:var(--soft)}
+.pair b{background:var(--y);color:var(--note);padding:10px 14px;font:700 18px/1.3 var(--head)}.pair span{padding:10px;color:var(--soft)}
 .sb{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px}
-.sb .det{background:var(--col);border:1px solid var(--line);border-radius:16px;padding:18px}
+.sb .det{background:var(--col);border:2px solid var(--line);border-radius:10px;padding:18px}
 .lay{display:grid;gap:10px;grid-template-columns:130px minmax(0,1fr);align-items:center;margin-bottom:12px}
 .lay>div{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
-.lay button{border:0;border-radius:12px;color:var(--note);font:700 15px/1.15 var(--head);padding:8px;min-height:58px;background:var(--c)}
+.lay button{border:0;border-radius:2px 2px 12px 2px;color:var(--note);font:700 15px/1.15 var(--head);padding:8px;min-height:58px;background:var(--c);box-shadow:2px 3px 0 #0002}
 .lay button[aria-pressed=true]{outline:3px solid var(--ink)}
 @media(max-width:860px){.sb{grid-template-columns:minmax(0,1fr)}.sb .det{order:-1}}@media(max-width:600px){.lay{grid-template-columns:minmax(0,1fr)}}
 #kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
-#kb>div{background:var(--col);border:1px solid var(--line);border-radius:16px;padding:10px;min-height:250px}
+#kb>div{background:var(--col);border:2px solid var(--line);border-radius:10px;padding:10px;min-height:250px}
 #kb>div.full{border-color:var(--no)}
-.cup{color:var(--note);font-size:14px;font-weight:700;line-height:1.25;padding:6px 8px;margin-bottom:6px;border-radius:8px}
-.cup i{display:block;height:5px;background:#10131f;margin-top:4px}
+.cup{color:var(--note);font-size:14px;font-weight:700;line-height:1.25;padding:6px 8px;margin-bottom:6px;border-radius:2px 2px 8px 2px}
+.cup i{display:block;height:5px;background:#1d1a2b;margin-top:4px}
 .st{display:flex;flex-wrap:wrap;gap:8px 30px}.st b{display:block;font:700 28px/1.1 var(--head)}
 @media(max-width:700px){#kb{grid-template-columns:repeat(2,minmax(0,1fr))}#kb>div{min-height:150px}}
 .chk label{display:flex;gap:12px;padding:8px 0;font-weight:400;align-items:flex-start;max-width:74ch}
-.todo{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 22px;align-items:center;margin-top:20px;padding:16px 20px;background:var(--y);color:var(--note);border-radius:14px}
-.g2>.todo,.g3>.todo{margin-top:0}.todo p{margin:0}.todo .bt{background:#10131f;color:#fff;border-color:#10131f}.todo label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}.todo input{accent-color:#10131f}
+.todo{box-shadow:2px 3px 0 #0002;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 22px;align-items:center;margin-top:20px;padding:16px 20px;background:var(--y);color:var(--note);border-radius:2px 2px 14px 2px}
+.g2>.todo,.g3>.todo{margin-top:0}.todo p{margin:0}.todo .bt{background:#1d1a2b;color:#fff;border-color:#1d1a2b}.todo label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}.todo input{accent-color:#1d1a2b}
 @media(max-width:760px){.todo{grid-template-columns:minmax(0,1fr)}.todo .bt{text-align:center}}
-.spr{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 24px}
+.spr{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 24px;max-width:860px}
 .wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .wk>div{display:grid;gap:6px;align-content:start}
 .wk b,.wk span{border-radius:10px;padding:8px 4px;min-height:54px;display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.2}
@@ -112,7 +112,7 @@ th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid va
 @media(max-width:600px){.wk{grid-template-columns:minmax(0,1fr)}.wk>div{grid-template-columns:84px repeat(3,minmax(0,1fr))}.wk b,.wk span{min-height:44px}.wk span:only-of-type{grid-column:2/-1}}
 dt{font:700 17px var(--head);margin-top:12px}dd{margin:0}
 dl{columns:2;column-gap:36px}dl div{break-inside:avoid}@media(max-width:700px){dl{columns:1}}
-footer{color:#fff;padding:24px max(4vw,16px);background:var(--band);font-size:15px}footer p{max-width:none;margin:0}
+footer{padding:24px max(4vw,16px);background:var(--band);font-size:15px}footer p{max-width:none;margin:0}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:block;padding-block:10px}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700}.stairs>div{width:46%;margin-left:calc(var(--i)*10%)}.pair{grid-template-columns:minmax(0,1fr);gap:0}}
 </style>
 </head>
@@ -132,7 +132,7 @@ footer{color:#fff;padding:24px max(4vw,16px);background:var(--band);font-size:15
 <header class="top"><div class="in"><h1>Vad är ett projekt?</h1><p class="goals">Efter sidan kan du förklara vad ett IT-projekt är, när projekt är en lämplig arbetsform och hur tid, kostnad och omfattning hänger ihop.</p></div></header>
 <section class="sec"><div class="in"><h2>Fyra saker kännetecknar ett projekt</h2><div class="g4"><div class="n"><h3>Målstyrt</h3><p>Det finns ett specifikt och mätbart mål.</p></div><div class="n p"><h3>Egen budget</h3><p>Pengar och resurser är avsatta för just det här.</p></div><div class="n b"><h3>Tidsbegränsat</h3><p>Det finns en start och ett slut.</p></div><div class="n o"><h3>Tillfällig organisation</h3><p>Gruppen sätts ihop för uppgiften och upplöses sedan.</p></div></div><div class="todo"><div><h3>Uppgift: läs "Vad är ett projekt?"</h3><p>Jämför artikeln med de fyra kännetecknen här ovanför. Vad känner du igen?</p></div><a class="bt" href="https://projektledning.se/projekt/" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="las-projekt" data-done> Jag har läst</label></div></div></section>
 <section class="sec"><div class="in g2"><div><h2>Projekttriangeln</h2><p>Tid, kostnad och omfattning påverkar varandra. Ändrar du ett hörn måste minst ett annat ge efter, annars är det kvaliteten som tar smällen.</p><div class="row" id="tri"></div><p id="trit" aria-live="polite"></p></div>
-<svg viewBox="0 -20 360 270" role="img" aria-label="Triangel med hörnen tid, kostnad och omfattning" style="width:100%;max-height:300px"><path d="M180 50 320 205 40 205Z" fill="#d4f55a" stroke="#10131f" stroke-width="3"/><text x="180" y="165" text-anchor="middle" font-size="18" font-weight="700" fill="#10131f">Kvalitet</text><g font-size="18" font-weight="700" fill="currentColor" text-anchor="middle"><text x="180" y="12">Tid</text><text x="62" y="236">Kostnad</text><text x="290" y="236">Omfattning</text></g><circle data-c="0" cx="180" cy="50" r="12" fill="currentColor"/><circle data-c="1" cx="40" cy="205" r="12" fill="#10131f"/><circle data-c="2" cx="320" cy="205" r="12" fill="#10131f"/></svg><div class="todo"><div><h3>Uppgift: läs "Projekttriangeln"</h3><p>Läs om tid, kostnad och omfattning. Kom sedan på ett eget exempel där ett hörn måste ge efter.</p></div><a class="bt" href="https://projektledning.se/projekttriangeln/" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="las-triangel" data-done> Jag har läst</label></div></div></section>
+<svg viewBox="0 -20 360 270" role="img" aria-label="Triangel med hörnen tid, kostnad och omfattning" style="width:100%;max-height:300px"><path d="M180 50 320 205 40 205Z" fill="#ffd94a" stroke="#1d1a2b" stroke-width="3"/><text x="180" y="165" text-anchor="middle" font-size="18" font-weight="700" fill="#1d1a2b">Kvalitet</text><g font-size="18" font-weight="700" fill="currentColor" text-anchor="middle"><text x="180" y="12">Tid</text><text x="62" y="236">Kostnad</text><text x="290" y="236">Omfattning</text></g><circle data-c="0" cx="180" cy="50" r="12" fill="currentColor"/><circle data-c="1" cx="40" cy="205" r="12" fill="#1d1a2b"/><circle data-c="2" cx="320" cy="205" r="12" fill="#1d1a2b"/></svg><div class="todo"><div><h3>Uppgift: läs "Projekttriangeln"</h3><p>Läs om tid, kostnad och omfattning. Kom sedan på ett eget exempel där ett hörn måste ge efter.</p></div><a class="bt" href="https://projektledning.se/projekttriangeln/" target="_blank" rel="noopener">Öppna artikeln</a><label><input type="checkbox" id="las-triangel" data-done> Jag har läst</label></div></div></section>
 <section class="sec"><div class="in"><h2>En generell projektmodell</h2><p>Projektet går genom tydliga faser. Mellan faserna fattas ett beslut: ska vi fortsätta?</p><div class="ph"><div class="n"><h3>Idé</h3>Beslut: ska vi initiera projektet?</div><div class="n p"><h3>Förstudie</h3>Beslut: ska vi inleda planeringen?</div><div class="n b"><h3>Planering</h3>Beslut: ska vi starta genomförandet?</div><div class="n o"><h3>Genomförande</h3>Beslut: ska vi godkänna överlämningen?</div><div class="n l"><h3>Avslut</h3>Beslut: ska vi avsluta projektet?</div><div class="n"><h3>Effekt</h3>Gav det den nytta vi ville ha?</div></div></div></section>
 <section class="sec"><div class="in g2"><div><h2>Styrkor</h2><ul><li>Tydligt mål och tydligt slut</li><li>Rätt kompetens samlas kring en uppgift</li><li>Beslutspunkter gör att man kan stoppa i tid</li></ul></div><div><h2>Svagheter</h2><ul><li>Konkurrerar med det vanliga arbetet om folk och tid</li><li>Kunskap kan gå förlorad när gruppen upplöses</li><li>Passar dåligt för arbete som aldrig tar slut</li></ul></div></div></section>
 <section class="sec"><div class="in"><h2>Övning: projekt eller inte?</h2><div data-sort="projekt"></div></div></section>
@@ -277,7 +277,7 @@ function route(){let h=location.hash.slice(1);if(!P.some(p=>p[0]===h))h='start';
  if(L.some(x=>x[0]===h)&&!S.st[h]){S.st[h]=1;save()}if(h!=='kanban')stop();board();scrollTo(0,0)}
 
 /* triangeln */
-[['Kortare tid','Vill kunden ha det snabbare? Då behövs fler personer (högre kostnad) eller färre funktioner (mindre omfattning).'],['Mindre pengar','Minskar budgeten? Då tar det längre tid med färre personer, eller så måste ni stryka funktioner.'],['Fler funktioner','Ökar omfattningen? Då behövs mer tid, mer pengar eller båda.']].forEach(([t,x],i)=>{const b=el('button','q',t);b.setAttribute('aria-pressed','false');b.onclick=()=>{$$('#tri button').forEach(y=>y.setAttribute('aria-pressed',y===b));$('#trit').textContent=x;$$('[data-c]').forEach(c=>{const on=+c.dataset.c===i;c.setAttribute('r',on?17:12);c.setAttribute('fill',on?'var(--link)':'currentColor')})};$('#tri').append(b);if(!i)b.click()});
+[['Kortare tid','Vill kunden ha det snabbare? Då behövs fler personer (högre kostnad) eller färre funktioner (mindre omfattning).'],['Mindre pengar','Minskar budgeten? Då tar det längre tid med färre personer, eller så måste ni stryka funktioner.'],['Fler funktioner','Ökar omfattningen? Då behövs mer tid, mer pengar eller båda.']].forEach(([t,x],i)=>{const b=el('button','q',t);b.setAttribute('aria-pressed','false');b.onclick=()=>{$$('#tri button').forEach(y=>y.setAttribute('aria-pressed',y===b));$('#trit').textContent=x;$$('[data-c]').forEach(c=>{const on=+c.dataset.c===i;c.setAttribute('r',on?17:12);c.setAttribute('fill',on?'#e0326e':'currentColor')})};$('#tri').append(b);if(!i)b.click()});
 
 /* scrumtavlan */
 const SC=[['3 roller','y',[['Product Owner','Maximerar produktens värde. Äger Product Backlog: skapar, förklarar och rangordnar posterna. Får delegera men har ansvaret.'],['Scrum Master','Ser till att Scrum fungerar och att teamet blir effektivt. Coachar, tar bort hinder och ser till att mötena blir av.'],['Developers','Gör arbetet och skapar ett increment varje sprint. Planerar i Sprint Backlog, håller kvaliteten och anpassar planen dagligen.']]],
